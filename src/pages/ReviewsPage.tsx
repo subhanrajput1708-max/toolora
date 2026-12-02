@@ -11,9 +11,9 @@ export function ReviewsPage() {
     searchParams.get('write') === '1' || location.hash === '#write-review';
 
   usePageMeta({
-    title: 'Reviews & Ratings | TooloraHub',
+    title: 'Reviews & Ratings | ToolorHub',
     description:
-      'Read genuine user reviews and ratings for TooloraHub’s 50 free online tools, or submit your own star rating and feedback.',
+      'Read genuine user reviews and ratings for ToolorHub’s 50 free online tools, or submit your own star rating and feedback.',
     path: '/reviews/',
   });
 

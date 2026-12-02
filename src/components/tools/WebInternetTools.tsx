@@ -323,7 +323,7 @@ const NAMED_ENCODE_MAP: Record<string, string> = {
 };
 
 export function HtmlEntityConverterTool() {
-  const [input, setInput] = useState('<div class="card">TooloraHub & Tools © 2026</div>');
+  const [input, setInput] = useState('<div class="card">ToolorHub & Tools © 2026</div>');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [encodeSpaces, setEncodeSpaces] = useState(false);
 

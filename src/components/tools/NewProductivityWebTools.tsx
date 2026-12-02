@@ -1293,7 +1293,7 @@ function sortJsonKeysDeep(value: unknown): unknown {
 
 export function JsonFormatterValidatorTool() {
   const [input, setInput] = useState(
-    '{"site":"TooloraHub","free":true,"toolsCount":50,"categories":["Text","Calculators","Finance","Date & Time","Conversions","Productivity","Web"]}'
+    '{"site":"ToolorHub","free":true,"toolsCount":50,"categories":["Text","Calculators","Finance","Date & Time","Conversions","Productivity","Web"]}'
   );
   const [mode, setMode] = useState<'beautify2' | 'beautify4' | 'minify'>('beautify2');
   const [sortKeys, setSortKeys] = useState(false);

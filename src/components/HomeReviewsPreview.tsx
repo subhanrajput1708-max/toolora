@@ -46,7 +46,7 @@ export function HomeReviewsPreview() {
               id="homepage-reviews-heading"
               className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]"
             >
-              What Users Say About TooloraHub
+              What Users Say About ToolorHub
             </h2>
 
             <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -133,7 +133,7 @@ export function HomeReviewsPreview() {
         ) : (
           <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 sm:p-8 text-center space-y-2">
             <p className="font-display font-semibold text-base text-[#12345A]">
-              Be the first to review TooloraHub
+              Be the first to review ToolorHub
             </p>
             <p className="text-sm text-[#4B617D] max-w-lg mx-auto">
               Only real visitor feedback is displayed here. Try any of our tools and share your genuine rating on the Reviews page.

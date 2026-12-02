@@ -3,7 +3,7 @@ import { ArrowLeftRight, Download } from 'lucide-react';
 import { ClearButton, CopyButton, StatTile, downloadTextFile } from './ToolSharedUI';
 
 const SAMPLE_WRITING =
-  'TooloraHub brings practical online utilities into one clean workspace. Whether you need to count words, clean up copied text, convert letter cases, or check line differences, every tool works right in your browser without extra steps.';
+  'ToolorHub brings practical online utilities into one clean workspace. Whether you need to count words, clean up copied text, convert letter cases, or check line differences, every tool works right in your browser without extra steps.';
 
 // 1. Word Counter
 export function WordCounterTool() {
@@ -549,7 +549,7 @@ export function CharacterCounterTool() {
           <button
             type="button"
             onClick={() =>
-              setText('Free online utilities for writing, URLs, and everyday math — TooloraHub.')
+              setText('Free online utilities for writing, URLs, and everyday math — ToolorHub.')
             }
             className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
           >
@@ -738,9 +738,9 @@ function computeLineDiff(
 }
 
 const SAMPLE_DIFF_ORIG =
-  'TooloraHub provides free online tools.\nWord Counter\nCase Converter\nText Cleaner';
+  'ToolorHub provides free online tools.\nWord Counter\nCase Converter\nText Cleaner';
 const SAMPLE_DIFF_MOD =
-  'TooloraHub provides free, fast online tools.\nWord Counter\nCharacter Counter\nCase Converter\nText Cleaner';
+  'ToolorHub provides free, fast online tools.\nWord Counter\nCharacter Counter\nCase Converter\nText Cleaner';
 
 export function TextDiffCheckerTool() {
   const [original, setOriginal] = useState(SAMPLE_DIFF_ORIG);

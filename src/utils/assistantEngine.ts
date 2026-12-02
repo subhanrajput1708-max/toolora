@@ -122,7 +122,7 @@ const UNSUPPORTED_DOMAIN_TERMS = [
 ];
 
 const UNKNOWN_RESPONSE_TEXT =
-  "I'm designed to help you discover and use TooloraHub tools. I couldn't find a matching tool or answer for that question. Try describing what you want to calculate, convert, or do with your text.";
+  "I'm designed to help you discover and use ToolorHub tools. I couldn't find a matching tool or answer for that question. Try describing what you want to calculate, convert, or do with your text.";
 
 function normalizeText(raw: string): string {
   return raw
@@ -295,7 +295,7 @@ function formatAllToolsDirectory(): AssistantReply {
 
   return {
     markdown: [
-      `TooloraHub currently includes **${ALL_TOOLS.length} free browser tools** organized into **${TOOL_CATEGORIES.length} categories**:`,
+      `ToolorHub currently includes **${ALL_TOOLS.length} free browser tools** organized into **${TOOL_CATEGORIES.length} categories**:`,
       '',
       ...sections,
     ].join('\n\n'),
@@ -779,7 +779,7 @@ export function generateAssistantReply(
   ) {
     return {
       markdown:
-        "Hello! What are you trying to accomplish? I'll help you find the right TooloraHub tool.",
+        "Hello! What are you trying to accomplish? I'll help you find the right ToolorHub tool.",
       actions: [
         { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
       ],
@@ -806,7 +806,7 @@ export function generateAssistantReply(
   ) {
     return {
       markdown:
-        'Hi! Welcome to TooloraHub 👋 I can help you find the right tool for calculations, text editing, conversions, and everyday tasks. What would you like to do?',
+        'Hi! Welcome to ToolorHub 👋 I can help you find the right tool for calculations, text editing, conversions, and everyday tasks. What would you like to do?',
       actions: [
         { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
       ],
@@ -822,7 +822,7 @@ export function generateAssistantReply(
 
   if (/^(bye|goodbye|see you|take care)\b/.test(normalized) && normalized.split(' ').length <= 5) {
     return {
-      markdown: 'Thanks for visiting TooloraHub. See you again!',
+      markdown: 'Thanks for visiting ToolorHub. See you again!',
       actions: [],
     };
   }
@@ -853,7 +853,7 @@ export function generateAssistantReply(
 
     return {
       markdown:
-        'I can help you discover TooloraHub tools. Tell me what you need—calculate a percentage, convert units, clean text, count words, or find a useful tool.',
+        'I can help you discover ToolorHub tools. Tell me what you need—calculate a percentage, convert units, clean text, count words, or find a useful tool.',
       actions: [
         { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
         { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
@@ -888,7 +888,7 @@ export function generateAssistantReply(
 
   // 6. Show All Tools / Website Capabilities directory intent
   if (
-    /\b(what tools are available|which tools are available|show( me)? all( available)? tools|list all( toolora| toolorahub)? tools|all tools|what can this website do|complete list of tools)\b/.test(
+    /\b(what tools are available|which tools are available|show( me)? all( available)? tools|list all( toolora| toolorhub| toolorahub)? tools|all tools|what can this website do|complete list of tools)\b/.test(
       normalized
     )
   ) {
@@ -897,7 +897,7 @@ export function generateAssistantReply(
 
   // 7. Website Info / About / Developer / Contact / Privacy / Sitemap intents
   if (
-    /\b(about toolorahub|tell me about toolorahub|tell me about this site|what is toolorahub|who made toolorahub|who built toolorahub|developer|muhammad subhan|is toolorahub free|how does toolorahub work|contact|privacy policy|terms|disclaimer|sitemap)\b/.test(
+    /\b(about toolor(?:a)?hub|tell me about toolor(?:a)?hub|tell me about this site|what is toolor(?:a)?hub|who made toolor(?:a)?hub|who built toolor(?:a)?hub|developer|muhammad subhan|is toolor(?:a)?hub free|how does toolor(?:a)?hub work|contact|privacy policy|terms|disclaimer|sitemap)\b/.test(
       normalized
     )
   ) {

@@ -16,7 +16,7 @@ export function Footer() {
             <Link to="/" className="inline-flex items-center gap-2.5">
               <img
                 src={withBase(SITE_CONFIG.logoPath)}
-                alt="TooloraHub logo"
+                alt="ToolorHub logo"
                 width={32}
                 height={32}
                 className="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shrink-0"
@@ -31,6 +31,14 @@ export function Footer() {
             </p>
             <p className="text-sm text-[#B7C7DA] leading-relaxed">
               50 free, browser-based utilities for writing, calculations, finance, dates, conversions, productivity, and web tasks.
+            </p>
+            <p className="text-xs">
+              <a
+                href={`${SITE_CONFIG.domain}/`}
+                className="text-[#6CE2E4] hover:text-white underline underline-offset-2 transition-colors"
+              >
+                {SITE_CONFIG.domain}/
+              </a>
             </p>
           </div>
 
@@ -167,7 +175,16 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-10 pt-6 border-t border-[#1D3F68] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#A9BDD5]">
-          <p>&copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.</p>
+          <p>
+            &copy; {currentYear} {SITE_CONFIG.name} (
+            <a
+              href={`${SITE_CONFIG.domain}/`}
+              className="text-[#DCE6F2] hover:text-[#6CE2E4] underline underline-offset-2"
+            >
+              toolorhub.online
+            </a>
+            ). All rights reserved.
+          </p>
           <p>
             Developed &amp; maintained by{' '}
             <Link to="/about/" className="text-white hover:text-[#6CE2E4] underline underline-offset-2">

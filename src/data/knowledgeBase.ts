@@ -4,9 +4,9 @@ import { TOOL_DETAILS } from './toolDetails.ts';
 
 export const TOOLORA_ASSISTANT_NAME = 'Toolora Assistant';
 export const TOOLORA_ASSISTANT_SUBTITLE =
-  "Your smart guide to finding and using TooloraHub's free online tools.";
+  "Your smart guide to finding and using ToolorHub's free online tools.";
 
-export const TOOLORA_ASSISTANT_GREETING = `Hi! Welcome to TooloraHub 👋 I'm ${TOOLORA_ASSISTANT_NAME}, your smart guide to finding and using all ${ALL_TOOLS.length} free online tools. Ask me what you want to calculate, convert, edit, or organize—or pick a quick question below.`;
+export const TOOLORA_ASSISTANT_GREETING = `Hi! Welcome to ToolorHub 👋 I'm ${TOOLORA_ASSISTANT_NAME}, your smart guide to finding and using all ${ALL_TOOLS.length} free online tools. Ask me what you want to calculate, convert, edit, or organize—or pick a quick question below.`;
 
 export const TOOLORA_SUGGESTED_QUESTIONS: readonly string[] = [
   'Show me all available tools',
@@ -37,7 +37,7 @@ export const WEBSITE_PAGES_KB: readonly WebsitePageKnowledge[] = [
   {
     title: 'About Us',
     path: '/about/',
-    purpose: `Explains TooloraHub's mission, ${TOOL_CATEGORIES.length} tool categories, local browser execution, and developer ${SITE_CONFIG.developer.name} (${SITE_CONFIG.developer.experience}).`,
+    purpose: `Explains ToolorHub's mission, ${TOOL_CATEGORIES.length} tool categories, local browser execution, and developer ${SITE_CONFIG.developer.name} (${SITE_CONFIG.developer.experience}).`,
   },
   {
     title: 'Contact Us',

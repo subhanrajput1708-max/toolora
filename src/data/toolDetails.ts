@@ -439,7 +439,7 @@ export const TOOL_DETAILS: Record<string, ToolDetailContent> = {
       },
       {
         label: 'Decode & Parse Link',
-        input: 'https://toolorahub.site/tools/?q=word%20counter&category=text-writing',
+        input: 'https://toolorhub.online/tools/?q=word%20counter&category=text-writing',
         output: 'Decoded URL + table showing q = "word counter" and category = "text-writing"',
       },
     ],
@@ -524,7 +524,7 @@ export const TOOL_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'Website Link for Print Flyers',
-        input: 'https://toolorahub.site/',
+        input: 'https://toolorhub.online/',
         output: 'High-contrast #12345A on #FFFFFF QR code downloadable as scalable SVG',
       },
       {
@@ -550,7 +550,7 @@ export const TOOL_DETAILS: Record<string, ToolDetailContent> = {
           'Download SVG for posters, brochures, or business cards because vector paths scale cleanly to any print resolution without blur. PNG works well for slides and documents.',
       },
       {
-        question: 'Do TooloraHub QR codes expire?',
+        question: 'Do ToolorHub QR codes expire?',
         answer:
           'No. Static QR codes encode the URL or text directly inside the pattern, so they work as long as your destination link remains active.',
       },
@@ -973,7 +973,7 @@ export const TOOL_DETAILS: Record<string, ToolDetailContent> = {
       'Color stops are sorted by percentage position (0–100%) and compiled into standard CSS linear-gradient(<angle>deg, ...) or radial-gradient(circle, ...) syntax. Clicking Download PNG paints the exact mathematical gradient vector onto a 1200 × 800 HTML5 canvas and exports a lossless PNG file.',
     examples: [
       {
-        label: 'TooloraHub Brand Linear Gradient',
+        label: 'ToolorHub Brand Linear Gradient',
         input: 'Linear 135°, #12345A at 0%, #16C6C9 at 100%',
         output: 'background: linear-gradient(135deg, #12345A 0%, #16C6C9 100%);',
       },
@@ -1825,7 +1825,7 @@ export const TOOL_DETAILS: Record<string, ToolDetailContent> = {
       'HEX values (3-digit shorthand `#ABC` or 6-digit `#AABBCC`) parse into 0–255 RGB channels and convert algorithmically to Hue (0–360°), Saturation (0–100%), and Lightness (0–100%). WCAG contrast uses the official sRGB linearization formula (`(L1 + 0.05) / (L2 + 0.05)`) to indicate AA (4.5:1) and AAA (7.0:1) legibility.',
     examples: [
       {
-        label: 'TooloraHub Teal Accent',
+        label: 'ToolorHub Teal Accent',
         input: '#16C6C9',
         output: 'rgb(22, 198, 201) · hsl(181, 80%, 44%) · 7.91:1 contrast vs #10243E',
       },
@@ -2201,7 +2201,7 @@ export const TOOL_DETAILS: Record<string, ToolDetailContent> = {
     ],
     faqs: [
       {
-        question: 'Are generated passwords sent over the internet or stored by TooloraHub?',
+        question: 'Are generated passwords sent over the internet or stored by ToolorHub?',
         answer:
           'Never. Every character is generated locally inside your browser using your operating system’s Web Crypto random source and disappears as soon as you clear or leave the page.',
       },
@@ -2225,7 +2225,7 @@ export const TOOL_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'Beautify Compact API Payload',
-        input: '{"name":"TooloraHub","tools":50,"free":true}',
+        input: '{"name":"ToolorHub","tools":50,"free":true}',
         output: 'Indented multi-line JSON with clear key/value alignment',
       },
       {

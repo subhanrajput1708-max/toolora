@@ -226,7 +226,7 @@ async function startServer() {
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       ok: true,
-      service: 'TooloraHub',
+      service: 'ToolorHub',
     });
   });
 
@@ -517,11 +517,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`TooloraHub server listening on http://0.0.0.0:${PORT}`);
+    console.log(`ToolorHub server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start TooloraHub server:', err);
+  console.error('Failed to start ToolorHub server:', err);
   process.exit(1);
 });

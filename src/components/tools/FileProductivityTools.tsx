@@ -295,7 +295,7 @@ export function ReadingTimeCalculatorTool() {
 
 // 21. Text Reverser
 export function TextReverserTool() {
-  const [input, setInput] = useState('TooloraHub makes everyday digital tasks simpler.');
+  const [input, setInput] = useState('ToolorHub makes everyday digital tasks simpler.');
   const [mode, setMode] = useState<'chars' | 'words' | 'each-word' | 'lines'>('chars');
 
   const output = useMemo(() => {

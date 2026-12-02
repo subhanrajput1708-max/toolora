@@ -69,6 +69,10 @@ function injectRouteMeta(baseHtml: string, meta: StaticRouteMeta): string {
       `<meta property="og:description" content="${safeDesc}" />`
     )
     .replace(
+      /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/s,
+      `<meta name="twitter:url" content="${canonicalUrl}" />`
+    )
+    .replace(
       /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/s,
       `<meta name="twitter:title" content="${safeTitle}" />`
     )
@@ -112,51 +116,51 @@ export default defineConfig(({ command }) => {
           const staticRoutes: StaticRouteMeta[] = [
             {
               routePath: '/tools/',
-              title: 'All 50 Free Online Tools | TooloraHub',
+              title: 'All 50 Free Online Tools | ToolorHub',
               description:
-                'Browse all 50 free browser-based utilities on TooloraHub across Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web Tools.',
+                'Browse all 50 free browser-based utilities on ToolorHub across Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web Tools.',
             },
             {
               routePath: '/reviews/',
-              title: 'Reviews & Ratings | TooloraHub',
+              title: 'Reviews & Ratings | ToolorHub',
               description:
-                'Read genuine user reviews and ratings for TooloraHub’s 50 free online tools, or submit your own star rating and feedback.',
+                'Read genuine user reviews and ratings for ToolorHub’s 50 free online tools, or submit your own star rating and feedback.',
             },
             {
               routePath: '/about/',
-              title: 'About TooloraHub & Muhammad Subhan | TooloraHub',
+              title: 'About ToolorHub & Muhammad Subhan | ToolorHub',
               description:
-                'Learn what TooloraHub is, how its 50 utilities across 7 categories and Toolora Assistant work, and meet developer Muhammad Subhan (6 years of experience).',
+                'Learn what ToolorHub is, how its 50 utilities across 7 categories and Toolora Assistant work, and meet developer Muhammad Subhan (6 years of experience).',
             },
             {
               routePath: '/contact/',
-              title: 'Contact Us — Support & Tool Ideas | TooloraHub',
+              title: 'Contact Us — Support & Tool Ideas | ToolorHub',
               description:
-                'Contact TooloraHub developer Muhammad Subhan via email, phone, or the validated email-draft form for tool ideas, bug reports, or feedback.',
+                'Contact ToolorHub developer Muhammad Subhan via email, phone, or the validated email-draft form for tool ideas, bug reports, or feedback.',
             },
             {
               routePath: '/sitemap/',
-              title: 'Sitemap — All Pages & 50 Free Tools | TooloraHub',
+              title: 'Sitemap — All Pages & 50 Free Tools | ToolorHub',
               description:
-                'Browse the complete TooloraHub sitemap with direct links to all 50 free browser tools across 7 categories, core site pages, and legal policies.',
+                'Browse the complete ToolorHub sitemap with direct links to all 50 free browser tools across 7 categories, core site pages, and legal policies.',
             },
             {
               routePath: '/privacy-policy/',
-              title: 'Privacy Policy | TooloraHub',
+              title: 'Privacy Policy | ToolorHub',
               description:
-                'Read TooloraHub’s Privacy Policy covering local browser tools, Toolora Assistant, voluntary contact details, cookies, and user rights.',
+                'Read ToolorHub’s Privacy Policy covering local browser tools, Toolora Assistant, voluntary contact details, cookies, and user rights.',
             },
             {
               routePath: '/terms-and-conditions/',
-              title: 'Terms & Conditions | TooloraHub',
+              title: 'Terms & Conditions | ToolorHub',
               description:
-                'Review TooloraHub’s Terms & Conditions covering permitted use, user responsibilities, accuracy limits, intellectual property, and liability.',
+                'Review ToolorHub’s Terms & Conditions covering permitted use, user responsibilities, accuracy limits, intellectual property, and liability.',
             },
             {
               routePath: '/disclaimer/',
-              title: 'Disclaimer | TooloraHub',
+              title: 'Disclaimer | ToolorHub',
               description:
-                'Read the TooloraHub Disclaimer regarding general informational use, calculator and tool guide limitations, and verification responsibilities.',
+                'Read the ToolorHub Disclaimer regarding general informational use, calculator and tool guide limitations, and verification responsibilities.',
             },
             ...ALL_TOOLS.map((tool) => ({
               routePath: tool.path,
@@ -175,8 +179,8 @@ export default defineConfig(({ command }) => {
 
           const notFoundHtml = injectRouteMeta(baseHtml, {
             routePath: '/404.html',
-            title: 'Page Not Found (404) | TooloraHub',
-            description: 'The requested page could not be found on TooloraHub.',
+            title: 'Page Not Found (404) | ToolorHub',
+            description: 'The requested page could not be found on ToolorHub.',
             robots: 'noindex, follow',
           });
           fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');

@@ -337,7 +337,7 @@ export function ReviewsSection({
     : 'Reviews & Ratings';
   const headingSubtitle = toolName
     ? `Rate the ${toolName} and share honest feedback after trying it.`
-    : 'Share your genuine experience with TooloraHub’s free online tools and explore authentic feedback from other visitors.';
+    : 'Share your genuine experience with ToolorHub’s free online tools and explore authentic feedback from other visitors.';
 
   const headingId = toolSlug ? `reviews-heading-${toolSlug}` : 'reviews-ratings-heading';
 
@@ -590,7 +590,7 @@ export function ReviewsSection({
                 placeholder={
                   toolName
                     ? `Share how the ${toolName} worked for you...`
-                    : 'Share which tools you used and how TooloraHub helped...'
+                    : 'Share which tools you used and how ToolorHub helped...'
                 }
                 className="w-full p-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#6B809A] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
               />

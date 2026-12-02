@@ -36,8 +36,11 @@ export function usePageMeta({
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:image', `${SITE_CONFIG.domain}/logo.png`);
+    upsertMeta('name', 'twitter:url', canonicalUrl);
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', `${SITE_CONFIG.domain}/logo.png`);
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

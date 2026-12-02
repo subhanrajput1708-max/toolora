@@ -51,7 +51,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       return;
     }
 
-    const emailSubject = `[TooloraHub] ${subject.trim()}`;
+    const emailSubject = `[ToolorHub] ${subject.trim()}`;
     const emailBody = [
       `Name: ${fullName.trim()}`,
       `Reply-To Email: ${email.trim()}`,
@@ -73,7 +73,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   };
 
   const handleCopyFallback = async () => {
-    const summary = `To: ${SITE_CONFIG.developer.email}\nSubject: [TooloraHub] ${subject.trim()}\nFrom: ${fullName.trim()} (${email.trim()})\n\n${message.trim()}`;
+    const summary = `To: ${SITE_CONFIG.developer.email}\nSubject: [ToolorHub] ${subject.trim()}\nFrom: ${fullName.trim()} (${email.trim()})\n\n${message.trim()}`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopiedFallback(true);
@@ -219,7 +219,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             <div>
               <p className="font-semibold">Your email draft has been prepared.</p>
               <p className="mt-0.5 text-xs leading-relaxed text-[#047857]">
-                Because TooloraHub is a static website without a backend mail server, submitting opens your device&apos;s email app addressed to {SITE_CONFIG.developer.email}. Send the draft there to complete delivery, or copy the message below if no email client opened.
+                Because ToolorHub is a static website without a backend mail server, submitting opens your device&apos;s email app addressed to {SITE_CONFIG.developer.email}. Send the draft there to complete delivery, or copy the message below if no email client opened.
               </p>
             </div>
           </div>

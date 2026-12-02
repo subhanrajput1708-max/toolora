@@ -28,7 +28,7 @@ export function ToolDetailPage() {
       '@graph': [
         {
           '@type': 'SoftwareApplication',
-          name: `${tool.name} — TooloraHub`,
+          name: `${tool.name} — ToolorHub`,
           url: `${SITE_CONFIG.domain}${tool.path}`,
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'All',
@@ -78,7 +78,7 @@ export function ToolDetailPage() {
   }, [tool, category]);
 
   usePageMeta({
-    title: tool ? tool.metaTitle : 'Tool Not Found | TooloraHub',
+    title: tool ? tool.metaTitle : 'Tool Not Found | ToolorHub',
     description: tool ? tool.metaDescription : SITE_CONFIG.description,
     path: tool ? tool.path : `/tools/${slug}/`,
     schema,

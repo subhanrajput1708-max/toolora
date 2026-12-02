@@ -8,9 +8,9 @@ import { CategoryIcon } from '../components/ToolIcon';
 
 export function AboutPage() {
   usePageMeta({
-    title: 'About Us — TooloraHub & Developer Muhammad Subhan',
+    title: 'About Us — ToolorHub & Developer Muhammad Subhan',
     description:
-      'Learn what TooloraHub is, its mission, who it helps, how browser-based tools and Toolora Assistant work, and meet developer Muhammad Subhan (6 years of experience).',
+      'Learn what ToolorHub is, its mission, who it helps, how browser-based tools and Toolora Assistant work, and meet developer Muhammad Subhan (6 years of experience).',
     path: '/about/',
   });
 
@@ -19,14 +19,14 @@ export function AboutPage() {
       <Breadcrumbs items={[{ label: 'About Us' }]} />
 
       <div className="bg-white rounded-2xl border border-[#DCE5F0] p-6 sm:p-10 space-y-10">
-        {/* What TooloraHub Is & Mission */}
+        {/* What ToolorHub Is & Mission */}
         <section className="space-y-4">
           <p className="text-sm font-semibold text-[#0C8588]">{SITE_CONFIG.tagline}</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#12345A]">
-            About TooloraHub
+            About ToolorHub
           </h1>
           <p className="text-base text-[#39506B] leading-relaxed">
-            TooloraHub is a focused online utility website built to make everyday digital tasks faster and less frustrating. Whether you need to check a word count before submitting an article, clean stray formatting out of copied text, calculate loan EMIs or profit margins, format JSON, generate a strong password, create a printable QR code, or convert units and dates, TooloraHub puts {ALL_TOOLS.length} practical utilities in one clean, organized place.
+            ToolorHub is a focused online utility website built to make everyday digital tasks faster and less frustrating. Whether you need to check a word count before submitting an article, clean stray formatting out of copied text, calculate loan EMIs or profit margins, format JSON, generate a strong password, create a printable QR code, or convert units and dates, ToolorHub puts {ALL_TOOLS.length} practical utilities in one clean, organized place.
           </p>
           <p className="text-base text-[#39506B] leading-relaxed">
             Our purpose and mission are straightforward: provide dependable, easy-to-understand browser tools without login walls, software downloads, or cluttered interfaces that bury simple controls under distractions.
@@ -36,7 +36,7 @@ export function AboutPage() {
         {/* What Types of Tools It Offers */}
         <section className="space-y-4 pt-6 border-t border-[#E6EEF7]">
           <h2 className="font-display font-bold text-2xl text-[#12345A]">
-            What TooloraHub Offers
+            What ToolorHub Offers
           </h2>
           <p className="text-sm sm:text-base text-[#4B617D] leading-relaxed">
             All {ALL_TOOLS.length} utilities are organized into {TOOL_CATEGORIES.length} focused categories, supported by a built-in Toolora Assistant to help visitors pick and use tools quickly:
@@ -67,7 +67,7 @@ export function AboutPage() {
         {/* Who Can Benefit */}
         <section className="space-y-4 pt-6 border-t border-[#E6EEF7]">
           <h2 className="font-display font-bold text-2xl text-[#12345A]">
-            Who TooloraHub Is Built For
+            Who ToolorHub Is Built For
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base text-[#39506B]">
             <div className="p-4 rounded-xl border border-[#E6EEF7] bg-[#FAFBFD]">
@@ -111,7 +111,7 @@ export function AboutPage() {
             Usability, Simplicity &amp; Transparency
           </h2>
           <p className="text-sm sm:text-base text-[#39506B] leading-relaxed">
-            TooloraHub runs its {ALL_TOOLS.length} utilities and Toolora Assistant directly inside your web browser using standard JavaScript rather than storing your pasted text, generated passwords, assistant queries, or calculator numbers in a server database. Because everything runs locally on your device, results and tool recommendations appear immediately as you work.
+            ToolorHub runs its {ALL_TOOLS.length} utilities and Toolora Assistant directly inside your web browser using standard JavaScript rather than storing your pasted text, generated passwords, assistant queries, or calculator numbers in a server database. Because everything runs locally on your device, results and tool recommendations appear immediately as you work.
           </p>
           <p className="text-sm sm:text-base text-[#39506B] leading-relaxed">
             We also believe in being clear about what each tool can and cannot do. Every tool page explains how its calculation or text transformation works and highlights edge cases—such as rounding rules, punctuation boundaries, or date-system assumptions—so you know how to interpret the result.
@@ -156,7 +156,7 @@ export function AboutPage() {
             Looking Ahead
           </h2>
           <p className="text-sm sm:text-base text-[#39506B] leading-relaxed">
-            TooloraHub is designed to grow thoughtfully over time. Rather than adding hundreds of shallow or repetitive widgets, future updates focus on refining existing calculators and text utilities, improving keyboard and screen-reader accessibility, and adding genuinely helpful new utilities requested by users.
+            ToolorHub is designed to grow thoughtfully over time. Rather than adding hundreds of shallow or repetitive widgets, future updates focus on refining existing calculators and text utilities, improving keyboard and screen-reader accessibility, and adding genuinely helpful new utilities requested by users.
           </p>
         </section>
 
