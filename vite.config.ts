@@ -3,20 +3,14 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
-import { ALL_TOOLS } from './src/data/tools';
-import { SITE_CONFIG } from './src/data/site';
+import { ALL_TOOLS } from './src/data/tools.ts';
+import { SITE_CONFIG } from './src/data/site.ts';
 
 interface StaticRouteMeta {
   routePath: string;
   title: string;
   description: string;
   robots?: string;
-}
-
-function normalizeBasePath(raw?: string): string {
-  if (!raw || raw.trim() === '' || raw.trim() === '/') return '/';
-  const trimmed = raw.trim().replace(/^\/+|\/+$/g, '');
-  return trimmed ? `/${trimmed}/` : '/';
 }
 
 function escapeHtmlAttr(value: string): string {
@@ -27,13 +21,28 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
+function getRelativePrefixForRoute(routePath: string): string {
+  if (routePath === '/404.html') return '/';
+  const segments = routePath.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  if (segments.length === 0) return './';
+  return '../'.repeat(segments.length);
+}
+
+function rewriteAssetPrefix(html: string, prefix: string): string {
+  return html
+    .replace(/(["'])\.\/assets\//g, `$1${prefix}assets/`)
+    .replace(/(["'])\.\/logo\.png(["'])/g, `$1${prefix}logo.png$2`)
+    .replace(/(["'])\.\/sitemap\.xml(["'])/g, `$1${prefix}sitemap.xml$2`);
+}
+
 function injectRouteMeta(baseHtml: string, meta: StaticRouteMeta): string {
   const canonicalUrl = `${SITE_CONFIG.domain}${meta.routePath}`;
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
   const safeRobots = escapeHtmlAttr(meta.robots ?? 'index, follow');
+  const prefix = getRelativePrefixForRoute(meta.routePath);
 
-  return baseHtml
+  const metaUpdated = baseHtml
     .replace(/<title>.*?<\/title>/s, `<title>${safeTitle}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/s,
@@ -67,23 +76,25 @@ function injectRouteMeta(baseHtml: string, meta: StaticRouteMeta): string {
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/s,
       `<meta name="twitter:description" content="${safeDesc}" />`
     );
+
+  return rewriteAssetPrefix(metaUpdated, prefix);
 }
 
-export default defineConfig(() => {
-  const basePath = normalizeBasePath(process.env.VITE_BASE_PATH || '/');
+export default defineConfig(({ command }) => {
+  const isBuild = command === 'build';
 
   return {
-    base: basePath,
+    base: isBuild ? './' : '/',
     plugins: [
       react(),
       tailwindcss(),
       {
         name: 'rewrite-public-favicon-base',
         transformIndexHtml(html: string): string {
-          if (basePath === '/') return html;
+          if (!isBuild) return html;
           return html
-            .replace(/href="\/logo\.png"/g, `href="${basePath}logo.png"`)
-            .replace(/href="\/sitemap\.xml"/g, `href="${basePath}sitemap.xml"`);
+            .replace(/href="\/logo\.png"/g, 'href="./logo.png"')
+            .replace(/href="\/sitemap\.xml"/g, 'href="./sitemap.xml"');
         },
       },
       {
@@ -93,7 +104,7 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
           const indexHtmlPath = path.join(distDir, 'index.html');
           if (!fs.existsSync(indexHtmlPath)) return;
           const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
@@ -170,7 +181,6 @@ export default defineConfig(() => {
           });
           fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
-          // Generate up-to-date SEO XML sitemap for all canonical indexable URLs
           const lastMod = new Date().toISOString().slice(0, 10);
           const xmlEntries: Array<{ path: string; changefreq: string; priority: string }> = [
             { path: '/', changefreq: 'weekly', priority: '1.0' },
@@ -206,7 +216,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

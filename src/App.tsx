@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AiChatProvider } from './context/AiChatContext';
+import { getRuntimeBasePath } from './utils/paths';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
@@ -16,8 +17,10 @@ import {
 } from './pages/LegalPages';
 
 export default function App() {
+  const basename = getRuntimeBasePath();
+
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={basename}>
       <AiChatProvider>
         <Layout>
           <Routes>
