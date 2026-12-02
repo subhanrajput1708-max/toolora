@@ -27,7 +27,7 @@ export const WEBSITE_PAGES_KB: readonly WebsitePageKnowledge[] = [
     title: 'Home',
     path: '/',
     purpose:
-      'Homepage featuring quick search, Featured Tools, Popular Tools, interactive Explore All Tools filters, Tool Categories, and FAQs.',
+      'Homepage featuring quick search, category filters, main tools listing, Tool Categories, Reviews & Ratings, and FAQs.',
   },
   {
     title: 'Tools Directory',

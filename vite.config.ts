@@ -106,6 +106,12 @@ export default defineConfig(() => {
                 'Browse all 50 free browser-based utilities on TooloraHub across Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web Tools.',
             },
             {
+              routePath: '/reviews/',
+              title: 'Reviews & Ratings | TooloraHub',
+              description:
+                'Read genuine user reviews and ratings for TooloraHub’s 50 free online tools, or submit your own star rating and feedback.',
+            },
+            {
               routePath: '/about/',
               title: 'About TooloraHub & Muhammad Subhan | TooloraHub',
               description:
@@ -169,6 +175,7 @@ export default defineConfig(() => {
           const xmlEntries: Array<{ path: string; changefreq: string; priority: string }> = [
             { path: '/', changefreq: 'weekly', priority: '1.0' },
             { path: '/tools/', changefreq: 'weekly', priority: '0.9' },
+            { path: '/reviews/', changefreq: 'weekly', priority: '0.8' },
             { path: '/sitemap/', changefreq: 'weekly', priority: '0.7' },
             { path: '/about/', changefreq: 'monthly', priority: '0.7' },
             { path: '/contact/', changefreq: 'monthly', priority: '0.7' },

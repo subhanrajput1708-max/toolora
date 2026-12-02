@@ -9,7 +9,7 @@ import { withBase } from '../utils/paths';
 const NAV_LINKS = [
   { to: '/', label: 'Home', matchType: 'home' as const },
   { to: '/tools/', label: 'Tools', matchType: 'prefix' as const },
-  { to: '/#explore-all-tools', label: 'Explore All Tools', matchType: 'explore-hash' as const },
+  { to: '/reviews/', label: 'Reviews', matchType: 'prefix' as const },
   { to: '/about/', label: 'About Us', matchType: 'prefix' as const },
   { to: '/contact/', label: 'Contact Us', matchType: 'prefix' as const },
 ];
@@ -27,10 +27,7 @@ export function Header() {
       ? location.pathname
       : `${location.pathname}/`;
     if (item.matchType === 'home') {
-      return currentPath === '/' && location.hash !== '#explore-all-tools';
-    }
-    if (item.matchType === 'explore-hash') {
-      return currentPath === '/' && location.hash === '#explore-all-tools';
+      return currentPath === '/';
     }
     return currentPath.startsWith(item.to);
   };
@@ -107,7 +104,7 @@ export function Header() {
           </Link>
 
           {/* Zone 2: Clean single-line navigation links */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-5 lg:gap-7">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 lg:gap-7">
             {NAV_LINKS.map((item) => {
               const active = isNavItemActive(item);
               return (
@@ -127,8 +124,15 @@ export function Header() {
             })}
           </nav>
 
-          {/* Zone 3: Primary Action (Search trigger + mobile menu trigger) */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Zone 3: Developer attribution + Search trigger + mobile menu trigger */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              to="/about/"
+              className="hidden lg:inline-block text-xs text-[#5B708B] hover:text-[#12345A] whitespace-nowrap shrink-0 transition-colors"
+            >
+              Developed by {SITE_CONFIG.developer.name}
+            </Link>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -153,6 +157,16 @@ export function Header() {
               )}
             </button>
           </div>
+        </div>
+
+        {/* Compact Developer Attribution for Mobile/Tablet */}
+        <div className="lg:hidden border-t border-[#EEF3F9] bg-[#FAFBFD] px-4 py-1 text-center">
+          <Link
+            to="/about/"
+            className="text-[11px] leading-tight text-[#5B708B] hover:text-[#12345A] transition-colors"
+          >
+            Developed by {SITE_CONFIG.developer.name}
+          </Link>
         </div>
 
         {/* Mobile Navigation Drawer */}

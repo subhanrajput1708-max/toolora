@@ -281,7 +281,7 @@ function formatCategoryList(categoryId: ToolCategoryId): AssistantReply {
         to: `/tools/?category=${category.id}`,
         variant: 'primary',
       },
-      { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'secondary' },
+      { label: 'Explore All Tools', to: '/tools/', variant: 'secondary' },
     ],
   };
 }
@@ -300,8 +300,8 @@ function formatAllToolsDirectory(): AssistantReply {
       ...sections,
     ].join('\n\n'),
     actions: [
-      { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
-      { label: 'Open Full Directory', to: '/tools/', variant: 'secondary' },
+      { label: 'Browse All Tools', to: '/tools/', variant: 'primary' },
+      { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
     ],
   };
 }
@@ -763,8 +763,8 @@ export function generateAssistantReply(
       markdown:
         'Please type what tool or task you are looking for—for example, **"calculate percentages"**, **"clean text"**, or **"show all tools"**.',
       actions: [
-        { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
-        { label: 'Browse Categories', to: '/tools/', variant: 'secondary' },
+        { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
+        { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
       ],
     };
   }
@@ -781,7 +781,7 @@ export function generateAssistantReply(
       markdown:
         "Hello! What are you trying to accomplish? I'll help you find the right TooloraHub tool.",
       actions: [
-        { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
+        { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
       ],
     };
   }
@@ -808,7 +808,7 @@ export function generateAssistantReply(
       markdown:
         'Hi! Welcome to TooloraHub 👋 I can help you find the right tool for calculations, text editing, conversions, and everyday tasks. What would you like to do?',
       actions: [
-        { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
+        { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
       ],
     };
   }
@@ -845,8 +845,8 @@ export function generateAssistantReply(
           catLinks,
         ].join('\n'),
         actions: [
-          { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
-          { label: 'Browse Categories', to: '/tools/', variant: 'secondary' },
+          { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
+          { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
         ],
       };
     }
@@ -855,8 +855,8 @@ export function generateAssistantReply(
       markdown:
         'I can help you discover TooloraHub tools. Tell me what you need—calculate a percentage, convert units, clean text, count words, or find a useful tool.',
       actions: [
-        { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
-        { label: 'Browse Categories', to: '/tools/', variant: 'secondary' },
+        { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
+        { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
       ],
     };
   }
@@ -867,8 +867,8 @@ export function generateAssistantReply(
     return {
       markdown: UNKNOWN_RESPONSE_TEXT,
       actions: [
-        { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
-        { label: 'Browse Categories', to: '/tools/', variant: 'secondary' },
+        { label: 'Explore All Tools', to: '/tools/', variant: 'primary' },
+        { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
       ],
     };
   }
@@ -914,7 +914,7 @@ export function generateAssistantReply(
       ].join('\n'),
       actions: [
         { label: 'Open Sitemap', to: '/sitemap/', variant: 'primary' },
-        { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'secondary' },
+        { label: 'Explore All Tools', to: '/tools/', variant: 'secondary' },
       ],
     };
   }
@@ -952,8 +952,8 @@ export function generateAssistantReply(
   return {
     markdown: UNKNOWN_RESPONSE_TEXT,
     actions: [
-      { label: 'Explore All Tools', to: '/#explore-all-tools', variant: 'primary' },
-      { label: 'Browse Categories', to: '/tools/', variant: 'secondary' },
+      { label: 'Browse All Tools', to: '/tools/', variant: 'primary' },
+      { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
     ],
   };
 }

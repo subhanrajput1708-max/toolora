@@ -9,6 +9,7 @@ import { useAiChat } from '../context/AiChatContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ToolIcon } from '../components/ToolIcon';
 import { ToolRenderer } from '../components/tools/ToolRenderer';
+import { ReviewsSection } from '../components/ReviewsSection';
 import { NotFoundPage } from './LegalPages';
 
 export function ToolDetailPage() {
@@ -123,6 +124,9 @@ export function ToolDetailPage() {
       <section className="bg-white rounded-2xl border border-[#DCE5F0] p-5 sm:p-7">
         <ToolRenderer slug={tool.slug} />
       </section>
+
+      {/* Tool Reviews & Ratings Directly After the Tool */}
+      <ReviewsSection toolSlug={tool.slug} toolName={tool.name} embedded />
 
       {/* Detailed Tool Supporting Sections */}
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

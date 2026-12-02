@@ -47,12 +47,12 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/tools/" className="text-[#C1D0E1] hover:text-white transition-colors">
-                  Tools
+                  All Tools
                 </Link>
               </li>
               <li>
-                <Link to="/#explore-all-tools" className="text-[#C1D0E1] hover:text-white transition-colors">
-                  Explore All Tools
+                <Link to="/reviews/" className="text-[#C1D0E1] hover:text-white transition-colors">
+                  Reviews &amp; Ratings
                 </Link>
               </li>
               <li>

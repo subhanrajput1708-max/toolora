@@ -11,6 +11,7 @@ function LegalSiteToolsOverview({ currentPath }: { currentPath: string }) {
     { label: 'Privacy Policy', to: '/privacy-policy/' },
     { label: 'Terms & Conditions', to: '/terms-and-conditions/' },
     { label: 'Disclaimer', to: '/disclaimer/' },
+    { label: 'Reviews & Ratings', to: '/reviews/' },
     { label: 'HTML Sitemap', to: '/sitemap/' },
     { label: 'About Us', to: '/about/' },
     { label: 'Contact Us', to: '/contact/' },
@@ -99,16 +100,16 @@ export function PrivacyPolicyPage() {
             2. Information You Voluntarily Provide
           </h2>
           <p>
-            You do not need to create an account, register, or submit personal details to use any of the {ALL_TOOLS.length} tools on TooloraHub or Toolora Assistant. You only share personal contact information (such as your name, email address, and message content) if you choose to contact Muhammad Subhan by email, phone, or via the Contact Us page.
+            You do not need to create an account, register, or submit personal details to use any of the {ALL_TOOLS.length} tools on TooloraHub or Toolora Assistant. You only share voluntary details if you choose to submit a public review (display name, 1–5 star rating, written comment, and—when submitted from a specific tool page—the tool name) in the Reviews &amp; Ratings section, or if you contact {SITE_CONFIG.developer.name} by email, phone, or via the Contact Us page. Please avoid entering sensitive personal data (such as private phone numbers, home addresses, or passwords) into public reviews.
           </p>
         </section>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            3. Local Browser-Based Processing
+            3. Local Browser-Based Tool Processing
           </h2>
           <p>
-            All {ALL_TOOLS.length} utilities on TooloraHub—including text editors, financial and math calculators, date utilities, unit converters, productivity timers, password generators, JSON formatters, and QR code generators—as well as <strong>Toolora Assistant</strong> execute locally inside your browser using client-side JavaScript. Text, numbers, dates, passwords, JSON payloads, and assistant queries stay in your device&apos;s browser memory and are not sent to an external AI API or saved to a TooloraHub database.
+            All {ALL_TOOLS.length} utilities on TooloraHub—including text editors, financial and math calculators, date utilities, unit converters, productivity timers, password generators, JSON formatters, and QR code generators—as well as <strong>Toolora Assistant</strong> execute locally inside your browser using client-side JavaScript. Text, numbers, dates, passwords, JSON payloads, and assistant queries stay in your device&apos;s browser memory and are not transmitted to an external AI API or saved to a TooloraHub tool database. (Voluntarily submitted public reviews are handled separately as described in Sections 5 and 9.)
           </p>
         </section>
 
@@ -123,10 +124,10 @@ export function PrivacyPolicyPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            5. Cookies &amp; Browser Local Storage
+            5. Cookies &amp; Browser Storage
           </h2>
           <p>
-            TooloraHub itself does not set authentication cookies, session tracking cookies, or advertising cookies, and the website&apos;s tools and Toolora Assistant do not write persistent user profiles to <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> or <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">sessionStorage</code>. All tool inputs and assistant history reset when you clear them or refresh the page. Your browser may still cache static files (such as stylesheets, scripts, or images) according to standard HTTP caching behavior.
+            TooloraHub does not set advertising cookies, tracking cookies, or behavioral user profiles. Tool inputs and Toolora Assistant messages run transiently in browser memory and reset when you clear them or refresh the page. Browser storage is used only in a single fallback case: when TooloraHub is served on a static host without the server reviews API, voluntarily submitted reviews are saved locally in <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">toolorahub_local_reviews_v1</code>) on your browser. Moderator tokens in the optional Manage Reviews panel exist solely in active in-memory React state until lock or page refresh. Your browser may also cache static assets according to standard HTTP caching behavior.
           </p>
         </section>
 
@@ -159,10 +160,10 @@ export function PrivacyPolicyPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            9. Data Security &amp; Retention
+            9. Data Security, Reviews Storage &amp; Retention
           </h2>
           <p>
-            Because tool inputs stay inside your browser session and TooloraHub does not maintain a database of user documents or assistant histories, clearing or refreshing your browser tab removes your active session data. When you send an email directly to {SITE_CONFIG.developer.email}, that correspondence is retained in the developer&apos;s email inbox only for as long as needed to respond to your support request, bug report, or feedback, and you may request deletion of your correspondence at any time.
+            Because tool inputs stay inside your browser tab, clearing or refreshing your browser removes active tool calculations and Toolora Assistant chat messages immediately. When the full-stack server is active and you submit a public review, your display name, rating, sanitized comment, timestamp, and optional tool reference are stored in the server reviews store solely to display community feedback, alongside a one-way cryptographic SHA-256 fingerprint hash used strictly for duplicate and spam protection (not displayed publicly). When you send an email directly to {SITE_CONFIG.developer.email}, that correspondence is retained only as long as needed to handle your inquiry.
           </p>
         </section>
 
@@ -171,7 +172,7 @@ export function PrivacyPolicyPage() {
             10. Your Privacy Choices &amp; Rights
           </h2>
           <p>
-            Depending on where you live, you may have rights to request access to, correction of, or deletion of personal contact emails you voluntarily sent to us, and to manage cookies or browser storage through your browser settings. Clearing your Toolora Assistant conversation or refreshing your browser discards active messages on screen immediately. To request deletion of prior email correspondence, write to {SITE_CONFIG.developer.email}.
+            Depending on where you live, you may have rights to request access to, correction of, or deletion of any public review you submitted or personal contact emails you voluntarily sent to us, and to clear browser storage (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code>) or cookies through your browser settings. To request removal of a submitted review or prior email correspondence, write to {SITE_CONFIG.developer.email}.
           </p>
         </section>
 
@@ -287,7 +288,16 @@ export function TermsPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            5. Tool Accuracy and Limitations
+            5. User-Submitted Reviews &amp; Ratings
+          </h2>
+          <p>
+            TooloraHub allows visitors to submit public star ratings (1–5) and written reviews on the homepage or individual tool pages. When posting a review, you agree to share honest, respectful feedback based on genuine experience and must not submit spam, abusive or defamatory content, promotional or malicious URLs, impersonation, or sensitive personal data. Submitted reviews (display name, rating, comment, date, and optional tool link) become publicly visible, and {SITE_CONFIG.developer.name} reserves the right to sanitize, hide, reject, or delete duplicate, automated, or policy-violating reviews at any time.
+          </p>
+        </section>
+
+        <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
+          <h2 className="font-display font-semibold text-lg text-[#12345A]">
+            6. Tool Accuracy and Limitations
           </h2>
           <p>
             Each utility is built using standard JavaScript formulas and algorithms. However, text parsing rules, floating-point rounding, date calculations across timezones, and unit conversion factors can have practical edge cases. TooloraHub does not guarantee that every output will satisfy specialized legal, accounting, medical, or engineering precision requirements.
@@ -296,7 +306,7 @@ export function TermsPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            6. Intellectual Property
+            7. Intellectual Property
           </h2>
           <p>
             The TooloraHub name, logo emblem, interface design, documentation copy, and website code are owned and maintained by {SITE_CONFIG.developer.name}. Any text, values, CSS snippets, or QR codes you generate from your own inputs remain yours to use freely in your projects.
@@ -305,7 +315,7 @@ export function TermsPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            7. Website Availability
+            8. Website Availability
           </h2>
           <p>
             We strive to keep TooloraHub fast and accessible, though temporary downtime, hosting maintenance, browser compatibility differences, or feature updates may occur from time to time. TooloraHub is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
@@ -314,7 +324,7 @@ export function TermsPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            8. Third-Party Links
+            9. Third-Party Links
           </h2>
           <p>
             TooloraHub may reference external web standards or resources. We do not control and are not responsible for the availability, accuracy, or policies of external websites.
@@ -323,7 +333,7 @@ export function TermsPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            9. Limitation of Liability
+            10. Limitation of Liability
           </h2>
           <p>
             To the fullest extent permitted by applicable law, TooloraHub and its developer ({SITE_CONFIG.developer.name}) shall not be liable for any indirect, incidental, consequential, or financial losses arising from your use of—or inability to use—the website, its tools, or Toolora Assistant.
@@ -332,7 +342,7 @@ export function TermsPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            10. Changes to Terms &amp; Contact Details
+            11. Changes to Terms &amp; Contact Details
           </h2>
           <p>
             We may update these Terms &amp; Conditions periodically as the platform evolves. Continued use of the site after changes are posted constitutes acceptance of the revised terms. Questions may be directed to{' '}
@@ -394,23 +404,33 @@ export function DisclaimerPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            3. Calculator &amp; Tool Guide Limitations
+            3. Calculator, Generator &amp; Developer Tool Limitations
           </h2>
           <p>
-            Our calculators—including the Percentage Calculator, Average Calculator, Ratio Calculator, BMI Calculator, Discount Calculator, Loan EMI Calculator, Compound Interest Calculator, Profit Margin Calculator, Age Calculator, Date Difference Calculator, Unit &amp; Storage Converters, and Time Calculator—use standard arithmetic and browser calendar dates:
+            Our calculators, converters, generators, and developer tools apply standard client-side logic and browser calendar dates within practical constraints:
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>Financial estimates (Loan EMI, Compound Interest, Profit Margin, Discount, and Tip) apply standard mathematical formulas and do not account for lender fees, taxes, compounding policy variations, or personalized financial advice.</li>
             <li>The BMI Calculator provides general informational Body Mass Index ranges and is not medical advice or a diagnostic measure of body composition or health.</li>
             <li>Date and age calculations depend on the local date configured on your device and treat weekdays as Monday through Friday without accounting for country-specific public holidays.</li>
             <li>Unit, length, weight, temperature, and data storage conversions apply standard conversion constants and should not replace certified laboratory, legal, or engineering instruments.</li>
+            <li>Security, generator, and developer utilities (such as Password Generator, Hash Generator, JSON Formatter, Regex Tester, URL/HTML Encoders, CSS Gradient Generator, and QR Code Generator) run locally in your browser; always store sensitive credentials safely and validate code or scannable QR prints before production release.</li>
             <li>Toolora Assistant provides local tool recommendations from TooloraHub&apos;s catalog; always open and verify results inside the dedicated utility or an authoritative reference.</li>
           </ul>
         </section>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            4. User Responsibility for Verifying Results
+            4. User Reviews &amp; Community Ratings
+          </h2>
+          <p>
+            Public reviews and star ratings displayed on the homepage and individual tool pages reflect the personal views of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or TooloraHub.
+          </p>
+        </section>
+
+        <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
+          <h2 className="font-display font-semibold text-lg text-[#12345A]">
+            5. User Responsibility for Verifying Results
           </h2>
           <p>
             Before using any output from TooloraHub in financial invoices, official forms, printed QR signage, production web code, or academic submissions, you are responsible for reviewing and verifying the final figures or generated text yourself.
@@ -419,7 +439,7 @@ export function DisclaimerPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            5. No Professional Advice &amp; No Guarantees
+            6. No Professional Advice &amp; No Guarantees
           </h2>
           <p>
             TooloraHub is an independent collection of software utilities. Nothing on this website constitutes legal, financial, accounting, tax, medical, or certified engineering advice, and we make no warranties or guarantees regarding uninterrupted availability or suitability for high-stakes compliance tasks.
@@ -428,7 +448,7 @@ export function DisclaimerPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            6. Third-Party Links &amp; Advertising Disclosure
+            7. Third-Party Links &amp; Advertising Disclosure
           </h2>
           <p>
             TooloraHub does not endorse or control third-party websites linked or referenced from external URLs you inspect with our tools. Currently, TooloraHub does not carry paid sponsored reviews or active third-party display ads; if advertising is added in the future to sustain free access, any sponsored or advertising placements will be clearly labeled.
@@ -437,7 +457,7 @@ export function DisclaimerPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            7. Contact Information
+            8. Contact Information
           </h2>
           <p>
             If you spot a formula issue or have questions about this Disclaimer, please contact {SITE_CONFIG.developer.name} at{' '}

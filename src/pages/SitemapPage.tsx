@@ -20,6 +20,11 @@ const MAIN_PAGES = [
     description: 'Filter, sort, and search all 50 free browser utilities across 7 categories.',
   },
   {
+    name: 'Reviews & Ratings',
+    to: '/reviews/',
+    description: 'Read genuine visitor reviews, sort by rating or date, and submit your own feedback.',
+  },
+  {
     name: 'About Us',
     to: '/about/',
     description: 'Learn about TooloraHub’s mission, local browser architecture, and developer Muhammad Subhan.',
@@ -35,17 +40,17 @@ const LEGAL_PAGES = [
   {
     name: 'Privacy Policy',
     to: '/privacy-policy/',
-    description: 'Local browser processing, Toolora Assistant data handling, cookies, and visitor rights.',
+    description: 'Local browser processing, Toolora Assistant, public reviews storage, cookies, and deletion rights.',
   },
   {
     name: 'Terms & Conditions',
     to: '/terms-and-conditions/',
-    description: 'Permitted usage, user verification responsibilities, accuracy limits, and ownership terms.',
+    description: 'Permitted usage, user review guidelines and moderation, accuracy limits, and ownership terms.',
   },
   {
     name: 'Disclaimer',
     to: '/disclaimer/',
-    description: 'General informational scope, financial/BMI/date calculation limitations, and external references.',
+    description: 'Informational scope, calculator, generator, and developer tool limits, plus community review disclaimers.',
   },
 ];
 

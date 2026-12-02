@@ -51,6 +51,6 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
     id: 'find-right-tool',
     question: 'How can I quickly find the right tool for my task?',
     answer:
-      'Use the Search Tools bar on the homepage, filter by category or collection (Featured, Popular, Recently Added) inside Explore All Tools, or open Toolora Assistant to describe what you want to calculate, convert, or edit.',
+      'Use the Search Tools bar and category tabs on the homepage, filter all 50 utilities on the All Tools page, or open Toolora Assistant to describe what you want to calculate, convert, or edit.',
   },
 ];
