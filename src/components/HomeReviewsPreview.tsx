@@ -7,6 +7,7 @@ import {
   type ReviewItem,
   type ReviewStats,
 } from '../utils/reviewsApi';
+import { ILLUSTRATIVE_SAMPLE_REVIEWS } from '../data/sampleReviews';
 import { StarRow } from './ReviewsSection';
 
 export function HomeReviewsPreview() {
@@ -32,6 +33,9 @@ export function HomeReviewsPreview() {
     };
   }, []);
 
+  const showIllustrativeFallback = !loading && recentReviews.length === 0;
+  const illustrativePreview = ILLUSTRATIVE_SAMPLE_REVIEWS.slice(0, 3);
+
   return (
     <section
       id="homepage-reviews"
@@ -39,7 +43,7 @@ export function HomeReviewsPreview() {
       className="bg-white border-t border-[#DCE5F0]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        {/* Compact Header + Rating Summary + Action Buttons */}
+        {/* Compact Header + Honest Rating Summary + Action Buttons */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
           <div className="space-y-2">
             <h2
@@ -56,7 +60,7 @@ export function HomeReviewsPreview() {
                   {stats.averageRating.toFixed(1)} / 5.0
                 </span>
               ) : (
-                <span className="font-medium text-[#4B617D]">No ratings yet</span>
+                <span className="font-medium text-[#4B617D]">No genuine ratings yet</span>
               )}
               <span aria-hidden="true" className="text-[#CBD7E6]">
                 |
@@ -85,25 +89,30 @@ export function HomeReviewsPreview() {
           </div>
         </div>
 
-        {/* 3 Recent Approved Reviews Preview */}
+        {/* Genuine Reviews Preview or Transparent Illustrative Examples */}
         {loading ? (
           <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 text-center text-sm text-[#5B708B]">
             Loading recent reviews...
           </div>
-        ) : recentReviews.length > 0 ? (
+        ) : !showIllustrativeFallback ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {recentReviews.map((item) => (
               <article
                 key={item.id}
                 className="flex flex-col justify-between rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 space-y-3"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <StarRow rating={item.rating} size="sm" />
                     <span className="text-xs font-semibold text-[#12345A] tabular-nums">
                       {item.rating}/5
                     </span>
                   </div>
+                  {item.title && (
+                    <h3 className="font-display font-semibold text-sm text-[#12345A]">
+                      {item.title}
+                    </h3>
+                  )}
                   <p className="text-sm text-[#39506B] leading-relaxed line-clamp-3 break-words">
                     {item.comment}
                   </p>
@@ -131,13 +140,51 @@ export function HomeReviewsPreview() {
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 sm:p-8 text-center space-y-2">
-            <p className="font-display font-semibold text-base text-[#12345A]">
-              Be the first to review ToolorHub
+          <div className="space-y-4">
+            <p className="text-xs sm:text-sm text-[#4B617D]">
+              <strong className="font-semibold text-[#12345A]">Illustrative Examples:</strong>{' '}
+              The cards below show example feedback layout while genuine visitor reviews are being collected. They are not real customer testimonials and are excluded from genuine rating totals.
             </p>
-            <p className="text-sm text-[#4B617D] max-w-lg mx-auto">
-              Only real visitor feedback is displayed here. Try any of our tools and share your genuine rating on the Reviews page.
-            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {illustrativePreview.map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col justify-between rounded-xl border border-dashed border-[#C8D7E8] bg-[#FAFBFD] p-5 space-y-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <StarRow rating={item.rating} size="sm" />
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0C8588]">
+                        Illustrative Example
+                      </span>
+                    </div>
+                    <h3 className="font-display font-semibold text-sm text-[#12345A]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#39506B] leading-relaxed line-clamp-3">
+                      {item.comment}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#E6EEF7] flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-display font-semibold text-[#12345A]">
+                      {item.name}
+                    </span>
+                    <div className="flex items-center gap-2 text-[#5B708B]">
+                      <Link
+                        to={`/tools/${item.toolSlug}/`}
+                        className="font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+                      >
+                        {item.toolName}
+                      </Link>
+                      <time dateTime={item.createdAt} className="tabular-nums">
+                        {formatReviewDate(item.createdAt)}
+                      </time>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         )}
       </div>

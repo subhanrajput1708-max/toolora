@@ -162,6 +162,12 @@ export default defineConfig(({ command }) => {
               description:
                 'Read the ToolorHub Disclaimer regarding general informational use, calculator and tool guide limitations, and verification responsibilities.',
             },
+            {
+              routePath: '/admin/reviews/',
+              title: 'Review Moderation | ToolorHub',
+              description: 'Restricted moderation interface for ToolorHub visitor reviews.',
+              robots: 'noindex, nofollow',
+            },
             ...ALL_TOOLS.map((tool) => ({
               routePath: tool.path,
               title: tool.metaTitle,

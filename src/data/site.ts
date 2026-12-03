@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   name: 'ToolorHub',
-  domain: 'https://toolorhub.online',
+  domain: 'https://www.toolorhub.online',
   tagline: 'Simple Tools. Smarter Everyday Work.',
   homeTitle: 'ToolorHub - Free Online Tools for Calculations, Text & Productivity',
   description:

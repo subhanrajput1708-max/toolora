@@ -10,8 +10,8 @@ const NAV_LINKS = [
   { to: '/', label: 'Home', matchType: 'home' as const },
   { to: '/tools/', label: 'Tools', matchType: 'prefix' as const },
   { to: '/reviews/', label: 'Reviews', matchType: 'prefix' as const },
-  { to: '/about/', label: 'About Us', matchType: 'prefix' as const },
-  { to: '/contact/', label: 'Contact Us', matchType: 'prefix' as const },
+  { to: '/about/', label: 'About', matchType: 'prefix' as const },
+  { to: '/contact/', label: 'Contact', matchType: 'prefix' as const },
 ];
 
 export function Header() {
@@ -104,7 +104,7 @@ export function Header() {
           </Link>
 
           {/* Zone 2: Clean single-line navigation links */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 lg:gap-7">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
             {NAV_LINKS.map((item) => {
               const active = isNavItemActive(item);
               return (
@@ -124,15 +124,8 @@ export function Header() {
             })}
           </nav>
 
-          {/* Zone 3: Developer attribution + Search trigger + mobile menu trigger */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to="/about/"
-              className="hidden lg:inline-block text-xs text-[#5B708B] hover:text-[#12345A] whitespace-nowrap shrink-0 transition-colors"
-            >
-              Developed by {SITE_CONFIG.developer.name}
-            </Link>
-
+          {/* Zone 3: Search trigger + mobile menu trigger */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -148,7 +141,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#D4E0EE] bg-white text-[#12345A] hover:bg-[#F5F8FC] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16C6C9]"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#D4E0EE] bg-white text-[#12345A] hover:bg-[#F5F8FC] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16C6C9]"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -157,16 +150,6 @@ export function Header() {
               )}
             </button>
           </div>
-        </div>
-
-        {/* Compact Developer Attribution for Mobile/Tablet */}
-        <div className="lg:hidden border-t border-[#EEF3F9] bg-[#FAFBFD] px-4 py-1 text-center">
-          <Link
-            to="/about/"
-            className="text-[11px] leading-tight text-[#5B708B] hover:text-[#12345A] transition-colors"
-          >
-            Developed by {SITE_CONFIG.developer.name}
-          </Link>
         </div>
 
         {/* Mobile Navigation Drawer */}

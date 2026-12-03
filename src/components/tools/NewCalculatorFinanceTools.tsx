@@ -204,12 +204,16 @@ export function RatioCalculatorTool() {
       propError = 'Enter non-zero values for A and B.';
     } else if (solveFor === 'D') {
       const c = Number(cStr);
-      if (cStr.trim() !== '' && Number.isFinite(c)) {
+      if (cStr.trim() === '' || !Number.isFinite(c)) {
+        propError = 'Enter a numeric value for C to solve D.';
+      } else {
         propResult = (b * c) / a;
       }
     } else {
       const d = Number(dStr);
-      if (dStr.trim() !== '' && Number.isFinite(d)) {
+      if (dStr.trim() === '' || !Number.isFinite(d)) {
+        propError = 'Enter a numeric value for D to solve C.';
+      } else {
         propResult = (a * d) / b;
       }
     }
@@ -1315,9 +1319,9 @@ export function LoanEmiCalculatorTool() {
             <StatTile label="Total Repayment" value={formatMoney(currency, computed.totalPayable)} />
           </div>
 
-          <div className="rounded-xl border border-[#DCE5F0] overflow-x-auto">
+          <div className="rounded-xl border border-[#DCE5F0] overflow-x-auto max-h-80 overflow-y-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#F8FBFF] border-b border-[#E2EAF4] text-[#5B708B]">
+              <thead className="bg-[#F8FBFF] border-b border-[#E2EAF4] text-[#5B708B] sticky top-0">
                 <tr>
                   <th className="py-2.5 px-4 font-semibold">Year</th>
                   <th className="py-2.5 px-4 font-semibold">Principal Paid</th>
@@ -1326,7 +1330,7 @@ export function LoanEmiCalculatorTool() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F0F4F9] font-mono tabular-nums text-[#12345A]">
-                {computed.yearly.slice(0, 30).map((row) => (
+                {computed.yearly.map((row) => (
                   <tr key={row.year}>
                     <td className="py-2 px-4 font-sans font-medium">Year {row.year}</td>
                     <td className="py-2 px-4">{formatMoney(currency, row.principalPaid)}</td>

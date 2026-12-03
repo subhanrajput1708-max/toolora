@@ -100,7 +100,7 @@ export function PrivacyPolicyPage() {
             2. Information You Voluntarily Provide
           </h2>
           <p>
-            You do not need to create an account, register, or submit personal details to use any of the {ALL_TOOLS.length} tools on ToolorHub or Toolora Assistant. You only share voluntary details if you choose to submit a public review (display name, 1–5 star rating, written comment, and—when submitted from a specific tool page—the tool name) in the Reviews &amp; Ratings section, or if you contact {SITE_CONFIG.developer.name} by email, phone, or via the Contact Us page. Please avoid entering sensitive personal data (such as private phone numbers, home addresses, or passwords) into public reviews.
+            You do not need to create an account, register, or submit personal details to use any of the {ALL_TOOLS.length} tools on ToolorHub or Toolora Assistant. You only share voluntary details if you choose to submit a review (display name, review title, 1–5 star rating, written message, and—when submitted from a specific tool page—the tool name) on the Reviews page or tool review form, or if you contact {SITE_CONFIG.developer.name} by email, phone, or via the Contact Us page. Please avoid entering sensitive personal data (such as private phone numbers, home addresses, or passwords) into public reviews.
           </p>
         </section>
 
@@ -109,7 +109,7 @@ export function PrivacyPolicyPage() {
             3. Local Browser-Based Tool Processing
           </h2>
           <p>
-            All {ALL_TOOLS.length} utilities on ToolorHub—including text editors, financial and math calculators, date utilities, unit converters, productivity timers, password generators, JSON formatters, and QR code generators—as well as <strong>Toolora Assistant</strong> execute locally inside your browser using client-side JavaScript. Text, numbers, dates, passwords, JSON payloads, and assistant queries stay in your device&apos;s browser memory and are not transmitted to an external AI API or saved to a ToolorHub tool database. (Voluntarily submitted public reviews are handled separately as described in Sections 5 and 9.)
+            All {ALL_TOOLS.length} utilities on ToolorHub—including text editors, financial and math calculators, date utilities, unit converters, productivity timers, password generators, JSON formatters, and QR code generators—as well as <strong>Toolora Assistant</strong> execute locally inside your browser using client-side JavaScript. Text, numbers, dates, passwords, JSON payloads, and assistant queries stay in your device&apos;s browser memory and are not transmitted to an external AI API or saved to a ToolorHub tool database. (Voluntarily submitted reviews are handled separately as described in Sections 5 and 9.)
           </p>
         </section>
 
@@ -127,7 +127,7 @@ export function PrivacyPolicyPage() {
             5. Cookies &amp; Browser Storage
           </h2>
           <p>
-            ToolorHub does not set advertising cookies, tracking cookies, or behavioral user profiles. Tool inputs and Toolora Assistant messages run transiently in browser memory and reset when you clear them or refresh the page. Browser storage is used only in a single fallback case: when ToolorHub is served on a static host without the server reviews API, voluntarily submitted reviews are saved locally in <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">toolorahub_local_reviews_v1</code>) on your browser. Moderator tokens in the optional Manage Reviews panel exist solely in active in-memory React state until lock or page refresh. Your browser may also cache static assets according to standard HTTP caching behavior.
+            ToolorHub itself does not set advertising cookies, tracking cookies, or behavioral user profiles. Tool inputs and Toolora Assistant messages run transiently in browser memory and reset when you clear them or refresh the page. Browser storage is used only in a single fallback case: when ToolorHub is served on a static host without the Node reviews API server, voluntarily submitted reviews are saved locally in <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">toolorahub_local_reviews_v1</code>) on your own browser. Moderator authentication tokens on the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console exist solely in active in-memory React state until lock or page refresh. Your browser may also cache static assets according to standard HTTP caching behavior.
           </p>
         </section>
 
@@ -142,10 +142,10 @@ export function PrivacyPolicyPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            7. Advertising &amp; Google AdSense Disclosure
+            7. Google AdSense &amp; Third-Party Advertising Disclosure
           </h2>
           <p>
-            At present, ToolorHub does not display third-party advertisements or load Google AdSense scripts. Should Google AdSense or another advertising network be enabled in the future to help support free tool hosting and maintenance, third-party vendors (including Google) may use cookies to serve ads based on a visitor&apos;s prior visits to this or other websites, and visitors would be able to manage personalized advertising preferences through Google&apos;s Ads Settings or applicable opt-out mechanisms. Any future addition of advertising will be reflected in an updated version of this policy.
+            At present, ToolorHub does not display third-party advertisements or load Google AdSense scripts. If Google AdSense or another third-party advertising vendor is enabled in the future to help sustain free tool hosting and maintenance, third-party vendors (including Google) may use advertising cookies (such as the Google DART/doubleclick cookie) to serve ads based on a visitor&apos;s prior visits to {SITE_CONFIG.domain} and other websites on the internet. Visitors would be able to opt out of personalized advertising by visiting Google Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#12345A] underline underline-offset-2">https://adssettings.google.com</a>) or the Digital Advertising Alliance opt-out portal (<a href="https://optout.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-[#12345A] underline underline-offset-2">https://optout.aboutads.info</a>). Any activation of advertising scripts will be reflected in an updated version of this policy.
           </p>
         </section>
 
@@ -160,10 +160,10 @@ export function PrivacyPolicyPage() {
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            9. Data Security, Reviews Storage &amp; Retention
+            9. Data Security, Reviews Moderation &amp; Retention
           </h2>
           <p>
-            Because tool inputs stay inside your browser tab, clearing or refreshing your browser removes active tool calculations and Toolora Assistant chat messages immediately. When the full-stack server is active and you submit a public review, your display name, rating, sanitized comment, timestamp, and optional tool reference are stored in the server reviews store solely to display community feedback, alongside a one-way cryptographic SHA-256 fingerprint hash used strictly for duplicate and spam protection (not displayed publicly). When you send an email directly to {SITE_CONFIG.developer.email}, that correspondence is retained only as long as needed to handle your inquiry.
+            Because tool inputs stay inside your browser tab, clearing or refreshing your browser removes active tool calculations and Toolora Assistant chat messages immediately. When the full-stack Node server is active and you submit a review, your display name, review title, rating, sanitized message, timestamp, and optional tool reference are stored in the server reviews store with a pending moderation status until approved via the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console, alongside a one-way cryptographic SHA-256 fingerprint hash used strictly for duplicate and spam prevention (not displayed publicly). When you send an email directly to {SITE_CONFIG.developer.email}, that correspondence is retained only as long as needed to handle your inquiry.
           </p>
         </section>
 
@@ -291,7 +291,7 @@ export function TermsPage() {
             5. User-Submitted Reviews &amp; Ratings
           </h2>
           <p>
-            ToolorHub allows visitors to submit public star ratings (1–5) and written reviews on the homepage or individual tool pages. When posting a review, you agree to share honest, respectful feedback based on genuine experience and must not submit spam, abusive or defamatory content, promotional or malicious URLs, impersonation, or sensitive personal data. Submitted reviews (display name, rating, comment, date, and optional tool link) become publicly visible, and {SITE_CONFIG.developer.name} reserves the right to sanitize, hide, reject, or delete duplicate, automated, or policy-violating reviews at any time.
+            ToolorHub allows visitors to submit star ratings (1–5), review titles, and written messages on the Reviews page or individual tool pages. When posting a review, you agree to share honest, respectful feedback based on genuine experience and must not submit spam, abusive or defamatory content, promotional or malicious URLs, impersonation, or sensitive personal data. When hosted with the server moderation database, submitted reviews enter a pending moderation queue until reviewed, and {SITE_CONFIG.developer.name} reserves the right to approve, sanitize, hide, reject, or delete duplicate, automated, or policy-violating reviews at any time. Clearly marked &ldquo;Illustrative Example&rdquo; cards shown on the Reviews page or homepage preview demonstrate card formatting only and are not genuine customer endorsements.
           </p>
         </section>
 
@@ -424,7 +424,7 @@ export function DisclaimerPage() {
             4. User Reviews &amp; Community Ratings
           </h2>
           <p>
-            Public reviews and star ratings displayed on the homepage and individual tool pages reflect the personal views of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or ToolorHub.
+            Approved visitor reviews and star ratings displayed on ToolorHub reflect the personal opinions of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or ToolorHub. Any review card marked &ldquo;Illustrative Example&rdquo; is a non-testimonial layout sample displayed for transparency until genuine visitor reviews are submitted, and such samples are excluded from genuine review counts and rating averages.
           </p>
         </section>
 

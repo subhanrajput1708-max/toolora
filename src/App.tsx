@@ -8,6 +8,7 @@ import { ToolDetailPage } from './pages/ToolDetailPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { ReviewsPage } from './pages/ReviewsPage';
+import { AdminReviewsPage } from './pages/AdminReviewsPage';
 import { SitemapPage } from './pages/SitemapPage';
 import {
   DisclaimerPage,
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/reviews" element={<ReviewsPage />} />
+            <Route path="/admin/reviews" element={<AdminReviewsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-and-conditions" element={<TermsPage />} />

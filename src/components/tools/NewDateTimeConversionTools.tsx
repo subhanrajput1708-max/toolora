@@ -1070,6 +1070,7 @@ function relativeLuminance(r: number, g: number, b: number): number {
 export function ColorConverterTool() {
   const [rgb, setRgb] = useState({ r: 22, g: 198, b: 201 });
   const [hexInput, setHexInput] = useState('#16C6C9');
+  const [hexError, setHexError] = useState('');
 
   const hex = useMemo(() => rgbToHex(rgb.r, rgb.g, rgb.b), [rgb]);
   const hsl = useMemo(() => rgbToHsl(rgb.r, rgb.g, rgb.b), [rgb]);
@@ -1082,11 +1083,15 @@ export function ColorConverterTool() {
       const g = parseInt(cleaned[1] + cleaned[1], 16);
       const b = parseInt(cleaned[2] + cleaned[2], 16);
       setRgb({ r, g, b });
+      setHexError('');
     } else if (/^[0-9A-Fa-f]{6}$/.test(cleaned)) {
       const r = parseInt(cleaned.slice(0, 2), 16);
       const g = parseInt(cleaned.slice(2, 4), 16);
       const b = parseInt(cleaned.slice(4, 6), 16);
       setRgb({ r, g, b });
+      setHexError('');
+    } else {
+      setHexError('Enter a valid 3-digit or 6-digit hexadecimal color (e.g., #16C6C9 or #F60).');
     }
   };
 
@@ -1098,12 +1103,14 @@ export function ColorConverterTool() {
     };
     setRgb(clean);
     setHexInput(rgbToHex(clean.r, clean.g, clean.b));
+    setHexError('');
   };
 
   const updateFromHsl = (next: { h: number; s: number; l: number }) => {
     const converted = hslToRgb(next.h, next.s, next.l);
     setRgb(converted);
     setHexInput(rgbToHex(converted.r, converted.g, converted.b));
+    setHexError('');
   };
 
   const lum = relativeLuminance(rgb.r, rgb.g, rgb.b);
@@ -1156,6 +1163,11 @@ export function ColorConverterTool() {
                 className="w-full h-11 px-3 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] font-mono text-sm text-[#12345A] focus:outline-none focus:border-[#16C6C9] focus:bg-white"
               />
             </div>
+            {hexError && (
+              <p role="alert" className="text-xs text-[#991B1B]">
+                {hexError}
+              </p>
+            )}
           </div>
 
           <div className="space-y-1.5">

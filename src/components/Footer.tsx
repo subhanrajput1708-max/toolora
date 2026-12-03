@@ -181,7 +181,7 @@ export function Footer() {
               href={`${SITE_CONFIG.domain}/`}
               className="text-[#DCE6F2] hover:text-[#6CE2E4] underline underline-offset-2"
             >
-              toolorhub.online
+              www.toolorhub.online
             </a>
             ). All rights reserved.
           </p>

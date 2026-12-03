@@ -23,59 +23,76 @@ export function ToolDetailPage() {
 
   const schema = useMemo(() => {
     if (!tool || !category) return undefined;
+
+    const graph: Array<Record<string, unknown>> = [
+      {
+        '@type': 'SoftwareApplication',
+        name: `${tool.name} — ToolorHub`,
+        url: `${SITE_CONFIG.domain}${tool.path}`,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'All',
+        browserRequirements: 'Requires JavaScript in a modern web browser',
+        description: tool.metaDescription,
+        author: {
+          '@type': 'Person',
+          name: SITE_CONFIG.developer.name,
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${SITE_CONFIG.domain}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'All Tools',
+            item: `${SITE_CONFIG.domain}/tools/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: category.shortName,
+            item: `${SITE_CONFIG.domain}/tools/?category=${category.id}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 4,
+            name: tool.name,
+            item: `${SITE_CONFIG.domain}${tool.path}`,
+          },
+        ],
+      },
+    ];
+
+    if (details && details.faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: details.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
     return {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'SoftwareApplication',
-          name: `${tool.name} — ToolorHub`,
-          url: `${SITE_CONFIG.domain}${tool.path}`,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'All',
-          browserRequirements: 'Requires JavaScript in a modern web browser',
-          description: tool.metaDescription,
-          author: {
-            '@type': 'Person',
-            name: SITE_CONFIG.developer.name,
-          },
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_CONFIG.domain}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'All Tools',
-              item: `${SITE_CONFIG.domain}/tools/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: category.shortName,
-              item: `${SITE_CONFIG.domain}/tools/?category=${category.id}`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 4,
-              name: tool.name,
-              item: `${SITE_CONFIG.domain}${tool.path}`,
-            },
-          ],
-        },
-      ],
+      '@graph': graph,
     };
-  }, [tool, category]);
+  }, [tool, category, details]);
 
   usePageMeta({
     title: tool ? tool.metaTitle : 'Tool Not Found | ToolorHub',
@@ -102,7 +119,7 @@ export function ToolDetailPage() {
         ]}
       />
 
-      {/* Tool Header & Introduction */}
+      {/* Tool Header & What This Tool Does */}
       <div className="mb-6 sm:mb-8">
         <div className="flex items-center gap-3">
           <span className="w-11 h-11 rounded-xl bg-[#12345A] text-[#16C6C9] inline-flex items-center justify-center shrink-0">
@@ -128,7 +145,7 @@ export function ToolDetailPage() {
       {/* Tool Reviews & Ratings Directly After the Tool */}
       <ReviewsSection toolSlug={tool.slug} toolName={tool.name} embedded />
 
-      {/* Detailed Tool Supporting Sections */}
+      {/* Detailed Tool Supporting Documentation */}
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-8 space-y-6">
           {/* How to Use */}
@@ -150,14 +167,60 @@ export function ToolDetailPage() {
 
           {details && (
             <>
-              {/* How Calculations / Processing Work */}
-              <section className="bg-white rounded-xl border border-[#DCE5F0] p-6 space-y-3">
+              {/* How Calculations / Processing Work + Formula Reference */}
+              <section className="bg-white rounded-xl border border-[#DCE5F0] p-6 space-y-4">
                 <h2 className="font-display font-bold text-xl text-[#12345A]">
                   How Processing &amp; Calculations Work
                 </h2>
                 <p className="text-sm sm:text-base text-[#39506B] leading-relaxed">
                   {details.howItWorks}
                 </p>
+
+                {details.formula && (
+                  <div className="rounded-lg border border-[#E2EAF4] bg-[#FAFBFD] p-4 space-y-1">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#0C8588]">
+                      Formula &amp; Calculation Reference
+                    </div>
+                    <p className="font-mono text-xs sm:text-sm text-[#12345A] break-words leading-relaxed">
+                      {details.formula}
+                    </p>
+                  </div>
+                )}
+              </section>
+
+              {/* Input Fields & Output Results Guide */}
+              <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="bg-white rounded-xl border border-[#DCE5F0] p-6">
+                  <h2 className="font-display font-bold text-lg text-[#12345A]">
+                    Input Fields Explained
+                  </h2>
+                  <dl className="mt-3.5 space-y-3">
+                    {details.inputsGuide.map((item, idx) => (
+                      <div key={idx} className="space-y-0.5">
+                        <dt className="text-sm font-semibold text-[#12345A]">{item.field}</dt>
+                        <dd className="text-sm text-[#4B617D] leading-relaxed">
+                          {item.explanation}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+
+                <div className="bg-white rounded-xl border border-[#DCE5F0] p-6">
+                  <h2 className="font-display font-bold text-lg text-[#12345A]">
+                    Outputs Explained
+                  </h2>
+                  <dl className="mt-3.5 space-y-3">
+                    {details.outputsGuide.map((item, idx) => (
+                      <div key={idx} className="space-y-0.5">
+                        <dt className="text-sm font-semibold text-[#12345A]">{item.output}</dt>
+                        <dd className="text-sm text-[#4B617D] leading-relaxed">
+                          {item.explanation}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </section>
 
               {/* Practical Examples */}
@@ -226,10 +289,16 @@ export function ToolDetailPage() {
                 </div>
               </section>
 
-              {/* Tool-Specific FAQs */}
-              <section className="bg-white rounded-xl border border-[#DCE5F0] p-6 space-y-4">
-                <h2 className="font-display font-bold text-xl text-[#12345A]">
-                  {tool.name} FAQs
+              {/* Dedicated Frequently Asked Questions */}
+              <section
+                aria-labelledby={`faq-heading-${tool.slug}`}
+                className="bg-white rounded-xl border border-[#DCE5F0] p-6 space-y-4"
+              >
+                <h2
+                  id={`faq-heading-${tool.slug}`}
+                  className="font-display font-bold text-xl text-[#12345A]"
+                >
+                  Frequently Asked Questions
                 </h2>
                 <div className="divide-y divide-[#EEF3F9] border-t border-[#EEF3F9]">
                   {details.faqs.map((faq, idx) => {

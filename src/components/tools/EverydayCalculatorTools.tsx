@@ -13,29 +13,51 @@ export function PercentageCalculatorTool() {
   const [fromVal, setFromVal] = useState('120');
   const [toVal, setToVal] = useState('150');
 
-  const res1 = useMemo(() => {
-    if (pctA.trim() === '' || ofB.trim() === '') return null;
+  const eval1 = useMemo(() => {
+    if (pctA.trim() === '' || ofB.trim() === '') {
+      return { value: null as number | null, error: 'Enter values for both X and Y.' };
+    }
     const a = Number(pctA);
     const b = Number(ofB);
-    if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
-    return (a / 100) * b;
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+      return { value: null, error: 'Enter valid finite numbers.' };
+    }
+    return { value: (a / 100) * b, error: '' };
   }, [pctA, ofB]);
 
-  const res2 = useMemo(() => {
-    if (partX.trim() === '' || wholeY.trim() === '') return null;
+  const eval2 = useMemo(() => {
+    if (partX.trim() === '' || wholeY.trim() === '') {
+      return { value: null as number | null, error: 'Enter values for both X and Y.' };
+    }
     const x = Number(partX);
     const y = Number(wholeY);
-    if (!Number.isFinite(x) || !Number.isFinite(y) || y === 0) return null;
-    return (x / y) * 100;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      return { value: null, error: 'Enter valid finite numbers.' };
+    }
+    if (y === 0) {
+      return { value: null, error: 'Whole value Y cannot be zero.' };
+    }
+    return { value: (x / y) * 100, error: '' };
   }, [partX, wholeY]);
 
-  const res3 = useMemo(() => {
-    if (fromVal.trim() === '' || toVal.trim() === '') return null;
+  const eval3 = useMemo(() => {
+    if (fromVal.trim() === '' || toVal.trim() === '') {
+      return { value: null as number | null, error: 'Enter both starting and ending values.' };
+    }
     const f = Number(fromVal);
     const t = Number(toVal);
-    if (!Number.isFinite(f) || !Number.isFinite(t) || f === 0) return null;
-    return ((t - f) / Math.abs(f)) * 100;
+    if (!Number.isFinite(f) || !Number.isFinite(t)) {
+      return { value: null, error: 'Enter valid finite numbers.' };
+    }
+    if (f === 0) {
+      return { value: null, error: 'Starting value cannot be zero.' };
+    }
+    return { value: ((t - f) / Math.abs(f)) * 100, error: '' };
   }, [fromVal, toVal]);
+
+  const res1 = eval1.value;
+  const res2 = eval2.value;
+  const res3 = eval3.value;
 
   const fmt = (n: number | null) => {
     if (n === null) return '—';
@@ -82,6 +104,11 @@ export function PercentageCalculatorTool() {
           </span>
           <CopyButton value={res1 !== null ? fmt(res1) : ''} label="Copy" />
         </div>
+        {eval1.error && (
+          <p role="alert" className="text-xs text-[#991B1B]">
+            {eval1.error}
+          </p>
+        )}
       </div>
 
       {/* Mode 2 */}
@@ -111,6 +138,11 @@ export function PercentageCalculatorTool() {
           </span>
           <CopyButton value={res2 !== null ? `${fmt(res2)}%` : ''} label="Copy" />
         </div>
+        {eval2.error && (
+          <p role="alert" className="text-xs text-[#991B1B]">
+            {eval2.error}
+          </p>
+        )}
       </div>
 
       {/* Mode 3 */}
@@ -144,6 +176,11 @@ export function PercentageCalculatorTool() {
             label="Copy"
           />
         </div>
+        {eval3.error && (
+          <p role="alert" className="text-xs text-[#991B1B]">
+            {eval3.error}
+          </p>
+        )}
       </div>
 
       <div className="flex justify-end">
@@ -861,7 +898,13 @@ export function TimeCalculatorTool() {
   const [overnight, setOvernight] = useState(false);
 
   const mathResult = useMemo(() => {
-    const safeNum = (v: string) => Math.max(0, Number(v) || 0);
+    const rawNums = [h1, m1, s1, h2, m2, s2].map((v) => (v.trim() === '' ? 0 : Number(v)));
+    const hasNegative = rawNums.some((n) => Number.isFinite(n) && n < 0);
+    const hasInvalid = rawNums.some((n) => !Number.isFinite(n));
+    const safeNum = (v: string) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.max(0, n) : 0;
+    };
     const total1 = Math.round(safeNum(h1) * 3600 + safeNum(m1) * 60 + safeNum(s1));
     const total2 = Math.round(safeNum(h2) * 3600 + safeNum(m2) * 60 + safeNum(s2));
     const diff = op === 'add' ? total1 + total2 : total1 - total2;
@@ -877,6 +920,11 @@ export function TimeCalculatorTool() {
       decimalHours: (diff / 3600).toFixed(2),
       totalMinutes: (diff / 60).toFixed(1),
       totalSeconds: diff,
+      warning: hasNegative
+        ? 'Negative time components were clamped to 0; use Subtract (−) between the two durations instead.'
+        : hasInvalid
+          ? 'Invalid non-numeric entries were treated as 0.'
+          : '',
     };
   }, [op, h1, m1, s1, h2, m2, s2]);
 
@@ -1027,6 +1075,12 @@ export function TimeCalculatorTool() {
               </div>
             </div>
           </div>
+
+          {mathResult.warning && (
+            <p role="status" className="text-xs text-[#991B1B]">
+              {mathResult.warning}
+            </p>
+          )}
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <StatTile label="Result (HH:MM:SS)" value={mathResult.formatted} />

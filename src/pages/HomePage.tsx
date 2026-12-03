@@ -45,12 +45,18 @@ export function HomePage() {
     path: '/',
   });
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (visibleTools.length === 1 && searchQuery.trim()) {
+    const trimmed = searchQuery.trim();
+    if (visibleTools.length === 1 && trimmed) {
       navigate(visibleTools[0].path);
-    } else if (searchQuery.trim()) {
-      navigate(`/tools/?q=${encodeURIComponent(searchQuery.trim())}`);
+      return;
+    }
+    const section = document.getElementById('tools-listing');
+    if (trimmed && section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (trimmed) {
+      navigate(`/tools/?q=${encodeURIComponent(trimmed)}`);
     } else {
       navigate('/tools/');
     }
@@ -62,24 +68,59 @@ export function HomePage() {
   };
 
   const isFiltered = selectedCategory !== 'all' || searchQuery.trim().length > 0;
+  const activeCategoryObj =
+    selectedCategory !== 'all' ? getCategoryById(selectedCategory) : null;
 
   return (
     <div>
-      {/* 2. Hero / Welcome Section */}
+      {/* Hero / Welcome Section with Prominent Tool Search */}
       <section className="bg-white border-b border-[#DCE5F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-sm font-semibold text-[#0C8588] tracking-wide mb-2.5">
+            <p className="text-xs sm:text-sm font-semibold text-[#0C8588] tracking-wide mb-2.5">
               {SITE_CONFIG.tagline}
             </p>
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#12345A] tracking-tight leading-[1.15] [text-wrap:balance]">
-              Free Online Tools for Everyday Tasks
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#12345A] tracking-tight leading-[1.12] [text-wrap:balance]">
+              Free Online Calculators &amp; Everyday Utilities
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#465C78] leading-relaxed max-w-2xl mx-auto">
-              Use {ALL_TOOLS.length} lightweight, browser-based utilities for writing, calculations, finance math, dates, conversions, productivity, and web tasks—with instant results and no sign-ups.
+              Use {ALL_TOOLS.length} browser-based tools for calculations, finance math, writing, dates, unit conversions, productivity, and web formatting—with instant results and no sign-ups.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            {/* Prominent Hero Search Bar */}
+            <form
+              onSubmit={handleHeroSearchSubmit}
+              role="search"
+              aria-label="Search ToolorHub tools"
+              className="mt-7 max-w-xl mx-auto flex items-center bg-[#F8FBFF] border border-[#C8D7E8] focus-within:bg-white focus-within:border-[#16C6C9] focus-within:ring-2 focus-within:ring-[#16C6C9]/20 rounded-xl p-1.5"
+            >
+              <Search className="w-4 h-4 text-[#0C8588] ml-3 shrink-0" aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={`Search ${ALL_TOOLS.length} tools — percentage, EMI, word counter, JSON...`}
+                aria-label="Search all tools"
+                className="w-full h-10 px-3 bg-transparent text-sm text-[#10243E] placeholder:text-[#6B809A] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="px-2 text-xs font-medium text-[#5B708B] hover:text-[#12345A]"
+                >
+                  Clear
+                </button>
+              )}
+              <button
+                type="submit"
+                className="h-10 px-4 sm:px-5 rounded-lg bg-[#12345A] text-white text-xs sm:text-sm font-semibold hover:bg-[#1A4678] transition-colors whitespace-nowrap shrink-0"
+              >
+                Find Tool
+              </button>
+            </form>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 to="/tools/"
                 className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-[#12345A] text-white text-sm font-semibold hover:bg-[#1A4678] transition-colors whitespace-nowrap"
@@ -108,98 +149,79 @@ export function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
-                100% Browser-Based
+                Runs Locally in Browser
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3 & 4. Search, Tool Categories & Complete Tools Listing Grid */}
+      {/* Tool Categories & Popular / Filtered Tools Grid */}
       <section
         id="tools-listing"
         aria-labelledby="tools-listing-heading"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <h2
               id="tools-listing-heading"
               className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]"
             >
-              Find &amp; Use Tools
+              {searchQuery.trim()
+                ? `Search Results (${visibleTools.length})`
+                : activeCategoryObj
+                  ? `${activeCategoryObj.name} (${visibleTools.length})`
+                  : 'Popular Tools & Categories'}
             </h2>
             <p className="mt-1 text-sm sm:text-base text-[#4B617D]">
-              Search across all {ALL_TOOLS.length} tools or filter by category right below.
+              {activeCategoryObj
+                ? activeCategoryObj.description
+                : 'Select a category below to browse tools directly, or open the full directory.'}
             </p>
-          </div>
-
-          <form
-            onSubmit={handleSearchSubmit}
-            role="search"
-            aria-label="Search ToolorHub tools"
-            className="w-full lg:w-[420px] flex items-center bg-white border border-[#C8D7E8] focus-within:border-[#16C6C9] focus-within:ring-2 focus-within:ring-[#16C6C9]/20 rounded-xl p-1"
-          >
-            <Search className="w-4 h-4 text-[#5B708B] ml-3 shrink-0" aria-hidden="true" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search word counter, EMI, JSON, password..."
-              aria-label="Search tools"
-              className="w-full h-10 px-2.5 bg-transparent text-sm text-[#10243E] placeholder:text-[#6B809A] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="h-9 px-4 rounded-lg bg-[#12345A] text-white text-xs sm:text-sm font-semibold hover:bg-[#1A4678] transition-colors whitespace-nowrap shrink-0"
-            >
-              Search
-            </button>
-          </form>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter tools by category">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
-                selectedCategory === 'all'
-                  ? 'bg-[#12345A] text-white'
-                  : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
-              }`}
-            >
-              Popular Picks
-            </button>
-            {TOOL_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
-                  selectedCategory === cat.id
-                    ? 'bg-[#12345A] text-white'
-                    : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
-                }`}
-              >
-                {cat.shortName} ({cat.toolCount})
-              </button>
-            ))}
           </div>
 
           {isFiltered && (
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-semibold text-[#12345A] hover:text-[#0C8588] underline underline-offset-2"
+              className="text-xs sm:text-sm font-semibold text-[#12345A] hover:text-[#0C8588] underline underline-offset-2 self-start sm:self-auto"
             >
               Reset filter
             </button>
           )}
         </div>
 
-        {/* Main Tools Grid */}
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap gap-2 mb-7" role="group" aria-label="Filter tools by category">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('all')}
+            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+              selectedCategory === 'all'
+                ? 'bg-[#12345A] text-white'
+                : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
+            }`}
+          >
+            Popular Tools
+          </button>
+          {TOOL_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                selectedCategory === cat.id
+                  ? 'bg-[#12345A] text-white'
+                  : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
+              }`}
+            >
+              {cat.shortName} ({cat.toolCount})
+            </button>
+          ))}
+        </div>
+
+        {/* Tools Grid */}
         {visibleTools.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleTools.map((tool) => {
@@ -273,10 +295,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. Compact Homepage Reviews Preview (Immediately After Tools Grid) */}
+      {/* Compact Homepage Reviews Section (Immediately After Tools Grid) */}
       <HomeReviewsPreview />
 
-      {/* 6. Developer Information — Muhammad Subhan (Before Footer) */}
+      {/* Developer Information — Muhammad Subhan (Before Footer) */}
       <section
         id="developer-info"
         aria-labelledby="developer-info-heading"

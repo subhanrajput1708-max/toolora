@@ -1,15 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  AlertCircle,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  Lock,
-  Shield,
-  Star,
-  Trash2,
-} from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Star, Trash2 } from 'lucide-react';
 import {
   RATING_LABELS,
   computeLocalStats,
@@ -21,6 +12,7 @@ import {
   type ReviewItem,
   type ReviewStats,
 } from '../utils/reviewsApi';
+import { ILLUSTRATIVE_SAMPLE_REVIEWS } from '../data/sampleReviews';
 
 type SortOption = 'newest' | 'highest' | 'lowest';
 
@@ -70,8 +62,9 @@ export function ReviewsSection({
   const [visibleCount, setVisibleCount] = useState(REVIEWS_PER_PAGE);
   const [sortBy, setSortBy] = useState<SortOption>('newest');
 
-  // Review form state
+  // Review submission form state
   const [name, setName] = useState('');
+  const [title, setTitle] = useState('');
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [comment, setComment] = useState('');
@@ -81,31 +74,19 @@ export function ReviewsSection({
   const [formSuccess, setFormSuccess] = useState('');
   const nameInputRef = useRef<HTMLInputElement>(null);
 
-  // Optional Admin Moderation state (token kept strictly in React memory)
-  const [showAdminPanel, setShowAdminPanel] = useState(false);
-  const [adminConfigured, setAdminConfigured] = useState(false);
-  const [adminToken, setAdminToken] = useState<string | null>(null);
-  const [adminPasscode, setAdminPasscode] = useState('');
-  const [adminBusy, setAdminBusy] = useState(false);
-  const [adminMessage, setAdminMessage] = useState('');
-
-  const loadReviews = useCallback(
-    async (token: string | null = null) => {
-      const result = await fetchReviewsFromSource({ toolSlug, adminToken: token });
-      setReviews(result.reviews);
-      setStats(result.stats);
-      setAdminConfigured(result.adminConfigured);
-      setStorageMode(result.storageMode);
-    },
-    [toolSlug]
-  );
+  const loadReviews = useCallback(async () => {
+    const result = await fetchReviewsFromSource({ toolSlug });
+    setReviews(result.reviews);
+    setStats(result.stats);
+    setStorageMode(result.storageMode);
+  }, [toolSlug]);
 
   useEffect(() => {
     setVisibleCount(REVIEWS_PER_PAGE);
     setFormError('');
     setFormSuccess('');
-    void loadReviews(adminToken);
-  }, [loadReviews, adminToken]);
+    void loadReviews();
+  }, [loadReviews]);
 
   useEffect(() => {
     if (!autoFocusForm) return;
@@ -145,6 +126,7 @@ export function ReviewsSection({
     }
 
     const cleanName = sanitizeClientInput(name).replace(/\s+/g, ' ');
+    const cleanTitle = sanitizeClientInput(title).replace(/\s+/g, ' ');
     const cleanComment = sanitizeClientInput(comment);
 
     if (cleanName.length < 2 || cleanName.length > 60) {
@@ -152,7 +134,15 @@ export function ReviewsSection({
       return;
     }
     if (/https?:\/\/|www\./i.test(cleanName)) {
-      setFormError('Please enter a name without website URLs.');
+      setFormError('Please enter a display name without website URLs.');
+      return;
+    }
+    if (cleanTitle.length < 3 || cleanTitle.length > 100) {
+      setFormError('Please enter a concise review title (3–100 characters).');
+      return;
+    }
+    if (/https?:\/\/|www\./i.test(cleanTitle)) {
+      setFormError('Please enter a review title without website URLs.');
       return;
     }
     if (rating < 1 || rating > 5) {
@@ -164,6 +154,14 @@ export function ReviewsSection({
       return;
     }
 
+    const urlMatches = cleanComment.match(/https?:\/\/|www\./gi) ?? [];
+    if (urlMatches.length > 2 || /(.)\1{14,}/.test(cleanComment)) {
+      setFormError(
+        'Your review looks like spam. Please remove excessive links or repeated characters.'
+      );
+      return;
+    }
+
     setSubmitting(true);
 
     if (storageMode === 'local') {
@@ -171,6 +169,7 @@ export function ReviewsSection({
       const duplicate = localItems.some(
         (r) =>
           r.name.toLowerCase() === cleanName.toLowerCase() &&
+          (r.title ?? '').toLowerCase() === cleanTitle.toLowerCase() &&
           (r.toolSlug ?? '') === (toolSlug ?? '') &&
           r.comment.toLowerCase() === cleanComment.toLowerCase()
       );
@@ -186,6 +185,7 @@ export function ReviewsSection({
             ? crypto.randomUUID()
             : `rev-${Date.now()}`,
         name: cleanName,
+        title: cleanTitle,
         rating,
         comment: cleanComment,
         ...(toolSlug ? { toolSlug } : {}),
@@ -201,6 +201,7 @@ export function ReviewsSection({
       setReviews(scoped.filter((r) => (r.status ?? 'approved') === 'approved'));
       setStats(computeLocalStats(scoped));
       setName('');
+      setTitle('');
       setRating(0);
       setComment('');
       setFormSuccess('Thank you! Your review has been saved in this browser.');
@@ -214,6 +215,7 @@ export function ReviewsSection({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: cleanName,
+          title: cleanTitle,
           rating,
           comment: cleanComment,
           ...(toolSlug ? { toolSlug } : {}),
@@ -225,21 +227,20 @@ export function ReviewsSection({
         ok?: boolean;
         error?: string;
         pendingApproval?: boolean;
-        review?: ReviewItem;
-        stats?: ReviewStats;
       };
       if (!res.ok || !data.ok) {
         setFormError(data.error || 'Could not submit your review right now.');
         return;
       }
 
-      await loadReviews(adminToken);
+      await loadReviews();
       setName('');
+      setTitle('');
       setRating(0);
       setComment('');
       setFormSuccess(
         data.pendingApproval
-          ? 'Thank you! Your review has been received and will appear once approved by a moderator.'
+          ? 'Thank you! Your review has been received and will appear publicly once approved by a moderator.'
           : 'Thank you! Your review has been published.'
       );
     } catch {
@@ -249,80 +250,15 @@ export function ReviewsSection({
     }
   };
 
-  const handleAdminAuth = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAdminMessage('');
-    if (!adminPasscode.trim()) {
-      setAdminMessage('Please enter an admin passcode.');
-      return;
-    }
-    setAdminBusy(true);
-    try {
-      const endpoint = adminConfigured ? '/api/reviews/admin/login' : '/api/reviews/admin/setup';
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ passcode: adminPasscode.trim() }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string; token?: string };
-      if (!res.ok || !data.ok || !data.token) {
-        setAdminMessage(data.error || 'Authentication failed.');
-        return;
-      }
-      setAdminToken(data.token);
-      setAdminConfigured(true);
-      setAdminPasscode('');
-      setAdminMessage('Moderation mode active.');
-      await loadReviews(data.token);
-    } catch {
-      setAdminMessage('Unable to reach moderation service.');
-    } finally {
-      setAdminBusy(false);
-    }
-  };
-
-  const handleUpdateStatus = async (item: ReviewItem, nextStatus: 'approved' | 'hidden') => {
-    if (!adminToken) return;
-    try {
-      const res = await fetch(`/api/reviews/${encodeURIComponent(item.id)}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${adminToken}`,
-        },
-        body: JSON.stringify({ status: nextStatus }),
-      });
-      if (res.ok) {
-        await loadReviews(adminToken);
-      }
-    } catch {
-      setAdminMessage('Could not update review status.');
-    }
-  };
-
-  const handleDeleteReview = async (id: string) => {
-    if (storageMode === 'local') {
-      const updatedAll = readLocalReviews().filter((r) => r.id !== id);
-      writeLocalReviews(updatedAll);
-      const scoped = toolSlug
-        ? updatedAll.filter((r) => r.toolSlug === toolSlug)
-        : updatedAll;
-      setReviews(scoped.filter((r) => (r.status ?? 'approved') === 'approved'));
-      setStats(computeLocalStats(scoped));
-      return;
-    }
-    if (!adminToken) return;
-    try {
-      const res = await fetch(`/api/reviews/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${adminToken}` },
-      });
-      if (res.ok) {
-        await loadReviews(adminToken);
-      }
-    } catch {
-      setAdminMessage('Could not delete review.');
-    }
+  const handleDeleteLocalReview = (id: string) => {
+    if (storageMode !== 'local') return;
+    const updatedAll = readLocalReviews().filter((r) => r.id !== id);
+    writeLocalReviews(updatedAll);
+    const scoped = toolSlug
+      ? updatedAll.filter((r) => r.toolSlug === toolSlug)
+      : updatedAll;
+    setReviews(scoped.filter((r) => (r.status ?? 'approved') === 'approved'));
+    setStats(computeLocalStats(scoped));
   };
 
   const visibleReviews = useMemo(
@@ -343,98 +279,29 @@ export function ReviewsSection({
 
   const innerContent = (
     <>
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          {isDedicatedPage ? (
-            <h1 id={headingId} className="font-display font-bold text-3xl sm:text-4xl text-[#12345A]">
-              {headingTitle}
-            </h1>
-          ) : (
-            <h2 id={headingId} className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]">
-              {headingTitle}
-            </h2>
-          )}
-          <p className="mt-2 text-sm sm:text-base text-[#4B617D] max-w-2xl leading-relaxed">
-            {headingSubtitle}
-          </p>
-        </div>
-
-        {storageMode === 'server' && (
-          <button
-            type="button"
-            onClick={() => setShowAdminPanel((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5B708B] hover:text-[#12345A] self-start sm:self-auto shrink-0"
-          >
-            <Shield className="w-3.5 h-3.5 text-[#0FA7AA]" aria-hidden="true" />
-            <span>{showAdminPanel ? 'Hide Moderation' : 'Manage Reviews'}</span>
-          </button>
+      <div className="mb-8">
+        {isDedicatedPage ? (
+          <h1 id={headingId} className="font-display font-bold text-3xl sm:text-4xl text-[#12345A]">
+            {headingTitle}
+          </h1>
+        ) : (
+          <h2 id={headingId} className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]">
+            {headingTitle}
+          </h2>
         )}
+        <p className="mt-2 text-sm sm:text-base text-[#4B617D] max-w-2xl leading-relaxed">
+          {headingSubtitle}
+        </p>
       </div>
 
-      {/* Optional Admin Moderation Drawer */}
-      {showAdminPanel && storageMode === 'server' && (
-        <div className="mb-8 rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5">
-          {!adminToken ? (
-            <form onSubmit={handleAdminAuth} className="flex flex-col sm:flex-row sm:items-end gap-3">
-              <div className="flex-1">
-                <label
-                  htmlFor={`admin-pass-${toolSlug ?? 'page'}`}
-                  className="block text-xs font-semibold text-[#12345A] mb-1"
-                >
-                  {adminConfigured
-                    ? 'Admin Passcode (to approve, hide, or delete reviews)'
-                    : 'First-Run Admin Setup: Choose a Moderation Passcode (min 8 chars)'}
-                </label>
-                <input
-                  id={`admin-pass-${toolSlug ?? 'page'}`}
-                  type="password"
-                  value={adminPasscode}
-                  onChange={(e) => setAdminPasscode(e.target.value)}
-                  placeholder={adminConfigured ? 'Enter admin passcode' : 'Create admin passcode'}
-                  className="w-full h-10 px-3 rounded-lg border border-[#D4E0EE] bg-white text-sm text-[#10243E] focus:outline-none focus:border-[#16C6C9]"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={adminBusy}
-                className="h-10 px-4 rounded-lg bg-[#12345A] text-white text-xs sm:text-sm font-semibold hover:bg-[#1A4678] disabled:opacity-60 whitespace-nowrap"
-              >
-                {adminBusy ? 'Checking...' : adminConfigured ? 'Unlock Moderation' : 'Save & Unlock'}
-              </button>
-              {adminMessage && (
-                <p className="text-xs text-[#991B1B] sm:self-center">{adminMessage}</p>
-              )}
-            </form>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#12345A] font-medium">
-                <Lock className="w-4 h-4 text-[#0C8588]" aria-hidden="true" />
-                <span>Moderation active — you can approve, hide, or delete reviews below.</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setAdminToken(null);
-                  setAdminMessage('');
-                  void loadReviews(null);
-                }}
-                className="px-3 py-1.5 rounded-lg border border-[#C8D7E8] bg-white text-xs font-semibold text-[#12345A] hover:border-[#16C6C9]"
-              >
-                Lock Moderation
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Summary + Review Submission Form */}
+        {/* Left Column: Genuine Summary + Review Submission Form */}
         <div className="lg:col-span-5 space-y-6">
           <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <div className="text-xs font-medium text-[#5B708B]">
-                  {toolName ? `${toolName} Rating` : 'Average Overall Rating'}
+                  {toolName ? `${toolName} Genuine Rating` : 'Average Genuine Rating'}
                 </div>
                 {stats.totalCount > 0 ? (
                   <div className="mt-1 flex items-baseline gap-2">
@@ -445,7 +312,7 @@ export function ReviewsSection({
                   </div>
                 ) : (
                   <div className="mt-1 font-display font-semibold text-xl text-[#12345A]">
-                    No ratings yet
+                    No genuine ratings yet
                   </div>
                 )}
               </div>
@@ -519,6 +386,30 @@ export function ReviewsSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name or nickname"
+                className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#6B809A] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
+              />
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label
+                  htmlFor={`review-title-${toolSlug ?? 'page'}`}
+                  className="block text-sm font-medium text-[#12345A]"
+                >
+                  Review Title <span className="text-[#C83E3B]">*</span>
+                </label>
+                <span className="text-xs text-[#5B708B] tabular-nums">
+                  {title.trim().length}/100
+                </span>
+              </div>
+              <input
+                id={`review-title-${toolSlug ?? 'page'}`}
+                type="text"
+                maxLength={100}
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Short summary of your experience"
                 className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#6B809A] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
               />
             </div>
@@ -626,19 +517,19 @@ export function ReviewsSection({
 
             {storageMode === 'local' && (
               <p className="text-xs text-[#5B708B] leading-relaxed">
-                Note: On static hosting without a review database server, reviews you submit are saved locally in this browser and are not shared across devices.
+                Note: On static hosting without the Node review server, submitted reviews are saved locally in this browser and are not shared across devices.
               </p>
             )}
           </form>
         </div>
 
-        {/* Right Column: Sort Bar + Submitted Reviews Feed */}
+        {/* Right Column: Genuine Visitor Reviews Feed */}
         <div className="lg:col-span-7 space-y-4">
           {storageMode !== 'loading' && reviews.length > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
               <p className="text-xs sm:text-sm font-medium text-[#4B617D] tabular-nums">
                 Showing {visibleReviews.length} of {sortedReviews.length}{' '}
-                {sortedReviews.length === 1 ? 'review' : 'reviews'}
+                {sortedReviews.length === 1 ? 'genuine review' : 'genuine reviews'}
               </p>
 
               <div className="flex items-center gap-2">
@@ -672,108 +563,72 @@ export function ReviewsSection({
           ) : visibleReviews.length > 0 ? (
             <>
               <div className="grid grid-cols-1 gap-4">
-                {visibleReviews.map((item) => {
-                  const isHidden = item.status === 'hidden';
-                  const isPending = item.status === 'pending';
-                  return (
-                    <article
-                      key={item.id}
-                      className={`rounded-xl border p-5 space-y-2.5 ${
-                        isHidden || isPending
-                          ? 'border-[#FECACA] bg-[#FEF2F2]/40'
-                          : 'border-[#DCE5F0] bg-[#FAFBFD]'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2 text-sm">
-                          <span className="font-display font-semibold text-[#12345A]">
-                            {item.name}
-                          </span>
-                          <span aria-hidden="true" className="text-[#94A8C0]">
-                            ·
-                          </span>
-                          <time
-                            dateTime={item.createdAt}
-                            className="text-xs text-[#5B708B] tabular-nums"
-                          >
-                            {formatReviewDate(item.createdAt)}
-                          </time>
-                          {!toolSlug && item.toolSlug && item.toolName && (
-                            <>
-                              <span aria-hidden="true" className="text-[#94A8C0]">
-                                ·
-                              </span>
-                              <Link
-                                to={`/tools/${item.toolSlug}/`}
-                                className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
-                              >
-                                {item.toolName}
-                              </Link>
-                            </>
-                          )}
-                          {(isHidden || isPending) && (
-                            <>
-                              <span aria-hidden="true" className="text-[#94A8C0]">
-                                ·
-                              </span>
-                              <span className="text-xs font-semibold text-[#991B1B]">
-                                {isPending ? 'Pending Approval' : 'Hidden by Moderator'}
-                              </span>
-                            </>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <StarRow rating={item.rating} size="sm" />
-                          <span className="text-xs font-semibold text-[#12345A] tabular-nums">
-                            {item.rating}/5
-                          </span>
-                        </div>
+                {visibleReviews.map((item) => (
+                  <article
+                    key={item.id}
+                    className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 text-sm">
+                        <span className="font-display font-semibold text-[#12345A]">
+                          {item.name}
+                        </span>
+                        <span aria-hidden="true" className="text-[#94A8C0]">
+                          ·
+                        </span>
+                        <time
+                          dateTime={item.createdAt}
+                          className="text-xs text-[#5B708B] tabular-nums"
+                        >
+                          {formatReviewDate(item.createdAt)}
+                        </time>
+                        {!toolSlug && item.toolSlug && item.toolName && (
+                          <>
+                            <span aria-hidden="true" className="text-[#94A8C0]">
+                              ·
+                            </span>
+                            <Link
+                              to={`/tools/${item.toolSlug}/`}
+                              className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+                            >
+                              {item.toolName}
+                            </Link>
+                          </>
+                        )}
                       </div>
 
-                      <p className="text-sm text-[#39506B] leading-relaxed whitespace-pre-line break-words">
-                        {item.comment}
-                      </p>
+                      <div className="flex items-center gap-2">
+                        <StarRow rating={item.rating} size="sm" />
+                        <span className="text-xs font-semibold text-[#12345A] tabular-nums">
+                          {item.rating}/5
+                        </span>
+                      </div>
+                    </div>
 
-                      {(adminToken || storageMode === 'local') && (
-                        <div className="pt-2 border-t border-[#E6EEF7] flex flex-wrap items-center gap-3 text-xs">
-                          {adminToken && (
-                            <>
-                              {item.status !== 'approved' && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleUpdateStatus(item, 'approved')}
-                                  className="inline-flex items-center gap-1 font-medium text-[#065F46] hover:underline"
-                                >
-                                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                                  <span>Approve</span>
-                                </button>
-                              )}
-                              {item.status !== 'hidden' && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleUpdateStatus(item, 'hidden')}
-                                  className="inline-flex items-center gap-1 font-medium text-[#12345A] hover:text-[#0C8588]"
-                                >
-                                  <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
-                                  <span>Hide</span>
-                                </button>
-                              )}
-                            </>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteReview(item.id)}
-                            className="inline-flex items-center gap-1 font-medium text-[#991B1B] hover:underline"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Delete</span>
-                          </button>
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
+                    {item.title && (
+                      <h3 className="font-display font-semibold text-base text-[#12345A]">
+                        {item.title}
+                      </h3>
+                    )}
+
+                    <p className="text-sm text-[#39506B] leading-relaxed whitespace-pre-line break-words">
+                      {item.comment}
+                    </p>
+
+                    {storageMode === 'local' && (
+                      <div className="pt-2 border-t border-[#E6EEF7] flex justify-end text-xs">
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteLocalReview(item.id)}
+                          className="inline-flex items-center gap-1 font-medium text-[#991B1B] hover:underline"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Remove from this browser</span>
+                        </button>
+                      </div>
+                    )}
+                  </article>
+                ))}
               </div>
 
               {remainingCount > 0 && (
@@ -791,15 +646,86 @@ export function ReviewsSection({
           ) : (
             <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-8 text-center space-y-2">
               <p className="font-display font-semibold text-base text-[#12345A]">
-                No reviews yet
+                No genuine visitor reviews yet
               </p>
               <p className="text-sm text-[#4B617D] max-w-md mx-auto">
-                Ratings and comments appear here only from genuine user submissions. Share the first review using the form.
+                Only real visitor submissions appear in the genuine reviews feed above. Share the first rating using the form.
               </p>
             </div>
           )}
         </div>
       </div>
+
+      {/* 8 Clearly Labeled Illustrative Example Review Cards on Main Reviews View */}
+      {!toolSlug && (
+        <div
+          aria-labelledby="illustrative-reviews-heading"
+          className="mt-10 pt-8 border-t border-[#E6EEF7] space-y-5"
+        >
+          <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-4 sm:p-5 flex items-start gap-3">
+            <Info className="w-5 h-5 text-[#0C8588] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="space-y-1">
+              <h2
+                id="illustrative-reviews-heading"
+                className="font-display font-bold text-lg sm:text-xl text-[#12345A]"
+              >
+                Illustrative Example Reviews ({ILLUSTRATIVE_SAMPLE_REVIEWS.length} Sample Cards)
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4B617D] leading-relaxed">
+                Notice: The {ILLUSTRATIVE_SAMPLE_REVIEWS.length} cards below are clearly labeled illustrative examples demonstrating how tool feedback appears on ToolorHub while genuine visitor reviews are collected. They are not verified customer testimonials and are not included in the genuine rating average above.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {ILLUSTRATIVE_SAMPLE_REVIEWS.map((sample) => (
+              <article
+                key={sample.id}
+                className="flex flex-col justify-between rounded-xl border border-dashed border-[#C8D7E8] bg-[#FAFBFD] p-5 space-y-2.5"
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs text-[#5B708B]">
+                      <span className="font-semibold uppercase tracking-wider text-[#0C8588]">
+                        Illustrative Example
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <time dateTime={sample.createdAt} className="tabular-nums">
+                        {formatReviewDate(sample.createdAt)}
+                      </time>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <StarRow rating={sample.rating} size="sm" />
+                      <span className="text-xs font-semibold text-[#12345A] tabular-nums">
+                        {sample.rating}/5
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="font-display font-semibold text-base text-[#12345A]">
+                    {sample.title}
+                  </h3>
+                  <p className="text-sm text-[#39506B] leading-relaxed">
+                    {sample.comment}
+                  </p>
+                </div>
+
+                <div className="pt-2.5 border-t border-[#E6EEF7] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-display font-semibold text-[#12345A]">
+                    {sample.name}
+                  </span>
+                  <Link
+                    to={`/tools/${sample.toolSlug}/`}
+                    className="font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+                  >
+                    {sample.toolName}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
     </>
   );
 

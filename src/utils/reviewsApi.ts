@@ -3,6 +3,7 @@ export type ReviewStatus = 'approved' | 'hidden' | 'pending';
 export interface ReviewItem {
   id: string;
   name: string;
+  title?: string;
   rating: number;
   comment: string;
   toolSlug?: string;
@@ -63,6 +64,7 @@ export function readLocalReviews(): ReviewItem[] {
           r !== null &&
           typeof r.id === 'string' &&
           typeof r.name === 'string' &&
+          (typeof r.title === 'undefined' || typeof r.title === 'string') &&
           typeof r.rating === 'number' &&
           typeof r.comment === 'string' &&
           typeof r.createdAt === 'string'

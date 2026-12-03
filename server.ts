@@ -21,6 +21,7 @@ export type ReviewStatus = 'approved' | 'hidden' | 'pending';
 export interface StoredReview {
   id: string;
   name: string;
+  title?: string;
   rating: number;
   comment: string;
   toolSlug?: string;
@@ -70,6 +71,7 @@ function readReviews(): StoredReview[] {
         item !== null &&
         typeof item.id === 'string' &&
         typeof item.name === 'string' &&
+        (typeof item.title === 'undefined' || typeof item.title === 'string') &&
         typeof item.rating === 'number' &&
         typeof item.comment === 'string' &&
         (item.status === 'approved' || item.status === 'hidden' || item.status === 'pending') &&
@@ -202,6 +204,7 @@ function toPublicReview(review: StoredReview, includeStatus = false) {
   return {
     id: review.id,
     name: review.name,
+    ...(review.title ? { title: review.title } : {}),
     rating: review.rating,
     comment: review.comment,
     ...(review.toolSlug ? { toolSlug: review.toolSlug } : {}),
@@ -278,10 +281,12 @@ async function startServer() {
     }
 
     const rawName = typeof body.name === 'string' ? body.name : '';
+    const rawTitle = typeof body.title === 'string' ? body.title : '';
     const rawComment = typeof body.comment === 'string' ? body.comment : '';
     const rawRating = Number(body.rating);
 
     const name = sanitizePlainText(rawName).replace(/\n+/g, ' ');
+    const title = sanitizePlainText(rawTitle).replace(/\n+/g, ' ');
     const comment = sanitizePlainText(rawComment).replace(/\n{3,}/g, '\n\n');
 
     if (name.length < 2 || name.length > 60) {
@@ -290,6 +295,14 @@ async function startServer() {
     }
     if (/https?:\/\/|www\./i.test(name)) {
       res.status(400).json({ ok: false, error: 'Please enter a display name without URLs.' });
+      return;
+    }
+    if (title.length < 3 || title.length > 100) {
+      res.status(400).json({ ok: false, error: 'Review title must be between 3 and 100 characters.' });
+      return;
+    }
+    if (/https?:\/\/|www\./i.test(title)) {
+      res.status(400).json({ ok: false, error: 'Please enter a review title without URLs.' });
       return;
     }
     if (!Number.isInteger(rawRating) || rawRating < 1 || rawRating > 5) {
@@ -320,7 +333,7 @@ async function startServer() {
 
     const fingerprint = crypto
       .createHash('sha256')
-      .update(`${name.toLowerCase()}::${toolSlug ?? 'site'}::${comment.toLowerCase()}`)
+      .update(`${name.toLowerCase()}::${title.toLowerCase()}::${toolSlug ?? 'site'}::${comment.toLowerCase()}`)
       .digest('hex');
 
     const reviews = readReviews();
@@ -339,12 +352,13 @@ async function startServer() {
       return;
     }
 
-    const requireApproval = (process.env.REVIEWS_REQUIRE_APPROVAL ?? '').trim().toLowerCase() === 'true';
+    const requireApproval = (process.env.REVIEWS_REQUIRE_APPROVAL ?? 'true').trim().toLowerCase() !== 'false';
     const initialStatus: ReviewStatus = requireApproval ? 'pending' : 'approved';
 
     const created: StoredReview = {
       id: crypto.randomUUID(),
       name,
+      title,
       rating: rawRating,
       comment,
       ...(toolSlug ? { toolSlug } : {}),
