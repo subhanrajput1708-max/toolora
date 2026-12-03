@@ -215,6 +215,18 @@ export default defineConfig(({ command }) => {
           ].join('\n');
 
           fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xmlBody, 'utf-8');
+
+          const rootDir = import.meta.dirname;
+          const cnameSrc = path.join(rootDir, 'CNAME');
+          const cnameDest = path.join(distDir, 'CNAME');
+          if (fs.existsSync(cnameSrc)) {
+            fs.copyFileSync(cnameSrc, cnameDest);
+          }
+
+          const nojekyllDest = path.join(distDir, '.nojekyll');
+          if (!fs.existsSync(nojekyllDest)) {
+            fs.writeFileSync(nojekyllDest, '', 'utf-8');
+          }
         },
       },
     ],

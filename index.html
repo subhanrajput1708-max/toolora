@@ -78,5 +78,52 @@
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        function showBootFallback() {
+          if (window.__TOOLORHUB_MOUNTED__) return;
+          var root = document.getElementById('root');
+          if (!root || root.childElementCount > 0) return;
+          var hasRawTsxEntry = !!document.querySelector('script[src$="' + '.tsx"]');
+          var box = document.createElement('div');
+          box.style.cssText =
+            'max-width:600px;margin:48px auto;padding:24px;background:#fff;border:1px solid #DCE5F0;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;color:#12345A;text-align:center;';
+          var title = document.createElement('h1');
+          title.style.cssText = 'margin:0 0 10px;font-size:20px;font-weight:700;';
+          title.textContent = hasRawTsxEntry
+            ? 'ToolorHub Build Folder Not Active'
+            : 'Unable to Load ToolorHub';
+          var msg = document.createElement('p');
+          msg.style.cssText = 'margin:0 0 16px;color:#4B617D;font-size:14px;line-height:1.5;';
+          msg.textContent = hasRawTsxEntry
+            ? 'This domain is currently serving raw source files instead of the compiled dist/ output. In GitHub Settings > Pages > Source, choose "GitHub Actions", or upload the built dist/ folder.'
+            : 'The application scripts could not finish loading in your browser. Please reload the page to try again.';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Reload Page';
+          btn.style.cssText =
+            'padding:10px 18px;border:0;border-radius:8px;background:#12345A;color:#fff;font-size:14px;font-weight:600;cursor:pointer;';
+          btn.onclick = function () {
+            window.location.reload();
+          };
+          box.appendChild(title);
+          box.appendChild(msg);
+          box.appendChild(btn);
+          root.appendChild(box);
+        }
+
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e && e.target && e.target.tagName === 'SCRIPT') {
+              showBootFallback();
+            }
+          },
+          true
+        );
+
+        window.setTimeout(showBootFallback, 3500);
+      })();
+    </script>
   </body>
 </html>

@@ -25,6 +25,7 @@ export default function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/index.html" element={<HomePage />} />
             <Route path="/tools" element={<AllToolsPage />} />
             <Route path="/tools/:slug" element={<ToolDetailPage />} />
             <Route path="/about" element={<AboutPage />} />
