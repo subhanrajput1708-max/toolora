@@ -390,7 +390,7 @@ export function ToolDetailPage() {
               onClick={() => openChat(tool.name)}
               className="w-full h-10 px-4 rounded-lg bg-[#12345A] text-white text-sm font-semibold hover:bg-[#1A4678] transition-colors inline-flex items-center justify-center gap-2"
             >
-              <span>Ask Toolora Assistant</span>
+              <span>View Tool Help Guide</span>
               <ArrowRight className="w-4 h-4 text-[#16C6C9]" aria-hidden="true" />
             </button>
           </div>

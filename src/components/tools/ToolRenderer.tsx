@@ -1,73 +1,92 @@
-import {
-  CaseConverterTool,
-  CharacterCounterTool,
-  DuplicateLineRemoverTool,
-  LineCounterTool,
-  TextCleanerTool,
-  TextDiffCheckerTool,
-  WordCounterTool,
-  WordFrequencyCounterTool,
-} from './TextWritingTools';
-import {
-  HtmlEntityConverterTool,
-  QrCodeGeneratorTool,
-  SlugGeneratorTool,
-  UrlEncoderDecoderTool,
-} from './WebInternetTools';
-import {
-  AgeCalculatorTool,
-  DateDifferenceCalculatorTool,
-  DiscountCalculatorTool,
-  PercentageCalculatorTool,
-  TimeCalculatorTool,
-  UnitConverterTool,
-} from './EverydayCalculatorTools';
-import {
-  GradientGeneratorTool,
-  LoremIpsumGeneratorTool,
-  ReadingTimeCalculatorTool,
-  TextReverserTool,
-} from './FileProductivityTools';
-import {
-  LineBreakFormatterTool,
-  ListSorterRandomizerTool,
-} from './NewTextTools';
-import {
-  AverageCalculatorTool,
-  BmiCalculatorTool,
-  CompoundInterestCalculatorTool,
-  FractionPercentageConverterTool,
-  FuelTripCostCalculatorTool,
-  LoanEmiCalculatorTool,
-  ProfitMarginCalculatorTool,
-  RatioCalculatorTool,
-  TipCalculatorTool,
-} from './NewCalculatorFinanceTools';
-import {
-  AddDaysToDateTool,
-  ColorConverterTool,
-  CountdownTimerTool,
-  DataStorageConverterTool,
-  LengthConverterTool,
-  NumberBaseConverterTool,
-  TemperatureConverterTool,
-  WeekNumberCalculatorTool,
-  WeightConverterTool,
-} from './NewDateTimeConversionTools';
-import {
-  ChecklistMakerTool,
-  JsonFormatterValidatorTool,
-  NotesFormatterTool,
-  PasswordGeneratorTool,
-  PomodoroTimerTool,
-  RandomNumberGeneratorTool,
-  SimpleTaskPlannerTool,
-  StopwatchTool,
-} from './NewProductivityWebTools';
+import { lazy, Suspense, type ComponentType } from 'react';
 
-export function ToolRenderer({ slug }: { slug: string }) {
+function lazyTool<T extends Record<string, ComponentType>>(
+  loader: () => Promise<T>,
+  exportName: keyof T
+) {
+  return lazy(async () => {
+    const mod = await loader();
+    return { default: mod[exportName] };
+  });
+}
+
+const loadTextWritingTools = () => import('./TextWritingTools');
+const loadWebInternetTools = () => import('./WebInternetTools');
+const loadEverydayCalculators = () => import('./EverydayCalculatorTools');
+const loadFileProductivityTools = () => import('./FileProductivityTools');
+const loadNewTextTools = () => import('./NewTextTools');
+const loadNewFinanceTools = () => import('./NewCalculatorFinanceTools');
+const loadNewConversionTools = () => import('./NewDateTimeConversionTools');
+const loadNewProductivityTools = () => import('./NewProductivityWebTools');
+
+const WordCounterTool = lazyTool(loadTextWritingTools, 'WordCounterTool');
+const CaseConverterTool = lazyTool(loadTextWritingTools, 'CaseConverterTool');
+const TextCleanerTool = lazyTool(loadTextWritingTools, 'TextCleanerTool');
+const DuplicateLineRemoverTool = lazyTool(loadTextWritingTools, 'DuplicateLineRemoverTool');
+const CharacterCounterTool = lazyTool(loadTextWritingTools, 'CharacterCounterTool');
+const TextDiffCheckerTool = lazyTool(loadTextWritingTools, 'TextDiffCheckerTool');
+const LineCounterTool = lazyTool(loadTextWritingTools, 'LineCounterTool');
+const WordFrequencyCounterTool = lazyTool(loadTextWritingTools, 'WordFrequencyCounterTool');
+
+const SlugGeneratorTool = lazyTool(loadWebInternetTools, 'SlugGeneratorTool');
+const UrlEncoderDecoderTool = lazyTool(loadWebInternetTools, 'UrlEncoderDecoderTool');
+const HtmlEntityConverterTool = lazyTool(loadWebInternetTools, 'HtmlEntityConverterTool');
+const QrCodeGeneratorTool = lazyTool(loadWebInternetTools, 'QrCodeGeneratorTool');
+
+const PercentageCalculatorTool = lazyTool(loadEverydayCalculators, 'PercentageCalculatorTool');
+const DiscountCalculatorTool = lazyTool(loadEverydayCalculators, 'DiscountCalculatorTool');
+const AgeCalculatorTool = lazyTool(loadEverydayCalculators, 'AgeCalculatorTool');
+const DateDifferenceCalculatorTool = lazyTool(loadEverydayCalculators, 'DateDifferenceCalculatorTool');
+const UnitConverterTool = lazyTool(loadEverydayCalculators, 'UnitConverterTool');
+const TimeCalculatorTool = lazyTool(loadEverydayCalculators, 'TimeCalculatorTool');
+
+const LoremIpsumGeneratorTool = lazyTool(loadFileProductivityTools, 'LoremIpsumGeneratorTool');
+const ReadingTimeCalculatorTool = lazyTool(loadFileProductivityTools, 'ReadingTimeCalculatorTool');
+const TextReverserTool = lazyTool(loadFileProductivityTools, 'TextReverserTool');
+const GradientGeneratorTool = lazyTool(loadFileProductivityTools, 'GradientGeneratorTool');
+
+const LineBreakFormatterTool = lazyTool(loadNewTextTools, 'LineBreakFormatterTool');
+const ListSorterRandomizerTool = lazyTool(loadNewTextTools, 'ListSorterRandomizerTool');
+
+const AverageCalculatorTool = lazyTool(loadNewFinanceTools, 'AverageCalculatorTool');
+const RatioCalculatorTool = lazyTool(loadNewFinanceTools, 'RatioCalculatorTool');
+const FractionPercentageConverterTool = lazyTool(loadNewFinanceTools, 'FractionPercentageConverterTool');
+const BmiCalculatorTool = lazyTool(loadNewFinanceTools, 'BmiCalculatorTool');
+const FuelTripCostCalculatorTool = lazyTool(loadNewFinanceTools, 'FuelTripCostCalculatorTool');
+const TipCalculatorTool = lazyTool(loadNewFinanceTools, 'TipCalculatorTool');
+const LoanEmiCalculatorTool = lazyTool(loadNewFinanceTools, 'LoanEmiCalculatorTool');
+const CompoundInterestCalculatorTool = lazyTool(loadNewFinanceTools, 'CompoundInterestCalculatorTool');
+const ProfitMarginCalculatorTool = lazyTool(loadNewFinanceTools, 'ProfitMarginCalculatorTool');
+
+const AddDaysToDateTool = lazyTool(loadNewConversionTools, 'AddDaysToDateTool');
+const WeekNumberCalculatorTool = lazyTool(loadNewConversionTools, 'WeekNumberCalculatorTool');
+const CountdownTimerTool = lazyTool(loadNewConversionTools, 'CountdownTimerTool');
+const LengthConverterTool = lazyTool(loadNewConversionTools, 'LengthConverterTool');
+const WeightConverterTool = lazyTool(loadNewConversionTools, 'WeightConverterTool');
+const TemperatureConverterTool = lazyTool(loadNewConversionTools, 'TemperatureConverterTool');
+const DataStorageConverterTool = lazyTool(loadNewConversionTools, 'DataStorageConverterTool');
+const ColorConverterTool = lazyTool(loadNewConversionTools, 'ColorConverterTool');
+const NumberBaseConverterTool = lazyTool(loadNewConversionTools, 'NumberBaseConverterTool');
+
+const PomodoroTimerTool = lazyTool(loadNewProductivityTools, 'PomodoroTimerTool');
+const StopwatchTool = lazyTool(loadNewProductivityTools, 'StopwatchTool');
+const ChecklistMakerTool = lazyTool(loadNewProductivityTools, 'ChecklistMakerTool');
+const SimpleTaskPlannerTool = lazyTool(loadNewProductivityTools, 'SimpleTaskPlannerTool');
+const NotesFormatterTool = lazyTool(loadNewProductivityTools, 'NotesFormatterTool');
+const RandomNumberGeneratorTool = lazyTool(loadNewProductivityTools, 'RandomNumberGeneratorTool');
+const PasswordGeneratorTool = lazyTool(loadNewProductivityTools, 'PasswordGeneratorTool');
+const JsonFormatterValidatorTool = lazyTool(loadNewProductivityTools, 'JsonFormatterValidatorTool');
+
+function ToolLoadingFallback() {
+  return (
+    <div className="py-12 text-center text-sm text-[#5B708B]" role="status" aria-live="polite">
+      Loading tool interface...
+    </div>
+  );
+}
+
+function renderToolBySlug(slug: string) {
   switch (slug) {
-    // Existing 22 tools (preserved cleanly)
     case 'word-counter':
       return <WordCounterTool />;
     case 'case-converter':
@@ -112,8 +131,6 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <TextReverserTool />;
     case 'gradient-generator':
       return <GradientGeneratorTool />;
-
-    // 28 New Tools
     case 'line-break-formatter':
       return <LineBreakFormatterTool />;
     case 'list-sorter-randomizer':
@@ -173,4 +190,10 @@ export function ToolRenderer({ slug }: { slug: string }) {
     default:
       return null;
   }
+}
+
+export function ToolRenderer({ slug }: { slug: string }) {
+  const element = renderToolBySlug(slug);
+  if (!element) return null;
+  return <Suspense fallback={<ToolLoadingFallback />}>{element}</Suspense>;
 }

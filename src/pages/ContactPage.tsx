@@ -1,16 +1,31 @@
+import { useState } from 'react';
 import { Bug, Lightbulb, Mail, MessageSquare, Phone, User } from 'lucide-react';
 import { SITE_CONFIG } from '../data/site';
 import { usePageMeta } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ContactForm } from '../components/ContactForm';
+import { ContactForm, type ContactInquiryType } from '../components/ContactForm';
 
 export function ContactPage() {
+  const [selectedInquiryType, setSelectedInquiryType] =
+    useState<ContactInquiryType>('tool-suggestion');
+
   usePageMeta({
     title: 'Contact Us — Suggestions, Bug Reports & Support | TooloraHub',
     description:
       'Get in touch with TooloraHub developer Muhammad Subhan to suggest a new tool, report a bug, or share feedback via email or phone.',
     path: '/contact/',
   });
+
+  const handleCardSelect = (type: ContactInquiryType) => {
+    setSelectedInquiryType(type);
+    const formEl = document.getElementById('contact-form');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    window.setTimeout(() => {
+      document.getElementById('contact-full-name')?.focus({ preventScroll: true });
+    }, 250);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
@@ -25,9 +40,17 @@ export function ContactPage() {
         </p>
       </div>
 
-      {/* What to Reach Out About */}
+      {/* What to Reach Out About (Interactive Pre-selectors) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-        <div className="bg-white rounded-xl border border-[#DCE5F0] p-5">
+        <button
+          type="button"
+          onClick={() => handleCardSelect('tool-suggestion')}
+          className={`text-left bg-white rounded-xl border p-5 transition-colors ${
+            selectedInquiryType === 'tool-suggestion'
+              ? 'border-[#16C6C9] ring-1 ring-[#16C6C9]/30'
+              : 'border-[#DCE5F0] hover:border-[#16C6C9]'
+          }`}
+        >
           <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#0C8588] inline-flex items-center justify-center">
             <Lightbulb className="w-4 h-4" aria-hidden="true" />
           </span>
@@ -37,9 +60,17 @@ export function ContactPage() {
           <p className="mt-1.5 text-sm text-[#4B617D] leading-relaxed">
             Missing a text helper, web formatter, or everyday calculator? Describe the task you want to simplify and what inputs or outputs would help most.
           </p>
-        </div>
+        </button>
 
-        <div className="bg-white rounded-xl border border-[#DCE5F0] p-5">
+        <button
+          type="button"
+          onClick={() => handleCardSelect('bug-report')}
+          className={`text-left bg-white rounded-xl border p-5 transition-colors ${
+            selectedInquiryType === 'bug-report'
+              ? 'border-[#16C6C9] ring-1 ring-[#16C6C9]/30'
+              : 'border-[#DCE5F0] hover:border-[#16C6C9]'
+          }`}
+        >
           <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#0C8588] inline-flex items-center justify-center">
             <Bug className="w-4 h-4" aria-hidden="true" />
           </span>
@@ -49,9 +80,17 @@ export function ContactPage() {
           <p className="mt-1.5 text-sm text-[#4B617D] leading-relaxed">
             Notice a calculation mismatch, mobile layout issue, or broken link? Include the tool name, what you entered, and your browser or device if possible.
           </p>
-        </div>
+        </button>
 
-        <div className="bg-white rounded-xl border border-[#DCE5F0] p-5">
+        <button
+          type="button"
+          onClick={() => handleCardSelect('feedback-support')}
+          className={`text-left bg-white rounded-xl border p-5 transition-colors ${
+            selectedInquiryType === 'feedback-support'
+              ? 'border-[#16C6C9] ring-1 ring-[#16C6C9]/30'
+              : 'border-[#DCE5F0] hover:border-[#16C6C9]'
+          }`}
+        >
           <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#0C8588] inline-flex items-center justify-center">
             <MessageSquare className="w-4 h-4" aria-hidden="true" />
           </span>
@@ -61,7 +100,7 @@ export function ContactPage() {
           <p className="mt-1.5 text-sm text-[#4B617D] leading-relaxed">
             Have questions about a specific tool, accessibility improvements, or site policies? Send a note anytime for a direct response.
           </p>
-        </div>
+        </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -101,13 +140,16 @@ export function ContactPage() {
               How This Form Works
             </h3>
             <p className="mt-1.5 text-xs text-[#5B708B] leading-relaxed">
-              TooloraHub runs as a static website without a backend email server. When you complete and submit the form, it validates your fields locally and opens a pre-filled email draft in your device&apos;s default email app addressed to {SITE_CONFIG.developer.email}. If your device does not have a mail app configured, you can copy the formatted message with one click after submitting.
+              TooloraHub runs as a static website without a backend email server. When you choose an inquiry type and submit the form, it validates your fields locally and opens a pre-filled email draft in your device&apos;s default email app addressed to {SITE_CONFIG.developer.email}. If no email app is configured, you can copy the formatted message with one click.
             </p>
           </div>
         </aside>
 
         <div className="lg:col-span-8">
-          <ContactForm />
+          <ContactForm
+            inquiryType={selectedInquiryType}
+            onInquiryTypeChange={setSelectedInquiryType}
+          />
         </div>
       </div>
     </div>

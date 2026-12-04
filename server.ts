@@ -42,8 +42,10 @@ interface RateBucket {
 }
 
 const ipRateBuckets = new Map<string, RateBucket>();
+const adminAuthBuckets = new Map<string, RateBucket>();
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX_REQUESTS = 5;
+const ADMIN_AUTH_MAX_ATTEMPTS = 8;
 const DUPLICATE_WINDOW_MS = 60 * 60 * 1000;
 
 function ensureDataDir(): void {
@@ -186,6 +188,19 @@ function checkRateLimit(clientIp: string): boolean {
   return true;
 }
 
+function checkAdminAuthRateLimit(clientIp: string): boolean {
+  const now = Date.now();
+  const bucket = adminAuthBuckets.get(clientIp) ?? { timestamps: [] };
+  bucket.timestamps = bucket.timestamps.filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (bucket.timestamps.length >= ADMIN_AUTH_MAX_ATTEMPTS) {
+    adminAuthBuckets.set(clientIp, bucket);
+    return false;
+  }
+  bucket.timestamps.push(now);
+  adminAuthBuckets.set(clientIp, bucket);
+  return true;
+}
+
 function computeStats(reviews: StoredReview[]) {
   const approved = reviews.filter((r) => r.status === 'approved');
   const totalCount = approved.length;
@@ -280,6 +295,17 @@ async function startServer() {
       return;
     }
 
+    if (typeof body.formOpenedAt === 'number' && Number.isFinite(body.formOpenedAt)) {
+      const elapsedMs = Date.now() - body.formOpenedAt;
+      if (elapsedMs >= 0 && elapsedMs < 1200) {
+        res.status(400).json({
+          ok: false,
+          error: 'Please take a moment to complete the review form before submitting.',
+        });
+        return;
+      }
+    }
+
     const rawName = typeof body.name === 'string' ? body.name : '';
     const rawTitle = typeof body.title === 'string' ? body.title : '';
     const rawComment = typeof body.comment === 'string' ? body.comment : '';
@@ -293,16 +319,16 @@ async function startServer() {
       res.status(400).json({ ok: false, error: 'Name must be between 2 and 60 characters.' });
       return;
     }
-    if (/https?:\/\/|www\./i.test(name)) {
-      res.status(400).json({ ok: false, error: 'Please enter a display name without URLs.' });
+    if (/https?:\/\/|www\.|@/i.test(name)) {
+      res.status(400).json({ ok: false, error: 'Please enter a display name without URLs or email addresses.' });
       return;
     }
     if (title.length < 3 || title.length > 100) {
       res.status(400).json({ ok: false, error: 'Review title must be between 3 and 100 characters.' });
       return;
     }
-    if (/https?:\/\/|www\./i.test(title)) {
-      res.status(400).json({ ok: false, error: 'Please enter a review title without URLs.' });
+    if (/https?:\/\/|www\.|@/i.test(title)) {
+      res.status(400).json({ ok: false, error: 'Please enter a review title without URLs or email addresses.' });
       return;
     }
     if (!Number.isInteger(rawRating) || rawRating < 1 || rawRating > 5) {
@@ -318,10 +344,13 @@ async function startServer() {
     }
 
     const urlMatches = comment.match(/https?:\/\/|www\./gi) ?? [];
-    if (urlMatches.length > 2 || /(.)\1{14,}/.test(comment)) {
+    const letterCount = (comment.match(/[A-Za-z]/g) ?? []).length;
+    const upperCount = (comment.match(/[A-Z]/g) ?? []).length;
+    const isAllCapsSpam = letterCount >= 20 && upperCount / letterCount > 0.8;
+    if (urlMatches.length > 1 || /(.)\1{10,}/.test(comment) || isAllCapsSpam) {
       res.status(400).json({
         ok: false,
-        error: 'Your review looks like spam. Please write genuine feedback without link flooding or repeated characters.',
+        error: 'Your review looks like spam. Please write genuine feedback without promotional links, repeated characters, or all-caps text.',
       });
       return;
     }
@@ -392,6 +421,14 @@ async function startServer() {
   });
 
   app.post('/api/reviews/admin/setup', (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (!checkAdminAuthRateLimit(clientIp)) {
+      res.status(429).json({
+        ok: false,
+        error: 'Too many authentication attempts. Please wait 15 minutes and try again.',
+      });
+      return;
+    }
     if (isAdminConfigured()) {
       res.status(409).json({
         ok: false,
@@ -425,6 +462,14 @@ async function startServer() {
   });
 
   app.post('/api/reviews/admin/login', (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (!checkAdminAuthRateLimit(clientIp)) {
+      res.status(429).json({
+        ok: false,
+        error: 'Too many login attempts. Please wait 15 minutes and try again.',
+      });
+      return;
+    }
     if (!isAdminConfigured()) {
       res.status(400).json({
         ok: false,

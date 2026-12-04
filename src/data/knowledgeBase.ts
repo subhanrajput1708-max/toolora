@@ -4,16 +4,16 @@ import { TOOL_DETAILS } from './toolDetails.ts';
 
 export const TOOLORA_ASSISTANT_NAME = 'Toolora Assistant';
 export const TOOLORA_ASSISTANT_SUBTITLE =
-  "Your smart guide to finding and using TooloraHub's free online tools.";
+  'Static local tool-help guide for all 50 browser utilities.';
 
-export const TOOLORA_ASSISTANT_GREETING = `Hi! Welcome to TooloraHub 👋 I'm ${TOOLORA_ASSISTANT_NAME}, your smart guide to finding and using all ${ALL_TOOLS.length} free online tools. Ask me what you want to calculate, convert, edit, or organize—or pick a quick question below.`;
+export const TOOLORA_ASSISTANT_GREETING = `Browse categories or search by task to see accurate instructions, features, and direct links for all ${ALL_TOOLS.length} free browser tools.`;
 
 export const TOOLORA_SUGGESTED_QUESTIONS: readonly string[] = [
-  'Show me all available tools',
-  'Find a calculator',
-  'What text tools do you have?',
-  'I need to convert units',
-  'Help me find the right tool',
+  'Percentage Calculator',
+  'Loan EMI Calculator',
+  'Text Cleaner',
+  'Word Counter',
+  'JSON Formatter & Validator',
 ];
 
 export interface WebsitePageKnowledge {

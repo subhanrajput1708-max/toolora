@@ -1,8 +1,11 @@
-import { useEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
-import { TooloraAiChat } from './TooloraAiChat';
+
+const TooloraAiChat = lazy(() =>
+  import('./TooloraAiChat').then((m) => ({ default: m.TooloraAiChat }))
+);
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname, search, hash, key } = useLocation();
@@ -34,7 +37,9 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
-      <TooloraAiChat />
+      <Suspense fallback={null}>
+        <TooloraAiChat />
+      </Suspense>
     </div>
   );
 }

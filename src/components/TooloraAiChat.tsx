@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowUpRight,
+  BookOpen,
+  Check,
   Compass,
-  Maximize2,
-  MessageSquareText,
   Minus,
-  Send,
-  Trash2,
+  Search,
   X,
 } from 'lucide-react';
 import {
@@ -15,160 +15,33 @@ import {
   TOOLORA_ASSISTANT_NAME,
   TOOLORA_ASSISTANT_SUBTITLE,
   TOOLORA_SUGGESTED_QUESTIONS,
+  TOOL_KNOWLEDGE_DATABASE,
+  type ToolKnowledgeEntry,
 } from '../data/knowledgeBase';
-import { ALL_TOOLS, type ToolCategoryId } from '../data/tools';
+import { ALL_TOOLS, TOOL_CATEGORIES, type ToolCategoryId } from '../data/tools';
 import { useAiChat } from '../context/AiChatContext';
-import {
-  generateAssistantReply,
-  type AssistantActionLink,
-  type AssistantConversationContext,
-} from '../utils/assistantEngine';
-
-interface ChatMessage {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-  actions?: AssistantActionLink[];
-}
-
-const INITIAL_MESSAGE: ChatMessage = {
-  id: 'greeting',
-  role: 'assistant',
-  content: TOOLORA_ASSISTANT_GREETING,
-};
-
-function renderFormattedInline(text: string): React.ReactNode[] {
-  // Parse safe internal Markdown links [Label](/path/) and **bold** / *italic* spans without raw HTML
-  const tokenRegex = /(\[[^\]]+\]\(\/[a-zA-Z0-9\-/?=&_#]*\))|(\*\*[^*]+\*\*)|(\*[^*]+\*)/g;
-  const nodes: React.ReactNode[] = [];
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = tokenRegex.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
-    }
-
-    const token = match[0];
-    if (token.startsWith('[')) {
-      const linkMatch = /^\[([^\]]+)\]\((\/[a-zA-Z0-9\-/?=&_#]*)\)$/.exec(token);
-      if (linkMatch) {
-        const [, label, href] = linkMatch;
-        nodes.push(
-          <Link
-            key={`${match.index}-${href}`}
-            to={href}
-            className="inline-flex items-center gap-0.5 font-semibold text-[#12345A] underline decoration-[#16C6C9] decoration-2 underline-offset-2 hover:text-[#0C8588] transition-colors"
-          >
-            <span>{label}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#0FA7AA] inline shrink-0" aria-hidden="true" />
-          </Link>
-        );
-      } else {
-        nodes.push(token);
-      }
-    } else if (token.startsWith('**') && token.endsWith('**')) {
-      nodes.push(
-        <strong key={`${match.index}-b`} className="font-semibold text-[#12345A]">
-          {token.slice(2, -2)}
-        </strong>
-      );
-    } else if (token.startsWith('*') && token.endsWith('*')) {
-      nodes.push(
-        <em key={`${match.index}-i`} className="italic text-[#39506B]">
-          {token.slice(1, -1)}
-        </em>
-      );
-    }
-
-    lastIndex = match.index + token.length;
-  }
-
-  if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
-  }
-
-  return nodes;
-}
-
-function FormattedAssistantMessage({ content }: { content: string }) {
-  const lines = content.split(/\r?\n/);
-
-  return (
-    <div className="space-y-1.5 text-sm leading-relaxed text-[#1E3552]">
-      {lines.map((line, idx) => {
-        const trimmed = line.trim();
-        if (!trimmed) {
-          return <div key={idx} className="h-1" aria-hidden="true" />;
-        }
-
-        const bulletMatch = /^[-*•]\s+(.+)$/.exec(trimmed);
-        if (bulletMatch) {
-          return (
-            <div key={idx} className="flex items-start gap-2 pl-1">
-              <span className="text-[#0FA7AA] font-bold mt-0.5" aria-hidden="true">
-                •
-              </span>
-              <span className="flex-1 min-w-0 break-words">
-                {renderFormattedInline(bulletMatch[1])}
-              </span>
-            </div>
-          );
-        }
-
-        const numberedMatch = /^(\d+\.)\s+(.+)$/.exec(trimmed);
-        if (numberedMatch) {
-          return (
-            <div key={idx} className="flex items-start gap-2 pl-0.5">
-              <span className="font-mono text-xs font-semibold text-[#0C8588] mt-0.5 tabular-nums shrink-0">
-                {numberedMatch[1]}
-              </span>
-              <span className="flex-1 min-w-0 break-words">
-                {renderFormattedInline(numberedMatch[2])}
-              </span>
-            </div>
-          );
-        }
-
-        return (
-          <p key={idx} className="break-words">
-            {renderFormattedInline(trimmed)}
-          </p>
-        );
-      })}
-    </div>
-  );
-}
+import { searchToolHelpEntries } from '../utils/assistantEngine';
+import { ToolIcon } from './ToolIcon';
 
 export function TooloraAiChat() {
   const { isOpen, openChat, toggleChat, closeChat, queuedPrompt, clearQueuedPrompt } = useAiChat();
-  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
-  const [input, setInput] = useState('');
+  const [query, setQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | ToolCategoryId>('all');
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [contextState, setContextState] = useState<AssistantConversationContext>({
-    lastToolSlug: null,
-    lastCategoryId: null,
-  });
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const lastSubmitStampRef = useRef<{ text: string; at: number } | null>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen && !isMinimized) {
       const timer = window.setTimeout(() => {
-        inputRef.current?.focus();
+        searchInputRef.current?.focus();
       }, 60);
       return () => window.clearTimeout(timer);
     }
   }, [isOpen, isMinimized]);
-
-  useEffect(() => {
-    if (isOpen && !isMinimized) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    }
-  }, [messages, isOpen, isMinimized]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -181,96 +54,65 @@ export function TooloraAiChat() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, closeChat]);
 
-  const handlePromptSend = (rawText: string) => {
-    const trimmed = rawText.trim();
-    const now = Date.now();
-
-    // Prevent accidental rapid double-click duplicate submissions within 250ms
-    if (
-      lastSubmitStampRef.current &&
-      lastSubmitStampRef.current.text === trimmed &&
-      now - lastSubmitStampRef.current.at < 250
-    ) {
-      return;
-    }
-    lastSubmitStampRef.current = { text: trimmed, at: now };
-
+  useEffect(() => {
+    if (!isOpen || !queuedPrompt) return;
+    const incoming = queuedPrompt.trim();
+    clearQueuedPrompt();
     setIsMinimized(false);
+    setSelectedCategory('all');
 
-    if (!trimmed) {
-      const reply = generateAssistantReply('', contextState);
-      setMessages((prev) => {
-        const last = prev[prev.length - 1];
-        if (last?.id.startsWith('empty-hint-')) {
-          return prev;
-        }
-        return [
-          ...prev,
-          {
-            id: `empty-hint-${now}`,
-            role: 'assistant',
-            content: reply.markdown,
-            actions: reply.actions,
-          },
-        ];
-      });
-      inputRef.current?.focus();
+    const exactTool = TOOL_KNOWLEDGE_DATABASE.find(
+      (item) =>
+        item.name.toLowerCase() === incoming.toLowerCase() ||
+        item.slug.toLowerCase() === incoming.toLowerCase()
+    );
+    if (exactTool) {
+      setSelectedSlug(exactTool.slug);
+      setQuery('');
       return;
     }
 
-    const reply = generateAssistantReply(trimmed, contextState);
-    const nextToolSlug: string | null = reply.matchedToolSlug ?? contextState.lastToolSlug ?? null;
-    const nextCategoryId: ToolCategoryId | null =
-      reply.matchedCategoryId ?? contextState.lastCategoryId ?? null;
+    if (incoming.toLowerCase() === 'help me find the right tool') {
+      setSelectedSlug(null);
+      setQuery('');
+      return;
+    }
 
-    setContextState({
-      lastToolSlug: nextToolSlug,
-      lastCategoryId: nextCategoryId,
-    });
-
-    const userMsg: ChatMessage = {
-      id: `user-${now}-${Math.random().toString(36).slice(2, 6)}`,
-      role: 'user',
-      content: trimmed,
-    };
-
-    const assistantMsg: ChatMessage = {
-      id: `assistant-${now}-${Math.random().toString(36).slice(2, 6)}`,
-      role: 'assistant',
-      content: reply.markdown,
-      actions: reply.actions,
-    };
-
-    setMessages((prev) => [...prev, userMsg, assistantMsg]);
-    setInput('');
-  };
+    setSelectedSlug(null);
+    setQuery(incoming);
+  }, [isOpen, queuedPrompt, clearQueuedPrompt]);
 
   useEffect(() => {
-    if (isOpen && queuedPrompt) {
-      const prompt = queuedPrompt;
-      clearQueuedPrompt();
-      setIsMinimized(false);
-      handlePromptSend(prompt);
-    }
-  }, [isOpen, queuedPrompt]);
+    scrollAreaRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [selectedSlug, selectedCategory]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    handlePromptSend(input);
+  const matchingEntries = useMemo(
+    () => searchToolHelpEntries(query, selectedCategory),
+    [query, selectedCategory]
+  );
+
+  const selectedEntry: ToolKnowledgeEntry | null = useMemo(() => {
+    if (!selectedSlug) return null;
+    return TOOL_KNOWLEDGE_DATABASE.find((entry) => entry.slug === selectedSlug) ?? null;
+  }, [selectedSlug]);
+
+  const relatedEntries: ToolKnowledgeEntry[] = useMemo(() => {
+    if (!selectedEntry) return [];
+    return selectedEntry.relatedToolSlugs
+      .map((slug) => TOOL_KNOWLEDGE_DATABASE.find((entry) => entry.slug === slug))
+      .filter((entry): entry is ToolKnowledgeEntry => Boolean(entry));
+  }, [selectedEntry]);
+
+  const handleReset = () => {
+    setQuery('');
+    setSelectedCategory('all');
+    setSelectedSlug(null);
+    searchInputRef.current?.focus();
   };
-
-  const handleClearChat = () => {
-    setMessages([INITIAL_MESSAGE]);
-    setContextState({ lastToolSlug: null, lastCategoryId: null });
-    setInput('');
-    inputRef.current?.focus();
-  };
-
-  const showSuggestions = messages.length === 1;
 
   return (
     <>
-      {/* Minimized Compact Bar (preserves conversation while collapsed) */}
+      {/* Minimized Compact Bar */}
       {isOpen && isMinimized && (
         <div
           role="region"
@@ -285,9 +127,9 @@ export function TooloraAiChat() {
             }}
             className="flex items-center gap-2 min-w-0 text-left flex-1"
           >
-            <Compass className="w-4 h-4 text-[#16C6C9] shrink-0" aria-hidden="true" />
+            <BookOpen className="w-4 h-4 text-[#16C6C9] shrink-0" aria-hidden="true" />
             <span className="font-display font-semibold text-xs sm:text-sm truncate">
-              {TOOLORA_ASSISTANT_NAME} ({Math.max(0, messages.length - 1)} msgs)
+              {selectedEntry ? selectedEntry.name : `${TOOLORA_ASSISTANT_NAME} (${ALL_TOOLS.length} Tools)`}
             </span>
           </button>
           <div className="flex items-center gap-1 shrink-0">
@@ -295,10 +137,10 @@ export function TooloraAiChat() {
               type="button"
               onClick={() => setIsMinimized(false)}
               aria-label={`Expand ${TOOLORA_ASSISTANT_NAME}`}
-              title="Expand chat"
+              title="Expand tool guide"
               className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#C1D0E1] hover:text-white hover:bg-[#1A4678]"
             >
-              <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -308,7 +150,7 @@ export function TooloraAiChat() {
                 triggerRef.current?.focus();
               }}
               aria-label={`Close ${TOOLORA_ASSISTANT_NAME}`}
-              title="Close chat"
+              title="Close tool guide"
               className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#C1D0E1] hover:text-white hover:bg-[#1A4678]"
             >
               <X className="w-4 h-4" aria-hidden="true" />
@@ -317,19 +159,19 @@ export function TooloraAiChat() {
         </div>
       )}
 
-      {/* Floating Assistant Panel */}
+      {/* Floating Static Tool-Help Guide Panel */}
       {isOpen && !isMinimized && (
         <section
           role="dialog"
           aria-modal="false"
           aria-label={`${TOOLORA_ASSISTANT_NAME} — ${TOOLORA_ASSISTANT_SUBTITLE}`}
-          className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[410px] max-h-[min(620px,calc(100dvh-6.5rem))] flex flex-col bg-white rounded-2xl border border-[#C8D7E8] shadow-2xl overflow-hidden"
+          className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[420px] max-h-[min(640px,calc(100dvh-6.5rem))] flex flex-col bg-white rounded-2xl border border-[#C8D7E8] shadow-2xl overflow-hidden"
         >
           {/* Header */}
           <div className="bg-[#12345A] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="w-9 h-9 rounded-xl bg-[#1A4678] border border-[#2B5D96] text-[#16C6C9] inline-flex items-center justify-center shrink-0">
-                <Compass className="w-5 h-5" aria-hidden="true" />
+                <BookOpen className="w-5 h-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <h2 className="font-display font-bold text-sm text-white truncate">
@@ -342,19 +184,9 @@ export function TooloraAiChat() {
             <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
-                onClick={handleClearChat}
-                disabled={messages.length <= 1}
-                aria-label="Clear conversation"
-                title="Clear conversation"
-                className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#C1D0E1] hover:text-white hover:bg-[#1A4678] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-              >
-                <Trash2 className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
                 onClick={() => setIsMinimized(true)}
                 aria-label={`Minimize ${TOOLORA_ASSISTANT_NAME}`}
-                title="Minimize chat"
+                title="Minimize tool guide"
                 className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#C1D0E1] hover:text-white hover:bg-[#1A4678] transition-colors"
               >
                 <Minus className="w-4 h-4" aria-hidden="true" />
@@ -366,7 +198,7 @@ export function TooloraAiChat() {
                   triggerRef.current?.focus();
                 }}
                 aria-label={`Close ${TOOLORA_ASSISTANT_NAME}`}
-                title="Close chat"
+                title="Close tool guide"
                 className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#C1D0E1] hover:text-white hover:bg-[#1A4678] transition-colors"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -374,116 +206,346 @@ export function TooloraAiChat() {
             </div>
           </div>
 
-          {/* Scrollable Message History */}
-          <div
-            aria-live="polite"
-            className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[#F8FBFF]"
-          >
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+          {/* Static Search Bar & Category Filter */}
+          <div className="p-3 bg-[#F8FBFF] border-b border-[#DCE5F0] space-y-2.5 shrink-0">
+            <div className="relative flex items-center">
+              <Search
+                className="w-4 h-4 text-[#0C8588] absolute left-3 pointer-events-none"
+                aria-hidden="true"
+              />
+              <label htmlFor="toolora-help-search" className="sr-only">
+                Search all {ALL_TOOLS.length} tools in the help guide
+              </label>
+              <input
+                id="toolora-help-search"
+                ref={searchInputRef}
+                type="search"
+                value={query}
+                maxLength={120}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelectedSlug(null);
+                }}
+                placeholder={`Search ${ALL_TOOLS.length} tools (e.g. EMI, clean text, QR)...`}
+                className="w-full h-10 pl-9 pr-14 rounded-xl border border-[#C8D7E8] bg-white text-sm text-[#10243E] placeholder:text-[#6B809A] focus:outline-none focus:border-[#16C6C9]"
+              />
+              {(query || selectedCategory !== 'all' || selectedSlug) && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="absolute right-2.5 text-xs font-semibold text-[#0C8588] hover:text-[#12345A]"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSelectedSlug(null);
+                }}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  selectedCategory === 'all' && !selectedSlug
+                    ? 'bg-[#12345A] text-white'
+                    : 'bg-white border border-[#D4E0EE] text-[#39506B] hover:border-[#16C6C9]'
+                }`}
               >
-                {msg.role === 'user' ? (
-                  <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#12345A] text-white px-3.5 py-2.5 text-sm leading-relaxed break-words shadow-xs">
-                    {msg.content}
+                All ({ALL_TOOLS.length})
+              </button>
+              {TOOL_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setSelectedSlug(null);
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                    selectedCategory === cat.id && !selectedSlug
+                      ? 'bg-[#12345A] text-white'
+                      : 'bg-white border border-[#D4E0EE] text-[#39506B] hover:border-[#16C6C9]'
+                  }`}
+                >
+                  {cat.shortName}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Static Guide Body */}
+          <div
+            ref={scrollAreaRef}
+            className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-white"
+          >
+            {selectedEntry ? (
+              <div className="space-y-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlug(null)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C8588] hover:text-[#12345A]"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Back to tool list</span>
+                </button>
+
+                <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-4 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <span className="w-9 h-9 rounded-lg bg-[#12345A] text-[#16C6C9] inline-flex items-center justify-center shrink-0">
+                      <ToolIcon slug={selectedEntry.slug} className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold text-[#0C8588]">
+                        {selectedEntry.category}
+                      </p>
+                      <h3 className="font-display font-bold text-base text-[#12345A]">
+                        {selectedEntry.name}
+                      </h3>
+                    </div>
                   </div>
-                ) : (
-                  <div className="max-w-[94%] rounded-2xl rounded-bl-sm bg-white border border-[#DCE5F0] px-3.5 py-3 shadow-xs space-y-3">
-                    <FormattedAssistantMessage content={msg.content} />
-                    {msg.actions && msg.actions.length > 0 && (
-                      <div className="pt-2 border-t border-[#EDF2F7] flex flex-wrap gap-2">
-                        {msg.actions.map((action) => (
-                          <Link
-                            key={`${msg.id}-${action.to}-${action.label}`}
-                            to={action.to}
-                            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                              action.variant === 'primary'
-                                ? 'bg-[#12345A] text-white hover:bg-[#1A4678]'
-                                : 'bg-[#F5F8FC] border border-[#C8D7E8] text-[#12345A] hover:border-[#16C6C9] hover:bg-white'
-                            }`}
+
+                  <p className="text-xs sm:text-sm text-[#39506B] leading-relaxed">
+                    {selectedEntry.purpose}
+                  </p>
+
+                  {selectedEntry.features.length > 0 && (
+                    <div className="space-y-1.5 pt-2 border-t border-[#E6EEF7]">
+                      <h4 className="text-xs font-semibold text-[#12345A]">Key Features</h4>
+                      <ul className="space-y-1">
+                        {selectedEntry.features.slice(0, 4).map((feat, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2 text-xs text-[#4B617D] leading-relaxed"
                           >
-                            <span>{action.label}</span>
-                            <ArrowUpRight
-                              className={`w-3.5 h-3.5 ${
-                                action.variant === 'primary' ? 'text-[#16C6C9]' : 'text-[#0FA7AA]'
-                              }`}
+                            <Check
+                              className="w-3.5 h-3.5 text-[#0FA7AA] shrink-0 mt-0.5"
                               aria-hidden="true"
                             />
-                          </Link>
+                            <span>{feat}</span>
+                          </li>
                         ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5 pt-2 border-t border-[#E6EEF7]">
+                    <h4 className="text-xs font-semibold text-[#12345A]">How to Use</h4>
+                    <ol className="space-y-1">
+                      {selectedEntry.howToUse.slice(0, 4).map((step, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 text-xs text-[#4B617D] leading-relaxed"
+                        >
+                          <span className="font-mono font-semibold text-[#0C8588] shrink-0">
+                            {idx + 1}.
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  {selectedEntry.example && (
+                    <div className="rounded-lg border border-[#DCE5F0] bg-white p-3 space-y-1">
+                      <div className="text-[11px] font-semibold text-[#0C8588]">
+                        Example: {selectedEntry.example.label}
                       </div>
-                    )}
+                      <p className="font-mono text-[11px] text-[#12345A] break-words">
+                        Input: {selectedEntry.example.input}
+                      </p>
+                      <p className="font-mono text-[11px] text-[#39506B] break-words">
+                        Result: {selectedEntry.example.output}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="pt-1 flex flex-wrap gap-2">
+                    <Link
+                      to={selectedEntry.url}
+                      onClick={() => closeChat()}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#12345A] text-white text-xs font-semibold hover:bg-[#1A4678] transition-colors"
+                    >
+                      <span>Open {selectedEntry.name}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#16C6C9]" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to={`/tools/?category=${selectedEntry.categoryId}`}
+                      onClick={() => closeChat()}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#C8D7E8] bg-white text-[#12345A] text-xs font-semibold hover:border-[#16C6C9] transition-colors"
+                    >
+                      <span>More {selectedEntry.shortCategory}</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {relatedEntries.length > 0 && (
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-[#5B708B]">
+                      Related Tools
+                    </h4>
+                    <div className="space-y-1.5">
+                      {relatedEntries.map((rel) => (
+                        <button
+                          key={rel.slug}
+                          type="button"
+                          onClick={() => setSelectedSlug(rel.slug)}
+                          className="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[#E6EEF7] hover:border-[#16C6C9] hover:bg-[#F8FBFF] transition-colors"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold text-[#12345A] truncate">
+                              {rel.name}
+                            </div>
+                            <div className="text-[11px] text-[#5B708B] truncate">
+                              {rel.description}
+                            </div>
+                          </div>
+                          <ArrowUpRight
+                            className="w-3.5 h-3.5 text-[#0FA7AA] shrink-0"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
-            ))}
+            ) : (
+              <>
+                {!query.trim() && selectedCategory === 'all' && (
+                  <div className="space-y-2.5">
+                    <p className="text-xs text-[#4B617D] leading-relaxed">
+                      {TOOLORA_ASSISTANT_GREETING}
+                    </p>
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B708B]">
+                        Quick Lookups
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {TOOLORA_SUGGESTED_QUESTIONS.map((item) => (
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() => {
+                              const exact = TOOL_KNOWLEDGE_DATABASE.find(
+                                (t) => t.name.toLowerCase() === item.toLowerCase()
+                              );
+                              if (exact) {
+                                setSelectedSlug(exact.slug);
+                              } else {
+                                setQuery(item);
+                              }
+                            }}
+                            className="text-left text-xs font-medium text-[#12345A] bg-[#F8FBFF] border border-[#C8D7E8] hover:border-[#16C6C9] hover:bg-[#EEF6FB] rounded-lg px-2.5 py-1.5 transition-colors"
+                          >
+                            {item}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
 
-            {/* Suggested Prompt Chips */}
-            {showSuggestions && (
-              <div className="pt-1 space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B708B]">
-                  Suggested questions
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {TOOLORA_SUGGESTED_QUESTIONS.map((suggestion) => (
-                    <button
-                      key={suggestion}
-                      type="button"
-                      onClick={() => handlePromptSend(suggestion)}
-                      className="text-left text-xs font-medium text-[#12345A] bg-white border border-[#C8D7E8] hover:border-[#16C6C9] hover:bg-[#EEF6FB] rounded-lg px-2.5 py-1.5 transition-colors"
-                    >
-                      {suggestion}
-                    </button>
-                  ))}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs text-[#5B708B]">
+                    <span className="font-semibold text-[#12345A]">
+                      {matchingEntries.length}{' '}
+                      {matchingEntries.length === 1 ? 'matching tool' : 'matching tools'}
+                    </span>
+                    <span>Select a tool for step-by-step help</span>
+                  </div>
+
+                  {matchingEntries.length > 0 ? (
+                    <div className="space-y-2">
+                      {matchingEntries.map((entry) => (
+                        <div
+                          key={entry.slug}
+                          className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] hover:border-[#16C6C9] hover:bg-white p-3 transition-colors space-y-2"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedSlug(entry.slug)}
+                              className="flex items-start gap-2.5 text-left min-w-0 flex-1"
+                            >
+                              <span className="w-8 h-8 rounded-lg bg-[#EEF6FB] text-[#12345A] inline-flex items-center justify-center shrink-0 mt-0.5">
+                                <ToolIcon slug={entry.slug} className="w-4 h-4" />
+                              </span>
+                              <div className="min-w-0">
+                                <div className="font-display font-semibold text-xs sm:text-sm text-[#12345A] truncate">
+                                  {entry.name}
+                                </div>
+                                <p className="text-xs text-[#4B617D] line-clamp-2 leading-relaxed">
+                                  {entry.description}
+                                </p>
+                              </div>
+                            </button>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#E6EEF7]">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedSlug(entry.slug)}
+                              className="text-[11px] font-semibold text-[#0C8588] hover:text-[#12345A]"
+                            >
+                              View Guide &amp; Example
+                            </button>
+                            <Link
+                              to={entry.url}
+                              onClick={() => closeChat()}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#12345A] hover:text-[#0C8588]"
+                            >
+                              <span>Open Tool</span>
+                              <ArrowUpRight className="w-3 h-3 text-[#0FA7AA]" aria-hidden="true" />
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 text-center space-y-2">
+                      <p className="text-xs sm:text-sm text-[#4B617D]">
+                        No tools matched &ldquo;{query}&rdquo;. Try keywords like percentage, EMI, spaces, JSON, QR, or date.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="px-3.5 py-1.5 rounded-lg bg-[#12345A] text-white text-xs font-semibold hover:bg-[#1A4678]"
+                      >
+                        Show All {ALL_TOOLS.length} Tools
+                      </button>
+                    </div>
+                  )}
                 </div>
-              </div>
+              </>
             )}
-
-            <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Composer */}
-          <form
-            onSubmit={handleSubmit}
-            className="p-3 bg-white border-t border-[#DCE5F0] shrink-0"
-          >
-            <div className="flex items-end gap-2">
-              <label htmlFor="toolora-assistant-input" className="sr-only">
-                Ask Toolora Assistant a question
-              </label>
-              <textarea
-                id="toolora-assistant-input"
-                ref={inputRef}
-                rows={1}
-                value={input}
-                maxLength={500}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    handlePromptSend(input);
-                  }
-                }}
-                placeholder={`Ask about any of our ${ALL_TOOLS.length} tools...`}
-                className="flex-1 min-h-[42px] max-h-28 resize-none rounded-xl border border-[#C8D7E8] bg-[#F8FBFF] px-3 py-2.5 text-sm text-[#10243E] placeholder:text-[#6B809A] focus:outline-none focus:border-[#16C6C9] focus:bg-white"
-              />
-              <button
-                type="submit"
-                aria-label="Send message"
-                className="h-[42px] w-[42px] inline-flex items-center justify-center rounded-xl bg-[#12345A] text-white hover:bg-[#1A4678] transition-colors shrink-0"
+          {/* Footer Quick Navigation */}
+          <div className="px-4 py-2.5 bg-[#F8FBFF] border-t border-[#DCE5F0] flex items-center justify-between gap-2 text-[11px] text-[#5B708B] shrink-0">
+            <span>100% static browser lookup</span>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/tools/"
+                onClick={() => closeChat()}
+                className="font-semibold text-[#12345A] hover:text-[#0C8588]"
               >
-                <Send className="w-4 h-4 text-[#16C6C9]" aria-hidden="true" />
-              </button>
+                All Tools
+              </Link>
+              <Link
+                to="/sitemap/"
+                onClick={() => closeChat()}
+                className="font-semibold text-[#12345A] hover:text-[#0C8588]"
+              >
+                Sitemap
+              </Link>
             </div>
-            <p className="mt-1.5 text-[11px] text-[#5B708B]">
-              Instant local guide to all {ALL_TOOLS.length} tools · Enter to send
-            </p>
-          </form>
+          </div>
         </section>
       )}
 
-      {/* Floating Assistant Trigger */}
+      {/* Floating Tool Help Trigger */}
       <button
         ref={triggerRef}
         type="button"
@@ -504,11 +566,11 @@ export function TooloraAiChat() {
           {isOpen && !isMinimized ? (
             <X className="w-4 h-4" aria-hidden="true" />
           ) : (
-            <MessageSquareText className="w-4 h-4" aria-hidden="true" />
+            <BookOpen className="w-4 h-4" aria-hidden="true" />
           )}
         </span>
         <span className="font-display font-semibold text-sm whitespace-nowrap">
-          {isOpen && !isMinimized ? 'Close Assistant' : TOOLORA_ASSISTANT_NAME}
+          {isOpen && !isMinimized ? 'Close Tool Guide' : 'Toolora Help'}
         </span>
       </button>
     </>

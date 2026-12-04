@@ -134,7 +134,7 @@ export function HomePage() {
                 className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-[#C8D7E8] bg-[#F8FBFF] text-[#12345A] text-sm font-semibold hover:border-[#16C6C9] hover:bg-white transition-colors whitespace-nowrap"
               >
                 <Compass className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
-                <span>Ask Toolora Assistant</span>
+                <span>Open Tool Help</span>
               </button>
             </div>
 
@@ -275,7 +275,7 @@ export function HomePage() {
                 onClick={() => openChat(searchQuery || 'Help me find the right tool')}
                 className="px-4 py-2 rounded-lg border border-[#C8D7E8] bg-white text-[#12345A] text-sm font-semibold hover:border-[#16C6C9]"
               >
-                Ask Toolora Assistant
+                Search Tool Help Guide
               </button>
             </div>
           </div>

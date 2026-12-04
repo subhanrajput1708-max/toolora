@@ -127,7 +127,7 @@ export function PrivacyPolicyPage() {
             5. Cookies &amp; Browser Storage
           </h2>
           <p>
-            TooloraHub itself does not set advertising cookies, tracking cookies, or behavioral user profiles. Tool inputs and Toolora Assistant messages run transiently in browser memory and reset when you clear them or refresh the page. Browser storage is used only in a single fallback case: when TooloraHub is served on a static host without the Node reviews API server, voluntarily submitted reviews are saved locally in <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">toolorahub_local_reviews_v1</code>) on your own browser. Moderator authentication tokens on the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console exist solely in active in-memory React state until lock or page refresh. Your browser may also cache static assets according to standard HTTP caching behavior.
+            TooloraHub itself does not set advertising cookies, tracking cookies, or behavioral user profiles. Tool inputs and Toolora Assistant help-guide lookups run transiently in browser memory and reset when you clear them or refresh the page. Browser storage is used only in a single fallback case: when TooloraHub is served on a static host without the Node reviews API server, voluntarily submitted reviews are saved locally in <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">toolorahub_local_reviews_v1</code>) on your own browser. Moderator authentication tokens on the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console exist solely in active in-memory React state until lock or page refresh. Your browser may also cache static assets according to standard HTTP caching behavior.
           </p>
         </section>
 
@@ -163,7 +163,7 @@ export function PrivacyPolicyPage() {
             9. Data Security, Reviews Moderation &amp; Retention
           </h2>
           <p>
-            Because tool inputs stay inside your browser tab, clearing or refreshing your browser removes active tool calculations and Toolora Assistant chat messages immediately. When the full-stack Node server is active and you submit a review, your display name, review title, rating, sanitized message, timestamp, and optional tool reference are stored in the server reviews store with a pending moderation status until approved via the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console, alongside a one-way cryptographic SHA-256 fingerprint hash used strictly for duplicate and spam prevention (not displayed publicly). When you send an email directly to {SITE_CONFIG.developer.email}, that correspondence is retained only as long as needed to handle your inquiry.
+            Because tool inputs stay inside your browser tab, clearing or refreshing your browser removes active tool calculations and Toolora Assistant lookup filters immediately. When the full-stack Node server is active and you submit a review, your display name, review title, rating, sanitized message, timestamp, and optional tool reference are stored in the server reviews store with a pending moderation status until approved via the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console, alongside a one-way cryptographic SHA-256 fingerprint hash used strictly for duplicate and spam prevention (not displayed publicly). When you send an email directly to {SITE_CONFIG.developer.email}, that correspondence is retained only as long as needed to handle your inquiry.
           </p>
         </section>
 
@@ -291,7 +291,7 @@ export function TermsPage() {
             5. User-Submitted Reviews &amp; Ratings
           </h2>
           <p>
-            TooloraHub allows visitors to submit star ratings (1–5), review titles, and written messages on the Reviews page or individual tool pages. When posting a review, you agree to share honest, respectful feedback based on genuine experience and must not submit spam, abusive or defamatory content, promotional or malicious URLs, impersonation, or sensitive personal data. When hosted with the server moderation database, submitted reviews enter a pending moderation queue until reviewed, and {SITE_CONFIG.developer.name} reserves the right to approve, sanitize, hide, reject, or delete duplicate, automated, or policy-violating reviews at any time. Clearly marked &ldquo;Illustrative Example&rdquo; cards shown on the Reviews page or homepage preview demonstrate card formatting only and are not genuine customer endorsements.
+            TooloraHub allows visitors to submit star ratings (1–5), review titles, and written messages on the Reviews page or individual tool pages. When posting a review, you agree to share honest, respectful feedback based on genuine experience and must not submit spam, abusive or defamatory content, promotional or malicious URLs, impersonation, or sensitive personal data. When hosted with the server moderation database, submitted reviews enter a pending moderation queue until reviewed, and {SITE_CONFIG.developer.name} reserves the right to approve, sanitize, hide, reject, or delete duplicate, automated, or policy-violating reviews at any time. TooloraHub displays only genuine visitor-submitted reviews and never publishes synthetic or sample testimonials.
           </p>
         </section>
 
@@ -424,7 +424,7 @@ export function DisclaimerPage() {
             4. User Reviews &amp; Community Ratings
           </h2>
           <p>
-            Approved visitor reviews and star ratings displayed on TooloraHub reflect the personal opinions of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or TooloraHub. Any review card marked &ldquo;Illustrative Example&rdquo; is a non-testimonial layout sample displayed for transparency until genuine visitor reviews are submitted, and such samples are excluded from genuine review counts and rating averages.
+            Approved visitor reviews and star ratings displayed on TooloraHub reflect the personal opinions of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or TooloraHub. TooloraHub never displays fake, sample, or illustrative ratings—only genuine visitor submissions are counted in review totals and rating averages.
           </p>
         </section>
 

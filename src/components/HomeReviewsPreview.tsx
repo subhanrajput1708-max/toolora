@@ -7,7 +7,6 @@ import {
   type ReviewItem,
   type ReviewStats,
 } from '../utils/reviewsApi';
-import { ILLUSTRATIVE_SAMPLE_REVIEWS } from '../data/sampleReviews';
 import { StarRow } from './ReviewsSection';
 
 export function HomeReviewsPreview() {
@@ -33,9 +32,6 @@ export function HomeReviewsPreview() {
     };
   }, []);
 
-  const showIllustrativeFallback = !loading && recentReviews.length === 0;
-  const illustrativePreview = ILLUSTRATIVE_SAMPLE_REVIEWS.slice(0, 3);
-
   return (
     <section
       id="homepage-reviews"
@@ -50,7 +46,7 @@ export function HomeReviewsPreview() {
               id="homepage-reviews-heading"
               className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]"
             >
-              What Users Say About TooloraHub
+              Visitor Reviews &amp; Ratings
             </h2>
 
             <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -60,7 +56,7 @@ export function HomeReviewsPreview() {
                   {stats.averageRating.toFixed(1)} / 5.0
                 </span>
               ) : (
-                <span className="font-medium text-[#4B617D]">No genuine ratings yet</span>
+                <span className="font-medium text-[#4B617D]">No approved ratings yet</span>
               )}
               <span aria-hidden="true" className="text-[#CBD7E6]">
                 |
@@ -83,18 +79,18 @@ export function HomeReviewsPreview() {
               to="/reviews/"
               className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-[#C8D7E8] bg-[#F8FBFF] text-[#12345A] text-sm font-semibold hover:border-[#16C6C9] hover:bg-white transition-colors whitespace-nowrap"
             >
-              <span>View All Reviews</span>
+              <span>Reviews Page</span>
               <ArrowRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        {/* Genuine Reviews Preview or Transparent Illustrative Examples */}
+        {/* Genuine Approved Reviews or Honest Empty State */}
         {loading ? (
           <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 text-center text-sm text-[#5B708B]">
-            Loading recent reviews...
+            Loading reviews...
           </div>
-        ) : !showIllustrativeFallback ? (
+        ) : recentReviews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {recentReviews.map((item) => (
               <article
@@ -140,51 +136,22 @@ export function HomeReviewsPreview() {
             ))}
           </div>
         ) : (
-          <div className="space-y-4">
-            <p className="text-xs sm:text-sm text-[#4B617D]">
-              <strong className="font-semibold text-[#12345A]">Illustrative Examples:</strong>{' '}
-              The cards below show example feedback layout while genuine visitor reviews are being collected. They are not real customer testimonials and are excluded from genuine rating totals.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {illustrativePreview.map((item) => (
-                <article
-                  key={item.id}
-                  className="flex flex-col justify-between rounded-xl border border-dashed border-[#C8D7E8] bg-[#FAFBFD] p-5 space-y-3"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <StarRow rating={item.rating} size="sm" />
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0C8588]">
-                        Illustrative Example
-                      </span>
-                    </div>
-                    <h3 className="font-display font-semibold text-sm text-[#12345A]">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#39506B] leading-relaxed line-clamp-3">
-                      {item.comment}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#E6EEF7] flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-display font-semibold text-[#12345A]">
-                      {item.name}
-                    </span>
-                    <div className="flex items-center gap-2 text-[#5B708B]">
-                      <Link
-                        to={`/tools/${item.toolSlug}/`}
-                        className="font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
-                      >
-                        {item.toolName}
-                      </Link>
-                      <time dateTime={item.createdAt} className="tabular-nums">
-                        {formatReviewDate(item.createdAt)}
-                      </time>
-                    </div>
-                  </div>
-                </article>
-              ))}
+          <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-2xl">
+              <h3 className="font-display font-semibold text-base text-[#12345A]">
+                No approved visitor reviews yet
+              </h3>
+              <p className="text-sm text-[#4B617D] leading-relaxed">
+                TooloraHub displays only genuine visitor feedback—never sample or placeholder ratings. Try any tool and share an honest review on the Reviews page.
+              </p>
             </div>
+            <Link
+              to="/reviews/?write=1#write-review"
+              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-[#C8D7E8] bg-white text-[#12345A] text-sm font-semibold hover:border-[#16C6C9] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Share Your Feedback</span>
+              <ArrowRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+            </Link>
           </div>
         )}
       </div>

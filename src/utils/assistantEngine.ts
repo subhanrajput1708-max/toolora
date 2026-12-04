@@ -948,7 +948,7 @@ export function generateAssistantReply(
     return formatToolRecommendation(top.entry, percentHint);
   }
 
-  // 11. Honest out-of-scope fallback (Requirement 10)
+  // 11. Honest out-of-scope fallback
   return {
     markdown: UNKNOWN_RESPONSE_TEXT,
     actions: [
@@ -956,6 +956,32 @@ export function generateAssistantReply(
       { label: 'Open Sitemap', to: '/sitemap/', variant: 'secondary' },
     ],
   };
+}
+
+export function searchToolHelpEntries(
+  rawQuery: string,
+  categoryId: 'all' | ToolCategoryId = 'all'
+): ToolKnowledgeEntry[] {
+  const pool =
+    categoryId === 'all'
+      ? TOOL_KNOWLEDGE_DATABASE
+      : TOOL_KNOWLEDGE_DATABASE.filter((entry) => entry.categoryId === categoryId);
+
+  const trimmed = rawQuery.trim();
+  if (!trimmed) {
+    return pool;
+  }
+
+  const normalized = normalizeText(trimmed);
+  const tokens = tokenizeSignificant(normalized);
+  const ranked = scoreToolMatches(normalized, tokens)
+    .filter((item) => item.score >= 16)
+    .map((item) => item.entry);
+
+  if (categoryId === 'all') {
+    return ranked;
+  }
+  return ranked.filter((entry) => entry.categoryId === categoryId);
 }
 
 export { TOOLORA_ASSISTANT_NAME };

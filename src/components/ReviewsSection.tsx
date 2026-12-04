@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, Info, Star, Trash2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Star, Trash2 } from 'lucide-react';
 import {
   RATING_LABELS,
   computeLocalStats,
@@ -12,7 +12,6 @@ import {
   type ReviewItem,
   type ReviewStats,
 } from '../utils/reviewsApi';
-import { ILLUSTRATIVE_SAMPLE_REVIEWS } from '../data/sampleReviews';
 
 type SortOption = 'newest' | 'highest' | 'lowest';
 
@@ -73,6 +72,8 @@ export function ReviewsSection({
   const [formError, setFormError] = useState('');
   const [formSuccess, setFormSuccess] = useState('');
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const formOpenedAtRef = useRef<number>(Date.now());
+  const lastSubmittedAtRef = useRef<number>(0);
 
   const loadReviews = useCallback(async () => {
     const result = await fetchReviewsFromSource({ toolSlug });
@@ -125,6 +126,16 @@ export function ReviewsSection({
       return;
     }
 
+    const now = Date.now();
+    if (now - formOpenedAtRef.current < 1500) {
+      setFormError('Please take a moment to complete your review before submitting.');
+      return;
+    }
+    if (lastSubmittedAtRef.current > 0 && now - lastSubmittedAtRef.current < 15000) {
+      setFormError('Please wait a few seconds before submitting another review.');
+      return;
+    }
+
     const cleanName = sanitizeClientInput(name).replace(/\s+/g, ' ');
     const cleanTitle = sanitizeClientInput(title).replace(/\s+/g, ' ');
     const cleanComment = sanitizeClientInput(comment);
@@ -133,16 +144,16 @@ export function ReviewsSection({
       setFormError('Please enter your name or nickname (2–60 characters).');
       return;
     }
-    if (/https?:\/\/|www\./i.test(cleanName)) {
-      setFormError('Please enter a display name without website URLs.');
+    if (/https?:\/\/|www\.|@/i.test(cleanName)) {
+      setFormError('Please enter a display name without URLs or email addresses.');
       return;
     }
     if (cleanTitle.length < 3 || cleanTitle.length > 100) {
       setFormError('Please enter a concise review title (3–100 characters).');
       return;
     }
-    if (/https?:\/\/|www\./i.test(cleanTitle)) {
-      setFormError('Please enter a review title without website URLs.');
+    if (/https?:\/\/|www\.|@/i.test(cleanTitle)) {
+      setFormError('Please enter a review title without URLs or email addresses.');
       return;
     }
     if (rating < 1 || rating > 5) {
@@ -155,9 +166,12 @@ export function ReviewsSection({
     }
 
     const urlMatches = cleanComment.match(/https?:\/\/|www\./gi) ?? [];
-    if (urlMatches.length > 2 || /(.)\1{14,}/.test(cleanComment)) {
+    const letterCount = (cleanComment.match(/[A-Za-z]/g) ?? []).length;
+    const upperCount = (cleanComment.match(/[A-Z]/g) ?? []).length;
+    const isAllCapsSpam = letterCount >= 20 && upperCount / letterCount > 0.8;
+    if (urlMatches.length > 1 || /(.)\1{10,}/.test(cleanComment) || isAllCapsSpam) {
       setFormError(
-        'Your review looks like spam. Please remove excessive links or repeated characters.'
+        'Your review could not be accepted. Please write clear feedback without promotional links, repeated characters, or all-caps text.'
       );
       return;
     }
@@ -204,7 +218,8 @@ export function ReviewsSection({
       setTitle('');
       setRating(0);
       setComment('');
-      setFormSuccess('Thank you! Your review has been saved in this browser.');
+      lastSubmittedAtRef.current = Date.now();
+      setFormSuccess('Thank you! Your review has been saved locally in this browser.');
       setSubmitting(false);
       return;
     }
@@ -221,6 +236,7 @@ export function ReviewsSection({
           ...(toolSlug ? { toolSlug } : {}),
           ...(toolName ? { toolName } : {}),
           website: honeypot,
+          formOpenedAt: formOpenedAtRef.current,
         }),
       });
       const data = (await res.json()) as {
@@ -233,6 +249,7 @@ export function ReviewsSection({
         return;
       }
 
+      lastSubmittedAtRef.current = Date.now();
       await loadReviews();
       setName('');
       setTitle('');
@@ -515,9 +532,13 @@ export function ReviewsSection({
               {submitting ? 'Submitting Review...' : 'Submit Review'}
             </button>
 
-            {storageMode === 'local' && (
+            {storageMode === 'local' ? (
               <p className="text-xs text-[#5B708B] leading-relaxed">
-                Note: On static hosting without the Node review server, submitted reviews are saved locally in this browser and are not shared across devices.
+                Note: On static hosting without the moderation server, your submitted review is stored only in this browser and is not shared publicly with other visitors.
+              </p>
+            ) : (
+              <p className="text-xs text-[#5B708B] leading-relaxed">
+                Submitted reviews pass spam screening and enter moderation before appearing publicly.
               </p>
             )}
           </form>
@@ -649,83 +670,12 @@ export function ReviewsSection({
                 No genuine visitor reviews yet
               </p>
               <p className="text-sm text-[#4B617D] max-w-md mx-auto">
-                Only real visitor submissions appear in the genuine reviews feed above. Share the first rating using the form.
+                Only approved visitor submissions appear here—no sample or placeholder ratings are displayed. Share your experience using the review form.
               </p>
             </div>
           )}
         </div>
       </div>
-
-      {/* 8 Clearly Labeled Illustrative Example Review Cards on Main Reviews View */}
-      {!toolSlug && (
-        <div
-          aria-labelledby="illustrative-reviews-heading"
-          className="mt-10 pt-8 border-t border-[#E6EEF7] space-y-5"
-        >
-          <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-4 sm:p-5 flex items-start gap-3">
-            <Info className="w-5 h-5 text-[#0C8588] shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="space-y-1">
-              <h2
-                id="illustrative-reviews-heading"
-                className="font-display font-bold text-lg sm:text-xl text-[#12345A]"
-              >
-                Illustrative Example Reviews ({ILLUSTRATIVE_SAMPLE_REVIEWS.length} Sample Cards)
-              </h2>
-              <p className="text-xs sm:text-sm text-[#4B617D] leading-relaxed">
-                Notice: The {ILLUSTRATIVE_SAMPLE_REVIEWS.length} cards below are clearly labeled illustrative examples demonstrating how tool feedback appears on TooloraHub while genuine visitor reviews are collected. They are not verified customer testimonials and are not included in the genuine rating average above.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {ILLUSTRATIVE_SAMPLE_REVIEWS.map((sample) => (
-              <article
-                key={sample.id}
-                className="flex flex-col justify-between rounded-xl border border-dashed border-[#C8D7E8] bg-[#FAFBFD] p-5 space-y-2.5"
-              >
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs text-[#5B708B]">
-                      <span className="font-semibold uppercase tracking-wider text-[#0C8588]">
-                        Illustrative Example
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <time dateTime={sample.createdAt} className="tabular-nums">
-                        {formatReviewDate(sample.createdAt)}
-                      </time>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <StarRow rating={sample.rating} size="sm" />
-                      <span className="text-xs font-semibold text-[#12345A] tabular-nums">
-                        {sample.rating}/5
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="font-display font-semibold text-base text-[#12345A]">
-                    {sample.title}
-                  </h3>
-                  <p className="text-sm text-[#39506B] leading-relaxed">
-                    {sample.comment}
-                  </p>
-                </div>
-
-                <div className="pt-2.5 border-t border-[#E6EEF7] flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-display font-semibold text-[#12345A]">
-                    {sample.name}
-                  </span>
-                  <Link
-                    to={`/tools/${sample.toolSlug}/`}
-                    className="font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
-                  >
-                    {sample.toolName}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
     </>
   );
 
