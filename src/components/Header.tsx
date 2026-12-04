@@ -92,7 +92,7 @@ export function Header() {
           >
             <img
               src={withBase(SITE_CONFIG.logoPath)}
-              alt="ToolorHub logo"
+              alt="TooloraHub logo"
               width={32}
               height={32}
               className="w-8 h-8 rounded-lg object-contain bg-white border border-[#E6EEF7] p-0.5 shrink-0"
@@ -186,7 +186,7 @@ export function Header() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Search ToolorHub tools"
+          aria-label="Search TooloraHub tools"
           className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-[#0C233D]/45 backdrop-blur-xs"
           onClick={() => setSearchOpen(false)}
         >

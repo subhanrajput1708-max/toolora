@@ -19,13 +19,13 @@ function LegalSiteToolsOverview({ currentPath }: { currentPath: string }) {
 
   return (
     <aside
-      aria-label="ToolorHub site and tools summary"
+      aria-label="TooloraHub site and tools summary"
       className="pt-6 border-t border-[#E6EEF7] space-y-4"
     >
       <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h2 className="font-display font-semibold text-base text-[#12345A]">
-            ToolorHub Platform &amp; Tools Scope ({ALL_TOOLS.length} Utilities)
+            TooloraHub Platform &amp; Tools Scope ({ALL_TOOLS.length} Utilities)
           </h2>
           <span className="text-xs font-medium text-[#0C8588]">
             {SITE_CONFIG.domain} · {SITE_CONFIG.developer.name}
@@ -66,9 +66,9 @@ function LegalSiteToolsOverview({ currentPath }: { currentPath: string }) {
 
 export function PrivacyPolicyPage() {
   usePageMeta({
-    title: 'Privacy Policy | ToolorHub',
+    title: 'Privacy Policy | TooloraHub',
     description:
-      'Read ToolorHub’s Privacy Policy covering local browser tools, local Toolora Assistant handling, voluntary contact information, hosting logs, cookies, and user rights.',
+      'Read TooloraHub’s Privacy Policy covering local browser tools, local Toolora Assistant handling, voluntary contact information, hosting logs, cookies, and user rights.',
     path: '/privacy-policy/',
   });
 
@@ -82,7 +82,7 @@ export function PrivacyPolicyPage() {
             Effective Date: November 2026 · Domain: {SITE_CONFIG.domain}
           </p>
           <p className="mt-3 text-sm sm:text-base text-[#39506B] leading-relaxed">
-            This Privacy Policy explains how ToolorHub (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the website&rdquo;) handles information when you visit {SITE_CONFIG.domain}, use our online tools, interact with Toolora Assistant, or contact the developer. We aim to describe our actual technical practices clearly and accurately.
+            This Privacy Policy explains how TooloraHub (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the website&rdquo;) handles information when you visit {SITE_CONFIG.domain}, use our online tools, interact with Toolora Assistant, or contact the developer. We aim to describe our actual technical practices clearly and accurately.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export function PrivacyPolicyPage() {
             1. Information Automatically Collected by Hosting Infrastructure
           </h2>
           <p>
-            When your browser requests pages, scripts, or stylesheets from ToolorHub, the web server and hosting network automatically receive standard technical request metadata—such as your IP address, browser user-agent string, referring page, requested URL path, and timestamp—to deliver files reliably and apply basic rate limiting against abuse. ToolorHub does not operate a user account system or behavioral tracking profile database.
+            When your browser requests pages, scripts, or stylesheets from TooloraHub, the web server and hosting network automatically receive standard technical request metadata—such as your IP address, browser user-agent string, referring page, requested URL path, and timestamp—to deliver files reliably and apply basic rate limiting against abuse. TooloraHub does not operate a user account system or behavioral tracking profile database.
           </p>
         </section>
 
@@ -100,7 +100,7 @@ export function PrivacyPolicyPage() {
             2. Information You Voluntarily Provide
           </h2>
           <p>
-            You do not need to create an account, register, or submit personal details to use any of the {ALL_TOOLS.length} tools on ToolorHub or Toolora Assistant. You only share voluntary details if you choose to submit a review (display name, review title, 1–5 star rating, written message, and—when submitted from a specific tool page—the tool name) on the Reviews page or tool review form, or if you contact {SITE_CONFIG.developer.name} by email, phone, or via the Contact Us page. Please avoid entering sensitive personal data (such as private phone numbers, home addresses, or passwords) into public reviews.
+            You do not need to create an account, register, or submit personal details to use any of the {ALL_TOOLS.length} tools on TooloraHub or Toolora Assistant. You only share voluntary details if you choose to submit a review (display name, review title, 1–5 star rating, written message, and—when submitted from a specific tool page—the tool name) on the Reviews page or tool review form, or if you contact {SITE_CONFIG.developer.name} by email, phone, or via the Contact Us page. Please avoid entering sensitive personal data (such as private phone numbers, home addresses, or passwords) into public reviews.
           </p>
         </section>
 
@@ -109,7 +109,7 @@ export function PrivacyPolicyPage() {
             3. Local Browser-Based Tool Processing
           </h2>
           <p>
-            All {ALL_TOOLS.length} utilities on ToolorHub—including text editors, financial and math calculators, date utilities, unit converters, productivity timers, password generators, JSON formatters, and QR code generators—as well as <strong>Toolora Assistant</strong> execute locally inside your browser using client-side JavaScript. Text, numbers, dates, passwords, JSON payloads, and assistant queries stay in your device&apos;s browser memory and are not transmitted to an external AI API or saved to a ToolorHub tool database. (Voluntarily submitted reviews are handled separately as described in Sections 5 and 9.)
+            All {ALL_TOOLS.length} utilities on TooloraHub—including text editors, financial and math calculators, date utilities, unit converters, productivity timers, password generators, JSON formatters, and QR code generators—as well as <strong>Toolora Assistant</strong> execute locally inside your browser using client-side JavaScript. Text, numbers, dates, passwords, JSON payloads, and assistant queries stay in your device&apos;s browser memory and are not transmitted to an external AI API or saved to a TooloraHub tool database. (Voluntarily submitted reviews are handled separately as described in Sections 5 and 9.)
           </p>
         </section>
 
@@ -118,7 +118,7 @@ export function PrivacyPolicyPage() {
             4. Contact Form Handling
           </h2>
           <p>
-            The Contact Us form validates your fields locally in the browser and builds a standard <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">mailto:</code> draft that opens your own email client addressed to {SITE_CONFIG.developer.email}. Submitting the form does not save messages inside a ToolorHub database; your message is only sent if you complete sending it from your email provider.
+            The Contact Us form validates your fields locally in the browser and builds a standard <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">mailto:</code> draft that opens your own email client addressed to {SITE_CONFIG.developer.email}. Submitting the form does not save messages inside a TooloraHub database; your message is only sent if you complete sending it from your email provider.
           </p>
         </section>
 
@@ -127,7 +127,7 @@ export function PrivacyPolicyPage() {
             5. Cookies &amp; Browser Storage
           </h2>
           <p>
-            ToolorHub itself does not set advertising cookies, tracking cookies, or behavioral user profiles. Tool inputs and Toolora Assistant messages run transiently in browser memory and reset when you clear them or refresh the page. Browser storage is used only in a single fallback case: when ToolorHub is served on a static host without the Node reviews API server, voluntarily submitted reviews are saved locally in <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">toolorahub_local_reviews_v1</code>) on your own browser. Moderator authentication tokens on the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console exist solely in active in-memory React state until lock or page refresh. Your browser may also cache static assets according to standard HTTP caching behavior.
+            TooloraHub itself does not set advertising cookies, tracking cookies, or behavioral user profiles. Tool inputs and Toolora Assistant messages run transiently in browser memory and reset when you clear them or refresh the page. Browser storage is used only in a single fallback case: when TooloraHub is served on a static host without the Node reviews API server, voluntarily submitted reviews are saved locally in <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">localStorage</code> (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">toolorahub_local_reviews_v1</code>) on your own browser. Moderator authentication tokens on the protected <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">/admin/reviews/</code> console exist solely in active in-memory React state until lock or page refresh. Your browser may also cache static assets according to standard HTTP caching behavior.
           </p>
         </section>
 
@@ -136,7 +136,7 @@ export function PrivacyPolicyPage() {
             6. Analytics Services
           </h2>
           <p>
-            ToolorHub currently does not run third-party behavioral analytics scripts (such as Google Analytics) on its pages. If lightweight privacy-conscious analytics or measurement tools are introduced in the future, this Privacy Policy will be updated before or at the time of integration to identify the service and what data it processes.
+            TooloraHub currently does not run third-party behavioral analytics scripts (such as Google Analytics) on its pages. If lightweight privacy-conscious analytics or measurement tools are introduced in the future, this Privacy Policy will be updated before or at the time of integration to identify the service and what data it processes.
           </p>
         </section>
 
@@ -145,7 +145,7 @@ export function PrivacyPolicyPage() {
             7. Google AdSense &amp; Third-Party Advertising Disclosure
           </h2>
           <p>
-            At present, ToolorHub does not display third-party advertisements or load Google AdSense scripts. If Google AdSense or another third-party advertising vendor is enabled in the future to help sustain free tool hosting and maintenance, third-party vendors (including Google) may use advertising cookies (such as the Google DART/doubleclick cookie) to serve ads based on a visitor&apos;s prior visits to {SITE_CONFIG.domain} and other websites on the internet. Visitors would be able to opt out of personalized advertising by visiting Google Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#12345A] underline underline-offset-2">https://adssettings.google.com</a>) or the Digital Advertising Alliance opt-out portal (<a href="https://optout.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-[#12345A] underline underline-offset-2">https://optout.aboutads.info</a>). Any activation of advertising scripts will be reflected in an updated version of this policy.
+            At present, TooloraHub does not display third-party advertisements or load Google AdSense scripts. If Google AdSense or another third-party advertising vendor is enabled in the future to help sustain free tool hosting and maintenance, third-party vendors (including Google) may use advertising cookies (such as the Google DART/doubleclick cookie) to serve ads based on a visitor&apos;s prior visits to {SITE_CONFIG.domain} and other websites on the internet. Visitors would be able to opt out of personalized advertising by visiting Google Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#12345A] underline underline-offset-2">https://adssettings.google.com</a>) or the Digital Advertising Alliance opt-out portal (<a href="https://optout.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-[#12345A] underline underline-offset-2">https://optout.aboutads.info</a>). Any activation of advertising scripts will be reflected in an updated version of this policy.
           </p>
         </section>
 
@@ -154,7 +154,7 @@ export function PrivacyPolicyPage() {
             8. Third-Party Services
           </h2>
           <p>
-            To render clean, legible typography across devices, ToolorHub loads web fonts from Google Fonts (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">fonts.googleapis.com</code> and <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">fonts.gstatic.com</code>). That font provider receives standard HTTP request metadata in accordance with Google&apos;s own privacy terms.
+            To render clean, legible typography across devices, TooloraHub loads web fonts from Google Fonts (<code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">fonts.googleapis.com</code> and <code className="font-mono text-xs bg-[#F5F8FC] px-1.5 py-0.5 rounded">fonts.gstatic.com</code>). That font provider receives standard HTTP request metadata in accordance with Google&apos;s own privacy terms.
           </p>
         </section>
 
@@ -181,7 +181,7 @@ export function PrivacyPolicyPage() {
             11. Children&apos;s Privacy
           </h2>
           <p>
-            ToolorHub provides general-purpose utilities suitable for general audiences and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction). If a parent or guardian believes a child has sent personal correspondence by email, please contact us so we can delete it promptly.
+            TooloraHub provides general-purpose utilities suitable for general audiences and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction). If a parent or guardian believes a child has sent personal correspondence by email, please contact us so we can delete it promptly.
           </p>
         </section>
 
@@ -225,9 +225,9 @@ export function PrivacyPolicyPage() {
 
 export function TermsPage() {
   usePageMeta({
-    title: 'Terms & Conditions | ToolorHub',
+    title: 'Terms & Conditions | TooloraHub',
     description:
-      'Review the Terms & Conditions for using ToolorHub online utilities and Toolora Assistant, including permitted use, responsibilities, accuracy limits, and intellectual property.',
+      'Review the Terms & Conditions for using TooloraHub online utilities and Toolora Assistant, including permitted use, responsibilities, accuracy limits, and intellectual property.',
     path: '/terms-and-conditions/',
   });
 
@@ -243,7 +243,7 @@ export function TermsPage() {
             Effective Date: November 2026 · Website: {SITE_CONFIG.domain}
           </p>
           <p className="mt-3 text-sm sm:text-base text-[#39506B] leading-relaxed">
-            These Terms &amp; Conditions govern your access to and use of ToolorHub ({SITE_CONFIG.domain}), including all {ALL_TOOLS.length} browser-based online utilities across {TOOL_CATEGORIES.length} categories, Toolora Assistant, and support pages maintained by {SITE_CONFIG.developer.name}.
+            These Terms &amp; Conditions govern your access to and use of TooloraHub ({SITE_CONFIG.domain}), including all {ALL_TOOLS.length} browser-based online utilities across {TOOL_CATEGORIES.length} categories, Toolora Assistant, and support pages maintained by {SITE_CONFIG.developer.name}.
           </p>
         </div>
 
@@ -252,7 +252,7 @@ export function TermsPage() {
             1. Acceptance of Terms
           </h2>
           <p>
-            By accessing, browsing, or using ToolorHub ({SITE_CONFIG.domain}), you agree to be bound by these Terms &amp; Conditions. If you do not agree with any provision described here, please do not use this website.
+            By accessing, browsing, or using TooloraHub ({SITE_CONFIG.domain}), you agree to be bound by these Terms &amp; Conditions. If you do not agree with any provision described here, please do not use this website.
           </p>
         </section>
 
@@ -261,7 +261,7 @@ export function TermsPage() {
             2. Permitted Website Use
           </h2>
           <p>
-            ToolorHub grants you permission to use its browser-based utilities and Toolora Assistant for personal, academic, creative, and everyday business workflows at no charge. No user account or paid license is required for normal individual use.
+            TooloraHub grants you permission to use its browser-based utilities and Toolora Assistant for personal, academic, creative, and everyday business workflows at no charge. No user account or paid license is required for normal individual use.
           </p>
         </section>
 
@@ -278,10 +278,10 @@ export function TermsPage() {
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
             4. Prohibited Activities
           </h2>
-          <p>When using ToolorHub, you agree not to:</p>
+          <p>When using TooloraHub, you agree not to:</p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>Attempt to disrupt or overload the static hosting infrastructure serving the website.</li>
-            <li>Use automated scraping tools to republish ToolorHub&apos;s tools, interface design, or source assets as your own site.</li>
+            <li>Use automated scraping tools to republish TooloraHub&apos;s tools, interface design, or source assets as your own site.</li>
             <li>Generate malicious QR codes, deceptive links, or unlawful content intended to mislead or harm others.</li>
           </ul>
         </section>
@@ -291,7 +291,7 @@ export function TermsPage() {
             5. User-Submitted Reviews &amp; Ratings
           </h2>
           <p>
-            ToolorHub allows visitors to submit star ratings (1–5), review titles, and written messages on the Reviews page or individual tool pages. When posting a review, you agree to share honest, respectful feedback based on genuine experience and must not submit spam, abusive or defamatory content, promotional or malicious URLs, impersonation, or sensitive personal data. When hosted with the server moderation database, submitted reviews enter a pending moderation queue until reviewed, and {SITE_CONFIG.developer.name} reserves the right to approve, sanitize, hide, reject, or delete duplicate, automated, or policy-violating reviews at any time. Clearly marked &ldquo;Illustrative Example&rdquo; cards shown on the Reviews page or homepage preview demonstrate card formatting only and are not genuine customer endorsements.
+            TooloraHub allows visitors to submit star ratings (1–5), review titles, and written messages on the Reviews page or individual tool pages. When posting a review, you agree to share honest, respectful feedback based on genuine experience and must not submit spam, abusive or defamatory content, promotional or malicious URLs, impersonation, or sensitive personal data. When hosted with the server moderation database, submitted reviews enter a pending moderation queue until reviewed, and {SITE_CONFIG.developer.name} reserves the right to approve, sanitize, hide, reject, or delete duplicate, automated, or policy-violating reviews at any time. Clearly marked &ldquo;Illustrative Example&rdquo; cards shown on the Reviews page or homepage preview demonstrate card formatting only and are not genuine customer endorsements.
           </p>
         </section>
 
@@ -300,7 +300,7 @@ export function TermsPage() {
             6. Tool Accuracy and Limitations
           </h2>
           <p>
-            Each utility is built using standard JavaScript formulas and algorithms. However, text parsing rules, floating-point rounding, date calculations across timezones, and unit conversion factors can have practical edge cases. ToolorHub does not guarantee that every output will satisfy specialized legal, accounting, medical, or engineering precision requirements.
+            Each utility is built using standard JavaScript formulas and algorithms. However, text parsing rules, floating-point rounding, date calculations across timezones, and unit conversion factors can have practical edge cases. TooloraHub does not guarantee that every output will satisfy specialized legal, accounting, medical, or engineering precision requirements.
           </p>
         </section>
 
@@ -309,7 +309,7 @@ export function TermsPage() {
             7. Intellectual Property
           </h2>
           <p>
-            The ToolorHub name, logo emblem, interface design, documentation copy, and website code are owned and maintained by {SITE_CONFIG.developer.name}. Any text, values, CSS snippets, or QR codes you generate from your own inputs remain yours to use freely in your projects.
+            The TooloraHub name, logo emblem, interface design, documentation copy, and website code are owned and maintained by {SITE_CONFIG.developer.name}. Any text, values, CSS snippets, or QR codes you generate from your own inputs remain yours to use freely in your projects.
           </p>
         </section>
 
@@ -318,7 +318,7 @@ export function TermsPage() {
             8. Website Availability
           </h2>
           <p>
-            We strive to keep ToolorHub fast and accessible, though temporary downtime, hosting maintenance, browser compatibility differences, or feature updates may occur from time to time. ToolorHub is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
+            We strive to keep TooloraHub fast and accessible, though temporary downtime, hosting maintenance, browser compatibility differences, or feature updates may occur from time to time. TooloraHub is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
           </p>
         </section>
 
@@ -327,7 +327,7 @@ export function TermsPage() {
             9. Third-Party Links
           </h2>
           <p>
-            ToolorHub may reference external web standards or resources. We do not control and are not responsible for the availability, accuracy, or policies of external websites.
+            TooloraHub may reference external web standards or resources. We do not control and are not responsible for the availability, accuracy, or policies of external websites.
           </p>
         </section>
 
@@ -336,7 +336,7 @@ export function TermsPage() {
             10. Limitation of Liability
           </h2>
           <p>
-            To the fullest extent permitted by applicable law, ToolorHub and its developer ({SITE_CONFIG.developer.name}) shall not be liable for any indirect, incidental, consequential, or financial losses arising from your use of—or inability to use—the website, its tools, or Toolora Assistant.
+            To the fullest extent permitted by applicable law, TooloraHub and its developer ({SITE_CONFIG.developer.name}) shall not be liable for any indirect, incidental, consequential, or financial losses arising from your use of—or inability to use—the website, its tools, or Toolora Assistant.
           </p>
         </section>
 
@@ -364,9 +364,9 @@ export function TermsPage() {
 
 export function DisclaimerPage() {
   usePageMeta({
-    title: 'Disclaimer | ToolorHub',
+    title: 'Disclaimer | TooloraHub',
     description:
-      'Read the ToolorHub Disclaimer regarding informational use, calculator and tool guide limitations, verification responsibility, and external references.',
+      'Read the TooloraHub Disclaimer regarding informational use, calculator and tool guide limitations, verification responsibility, and external references.',
     path: '/disclaimer/',
   });
 
@@ -389,7 +389,7 @@ export function DisclaimerPage() {
             1. General Informational Purpose
           </h2>
           <p>
-            All utilities, text processors, calculators, converters, tool documentation, and Toolora Assistant guide entries published on ToolorHub are provided strictly for general informational, educational, and everyday productivity purposes.
+            All utilities, text processors, calculators, converters, tool documentation, and Toolora Assistant guide entries published on TooloraHub are provided strictly for general informational, educational, and everyday productivity purposes.
           </p>
         </section>
 
@@ -414,8 +414,8 @@ export function DisclaimerPage() {
             <li>The BMI Calculator provides general informational Body Mass Index ranges and is not medical advice or a diagnostic measure of body composition or health.</li>
             <li>Date and age calculations depend on the local date configured on your device and treat weekdays as Monday through Friday without accounting for country-specific public holidays.</li>
             <li>Unit, length, weight, temperature, and data storage conversions apply standard conversion constants and should not replace certified laboratory, legal, or engineering instruments.</li>
-            <li>Security, generator, and developer utilities (such as Password Generator, Hash Generator, JSON Formatter, Regex Tester, URL/HTML Encoders, CSS Gradient Generator, and QR Code Generator) run locally in your browser; always store sensitive credentials safely and validate code or scannable QR prints before production release.</li>
-            <li>Toolora Assistant provides local tool recommendations from ToolorHub&apos;s catalog; always open and verify results inside the dedicated utility or an authoritative reference.</li>
+            <li>Security, generator, and developer utilities (such as Password Generator, JSON Formatter &amp; Validator, URL Encoder/Decoder, HTML Entity Converter, Gradient Generator, and QR Code Generator) run locally in your browser; always store sensitive credentials safely and validate code or scannable QR prints before production release.</li>
+            <li>Toolora Assistant provides local tool recommendations from TooloraHub&apos;s catalog; always open and verify results inside the dedicated utility or an authoritative reference.</li>
           </ul>
         </section>
 
@@ -424,7 +424,7 @@ export function DisclaimerPage() {
             4. User Reviews &amp; Community Ratings
           </h2>
           <p>
-            Approved visitor reviews and star ratings displayed on ToolorHub reflect the personal opinions of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or ToolorHub. Any review card marked &ldquo;Illustrative Example&rdquo; is a non-testimonial layout sample displayed for transparency until genuine visitor reviews are submitted, and such samples are excluded from genuine review counts and rating averages.
+            Approved visitor reviews and star ratings displayed on TooloraHub reflect the personal opinions of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or TooloraHub. Any review card marked &ldquo;Illustrative Example&rdquo; is a non-testimonial layout sample displayed for transparency until genuine visitor reviews are submitted, and such samples are excluded from genuine review counts and rating averages.
           </p>
         </section>
 
@@ -433,7 +433,7 @@ export function DisclaimerPage() {
             5. User Responsibility for Verifying Results
           </h2>
           <p>
-            Before using any output from ToolorHub in financial invoices, official forms, printed QR signage, production web code, or academic submissions, you are responsible for reviewing and verifying the final figures or generated text yourself.
+            Before using any output from TooloraHub in financial invoices, official forms, printed QR signage, production web code, or academic submissions, you are responsible for reviewing and verifying the final figures or generated text yourself.
           </p>
         </section>
 
@@ -442,7 +442,7 @@ export function DisclaimerPage() {
             6. No Professional Advice &amp; No Guarantees
           </h2>
           <p>
-            ToolorHub is an independent collection of software utilities. Nothing on this website constitutes legal, financial, accounting, tax, medical, or certified engineering advice, and we make no warranties or guarantees regarding uninterrupted availability or suitability for high-stakes compliance tasks.
+            TooloraHub is an independent collection of software utilities. Nothing on this website constitutes legal, financial, accounting, tax, medical, or certified engineering advice, and we make no warranties or guarantees regarding uninterrupted availability or suitability for high-stakes compliance tasks.
           </p>
         </section>
 
@@ -451,7 +451,7 @@ export function DisclaimerPage() {
             7. Third-Party Links &amp; Advertising Disclosure
           </h2>
           <p>
-            ToolorHub does not endorse or control third-party websites linked or referenced from external URLs you inspect with our tools. Currently, ToolorHub does not carry paid sponsored reviews or active third-party display ads; if advertising is added in the future to sustain free access, any sponsored or advertising placements will be clearly labeled.
+            TooloraHub does not endorse or control third-party websites linked or referenced from external URLs you inspect with our tools. Currently, TooloraHub does not carry paid sponsored reviews or active third-party display ads; if advertising is added in the future to sustain free access, any sponsored or advertising placements will be clearly labeled.
           </p>
         </section>
 
@@ -482,8 +482,8 @@ export function NotFoundPage() {
   const navigate = useNavigate();
 
   usePageMeta({
-    title: 'Page Not Found (404) | ToolorHub',
-    description: 'The requested page could not be found on ToolorHub.',
+    title: 'Page Not Found (404) | TooloraHub',
+    description: 'The requested page could not be found on TooloraHub.',
     path: '/404.html',
     robots: 'noindex, follow',
   });
@@ -514,7 +514,7 @@ export function NotFoundPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search ToolorHub tools..."
+              placeholder="Search TooloraHub tools..."
               aria-label="Search tools"
               className="w-full h-11 pl-10 pr-3 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] focus:outline-none focus:border-[#16C6C9]"
             />

@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { withBase } from '../utils/paths';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -16,7 +17,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('ToolorHub render error:', error, info);
+    console.error('TooloraHub render error:', error, info);
   }
 
   render() {
@@ -28,7 +29,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               Unable to Display This Page
             </h1>
             <p className="text-sm text-[#4B617D] leading-relaxed">
-              Something interrupted loading ToolorHub in your browser. Please reload the page or return to the homepage.
+              Something interrupted loading TooloraHub in your browser. Please reload the page or return to the homepage.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
@@ -39,7 +40,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 Reload Page
               </button>
               <a
-                href="/"
+                href={withBase('/')}
                 className="inline-flex items-center h-10 px-5 rounded-lg border border-[#C8D7E8] bg-[#F8FBFF] text-[#12345A] text-sm font-semibold hover:border-[#16C6C9]"
               >
                 Go Home

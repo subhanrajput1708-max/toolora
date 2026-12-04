@@ -10,5 +10,5 @@ if (rootElement) {
       <App />
     </ErrorBoundary>
   );
-  (window as { __TOOLORHUB_MOUNTED__?: boolean }).__TOOLORHUB_MOUNTED__ = true;
+  (window as { __TOOLORAHUB_MOUNTED__?: boolean }).__TOOLORAHUB_MOUNTED__ = true;
 }

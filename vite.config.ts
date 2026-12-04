@@ -22,7 +22,7 @@ function escapeHtmlAttr(value: string): string {
 }
 
 function getRelativePrefixForRoute(routePath: string): string {
-  if (routePath === '/404.html') return '/';
+  if (routePath === '/404.html') return './';
   const segments = routePath.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
   if (segments.length === 0) return './';
   return '../'.repeat(segments.length);
@@ -116,56 +116,56 @@ export default defineConfig(({ command }) => {
           const staticRoutes: StaticRouteMeta[] = [
             {
               routePath: '/tools/',
-              title: 'All 50 Free Online Tools | ToolorHub',
+              title: 'All 50 Free Online Tools | TooloraHub',
               description:
-                'Browse all 50 free browser-based utilities on ToolorHub across Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web Tools.',
+                'Browse all 50 free browser-based utilities on TooloraHub across Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web Tools.',
             },
             {
               routePath: '/reviews/',
-              title: 'Reviews & Ratings | ToolorHub',
+              title: 'Reviews & Ratings | TooloraHub',
               description:
-                'Read genuine user reviews and ratings for ToolorHub’s 50 free online tools, or submit your own star rating and feedback.',
+                'Read genuine user reviews and ratings for TooloraHub’s 50 free online tools, or submit your own star rating and feedback.',
             },
             {
               routePath: '/about/',
-              title: 'About ToolorHub & Muhammad Subhan | ToolorHub',
+              title: 'About TooloraHub & Muhammad Subhan | TooloraHub',
               description:
-                'Learn what ToolorHub is, how its 50 utilities across 7 categories and Toolora Assistant work, and meet developer Muhammad Subhan (6 years of experience).',
+                'Learn what TooloraHub is, how its 50 utilities across 7 categories and Toolora Assistant work, and meet developer Muhammad Subhan (6 years of experience).',
             },
             {
               routePath: '/contact/',
-              title: 'Contact Us — Support & Tool Ideas | ToolorHub',
+              title: 'Contact Us — Support & Tool Ideas | TooloraHub',
               description:
-                'Contact ToolorHub developer Muhammad Subhan via email, phone, or the validated email-draft form for tool ideas, bug reports, or feedback.',
+                'Contact TooloraHub developer Muhammad Subhan via email, phone, or the validated email-draft form for tool ideas, bug reports, or feedback.',
             },
             {
               routePath: '/sitemap/',
-              title: 'Sitemap — All Pages & 50 Free Tools | ToolorHub',
+              title: 'Sitemap — All Pages & 50 Free Tools | TooloraHub',
               description:
-                'Browse the complete ToolorHub sitemap with direct links to all 50 free browser tools across 7 categories, core site pages, and legal policies.',
+                'Browse the complete TooloraHub sitemap with direct links to all 50 free browser tools across 7 categories, core site pages, and legal policies.',
             },
             {
               routePath: '/privacy-policy/',
-              title: 'Privacy Policy | ToolorHub',
+              title: 'Privacy Policy | TooloraHub',
               description:
-                'Read ToolorHub’s Privacy Policy covering local browser tools, Toolora Assistant, voluntary contact details, cookies, and user rights.',
+                'Read TooloraHub’s Privacy Policy covering local browser tools, Toolora Assistant, voluntary contact details, cookies, and user rights.',
             },
             {
               routePath: '/terms-and-conditions/',
-              title: 'Terms & Conditions | ToolorHub',
+              title: 'Terms & Conditions | TooloraHub',
               description:
-                'Review ToolorHub’s Terms & Conditions covering permitted use, user responsibilities, accuracy limits, intellectual property, and liability.',
+                'Review TooloraHub’s Terms & Conditions covering permitted use, user responsibilities, accuracy limits, intellectual property, and liability.',
             },
             {
               routePath: '/disclaimer/',
-              title: 'Disclaimer | ToolorHub',
+              title: 'Disclaimer | TooloraHub',
               description:
-                'Read the ToolorHub Disclaimer regarding general informational use, calculator and tool guide limitations, and verification responsibilities.',
+                'Read the TooloraHub Disclaimer regarding general informational use, calculator and tool guide limitations, and verification responsibilities.',
             },
             {
               routePath: '/admin/reviews/',
-              title: 'Review Moderation | ToolorHub',
-              description: 'Restricted moderation interface for ToolorHub visitor reviews.',
+              title: 'Review Moderation | TooloraHub',
+              description: 'Restricted moderation interface for TooloraHub visitor reviews.',
               robots: 'noindex, nofollow',
             },
             ...ALL_TOOLS.map((tool) => ({
@@ -183,12 +183,14 @@ export default defineConfig(({ command }) => {
             fs.writeFileSync(path.join(targetDir, 'index.html'), injectRouteMeta(baseHtml, route), 'utf-8');
           }
 
-          const notFoundHtml = injectRouteMeta(baseHtml, {
+          const rawNotFoundHtml = injectRouteMeta(baseHtml, {
             routePath: '/404.html',
-            title: 'Page Not Found (404) | ToolorHub',
-            description: 'The requested page could not be found on ToolorHub.',
+            title: 'Page Not Found (404) | TooloraHub',
+            description: 'The requested page could not be found on TooloraHub.',
             robots: 'noindex, follow',
           });
+          const baseResolverScript = `<script>(function(){var b=document.createElement('base');var p=window.location.pathname;b.href=(window.location.hostname.endsWith('github.io')&&(p==='/toolora'||p.startsWith('/toolora/')))?'/toolora/':'/';document.head.prepend(b);})();</script>`;
+          const notFoundHtml = rawNotFoundHtml.replace('<head>', `<head>\n    ${baseResolverScript}`);
           fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
           const lastMod = new Date().toISOString().slice(0, 10);
@@ -236,6 +238,27 @@ export default defineConfig(({ command }) => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
+              return 'vendor-react';
+            }
+            if (id.includes('node_modules/lucide-react')) {
+              return 'vendor-icons';
+            }
+            if (id.includes('node_modules/qrcode')) {
+              return 'vendor-qrcode';
+            }
+            if (id.includes('/src/data/toolDetails')) {
+              return 'tool-details';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),

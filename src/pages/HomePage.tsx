@@ -91,7 +91,7 @@ export function HomePage() {
             <form
               onSubmit={handleHeroSearchSubmit}
               role="search"
-              aria-label="Search ToolorHub tools"
+              aria-label="Search TooloraHub tools"
               className="mt-7 max-w-xl mx-auto flex items-center bg-[#F8FBFF] border border-[#C8D7E8] focus-within:bg-white focus-within:border-[#16C6C9] focus-within:ring-2 focus-within:ring-[#16C6C9]/20 rounded-xl p-1.5"
             >
               <Search className="w-4 h-4 text-[#0C8588] ml-3 shrink-0" aria-hidden="true" />
@@ -317,7 +317,7 @@ export function HomePage() {
               <div className="space-y-2.5">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#0C8588]">
-                    Developer of ToolorHub
+                    Developer of TooloraHub
                   </p>
                   <h2
                     id="developer-info-heading"
@@ -326,7 +326,7 @@ export function HomePage() {
                     {SITE_CONFIG.developer.name}
                   </h2>
                   <p className="text-sm font-medium text-[#4B617D]">
-                    Website Developer &amp; Creator of ToolorHub
+                    Website Developer &amp; Creator of TooloraHub
                   </p>
                 </div>
 
@@ -345,7 +345,7 @@ export function HomePage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-[#0FA7AA] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>Dedicated to improving ToolorHub&apos;s performance, usability, and functionality.</span>
+                    <span>Dedicated to improving TooloraHub&apos;s performance, usability, and functionality.</span>
                   </li>
                 </ul>
               </div>

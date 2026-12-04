@@ -419,9 +419,9 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
         output: 'hello%20world%20%26%20100%25',
       },
       {
-        label: 'Decode ToolorHub Query Link',
-        input: 'https://www.toolorhub.online/tools/?q=word%20counter',
-        output: 'https://www.toolorhub.online/tools/?q=word counter (q = "word counter")',
+        label: 'Decode TooloraHub Query Link',
+        input: 'https://toolorahub.site/tools/?q=word%20counter',
+        output: 'https://toolorahub.site/tools/?q=word counter (q = "word counter")',
       },
     ],
     features: [
@@ -472,13 +472,13 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'Escape HTML Tag for Blog Display',
-        input: '<a href="https://www.toolorhub.online/">ToolorHub & Tools</a>',
-        output: '&lt;a href=&quot;https://www.toolorhub.online/&quot;&gt;ToolorHub &amp; Tools&lt;/a&gt;',
+        input: '<a href="https://toolorahub.site/">TooloraHub & Tools</a>',
+        output: '&lt;a href=&quot;https://toolorahub.site/&quot;&gt;TooloraHub &amp; Tools&lt;/a&gt;',
       },
       {
         label: 'Decode Numeric Entities',
-        input: 'Copyright &#169; 2026 &mdash; ToolorHub',
-        output: 'Copyright © 2026 — ToolorHub',
+        input: 'Copyright &#169; 2026 &mdash; TooloraHub',
+        output: 'Copyright © 2026 — TooloraHub',
       },
     ],
     features: [
@@ -529,7 +529,7 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'Website URL Print Flyer',
-        input: 'https://www.toolorhub.online/ · Error Correction M · SVG',
+        input: 'https://toolorahub.site/ · Error Correction M · SVG',
         output: 'Vector SVG QR code scaling cleanly at any print poster size',
       },
       {
@@ -561,7 +561,7 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
         answer: 'QR optical scanners depend on strong luminance contrast; inverted or pastel foregrounds fail on many smartphone cameras.',
       },
       {
-        question: 'Do generated ToolorHub QR codes ever expire or contain tracking redirects?',
+        question: 'Do generated TooloraHub QR codes ever expire or contain tracking redirects?',
         answer: 'No. The QR matrix encodes your exact text directly—it never passes through a third-party link shortener or expires.',
       },
       {
@@ -706,7 +706,7 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
       },
       {
         label: 'Detect Trailing Comma Error',
-        input: '{"name": "ToolorHub",}',
+        input: '{"name": "TooloraHub",}',
         output: 'Invalid JSON syntax error with line/column hint pointing to the trailing comma',
       },
     ],

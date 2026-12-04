@@ -50,7 +50,7 @@ export function HomeReviewsPreview() {
               id="homepage-reviews-heading"
               className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]"
             >
-              What Users Say About ToolorHub
+              What Users Say About TooloraHub
             </h2>
 
             <div className="flex flex-wrap items-center gap-3 text-sm">

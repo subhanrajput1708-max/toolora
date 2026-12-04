@@ -16,7 +16,7 @@ export function Footer() {
             <Link to="/" className="inline-flex items-center gap-2.5">
               <img
                 src={withBase(SITE_CONFIG.logoPath)}
-                alt="ToolorHub logo"
+                alt="TooloraHub logo"
                 width={32}
                 height={32}
                 className="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shrink-0"
@@ -181,7 +181,7 @@ export function Footer() {
               href={`${SITE_CONFIG.domain}/`}
               className="text-[#DCE6F2] hover:text-[#6CE2E4] underline underline-offset-2"
             >
-              www.toolorhub.online
+              {SITE_CONFIG.domain.replace(/^https?:\/\//, '')}
             </a>
             ). All rights reserved.
           </p>

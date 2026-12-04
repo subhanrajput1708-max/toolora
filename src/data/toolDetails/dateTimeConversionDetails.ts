@@ -288,58 +288,60 @@ export const DATE_TIME_CONVERSION_DETAILS: Record<string, ToolDetailContent> = {
   },
   'countdown-timer': {
     introduction:
-      'The Countdown Timer tracks real-time remaining Days, Hours, Minutes, and Seconds until any scheduled future date and time, or counts down short timed intervals cleanly.',
+      'The Countdown Timer lets you time cooking, workouts, study blocks, presentations, and breaks down to the second with quick minute presets, a visual progress bar, +1 minute boost, and an optional completion chime.',
     howItWorks:
-      'An accurate browser interval reads Date.now() continuously against your target timestamp rather than relying on drifting decrement ticks, updating Days/Hours/Minutes/Seconds cleanly each second and displaying an optional event label.',
+      'When you start the timer, it records a target timestamp (`Date.now() + remainingMs`) rather than decrementing fixed frame ticks, recalculating remaining milliseconds every 100 ms so the clock never drifts if a browser tab pauses briefly. On reaching zero, it optionally synthesizes a Web Audio finish chime.',
     formula:
-      'Remaining ms = max(0, Target Timestamp − Current Timestamp) -> Days, Hours, Minutes, Seconds',
+      'Remaining ms = max(0, Target Timestamp − Current Timestamp) -> HH : MM : SS | Progress % = (Remaining ms / Total ms) × 100',
     inputsGuide: [
-      { field: 'Target Date & Time', explanation: 'Pick target calendar date and clock time (plus quick presets).' },
-      { field: 'Event Name', explanation: 'Optional label displayed prominently above the live countdown tiles.' },
+      { field: 'Hours, Minutes & Seconds', explanation: 'Enter custom hours (0–99), minutes (0–59), and seconds (0–59) before starting.' },
+      { field: 'Quick Presets', explanation: 'One-click starter durations for 1 min, 3 min, 5 min, 10 min, 15 min, and 30 min.' },
+      { field: 'Controls (+1 min / Pause / Reset / Sound)', explanation: 'Add 60 seconds anytime—even while running—pause/resume cleanly, reset, or mute the finish chime.' },
     ],
     outputsGuide: [
-      { output: 'Live Countdown Tiles', explanation: 'Updates Days, Hours, Minutes, and Seconds smoothly in tabular numerals.' },
+      { output: 'HH:MM:SS Display & Progress Bar', explanation: 'Shows tabular countdown numerals, proportional progress bar, and a Countdown Complete status banner at zero.' },
     ],
     examples: [
       {
-        label: 'Project Launch Target',
-        input: 'Event: Launch Day · Target: +7 days at 09:00',
-        output: 'Live ticking 07d : 00h : 00m : 00s countdown',
+        label: '5-Minute Quick Sprint',
+        input: 'Preset: 5 min (00:05:00) · Click Start Timer',
+        output: 'Counts smoothly down to 00:00:00, updates progress bar, and plays chime if Sound On',
       },
       {
-        label: 'Elapsed Target Notification',
-        input: 'Any past timestamp entered',
-        output: 'Clearly indicates target date/time has already been reached (00:00:00:00)',
+        label: 'Extend Active Timer Mid-Session',
+        input: 'Timer at 00:00:45 · Click +1 min',
+        output: 'Extends remaining time immediately to 00:01:45 without stopping the countdown',
       },
     ],
     features: [
-      'Drift-resistant timestamp delta updates every second',
-      'Custom event title with quick future-offset presets',
-      'Clean completion banner when target hits zero',
+      'Drift-resistant timestamp delta timing (100 ms refresh loop)',
+      'Six instant duration presets (1, 3, 5, 10, 15, and 30 minutes) plus custom HH/MM/SS inputs',
+      'Live +1 min boost, Pause/Resume, Reset, and toggleable Web Audio finish chime',
     ],
     limitations: [
-      'Accuracy matches your device system clock and timezone; heavy browser tab backgrounding may throttle tick redraws until active again.',
+      'Audio chimes may require prior page interaction and device audio unmuted; closing the browser tab clears timer state.',
+      'Duration inputs lock while actively running—click Pause or Reset to edit hours, minutes, or seconds directly.',
     ],
     faqs: [
       {
-        question: 'Why does the countdown jump cleanly back to the exact second after I switch tabs?',
-        answer: 'It recalculates remaining milliseconds from system clock timestamps rather than just counting ticks, preventing tab-throttle drift.',
+        question: 'Why does the countdown stay accurate even if I switch to another browser tab?',
+        answer: 'Remaining time is calculated from system clock timestamps (`endTime - Date.now()`) rather than tick counters, preventing browser background-tab throttling from causing drift.',
       },
       {
-        question: 'Which timezone does the Countdown Timer use?',
-        answer: 'Target date/time inputs evaluate in your local device timezone.',
+        question: 'Can I add extra time while the countdown is already running?',
+        answer: 'Yes. Clicking +1 min immediately adds 60 seconds to both the active remaining time and total bar without pausing the timer.',
       },
       {
-        question: 'What displays if I enter a target date that already passed?',
-        answer: 'The tiles clamp at 0 and display a status message noting that the scheduled time has already passed.',
+        question: 'Why are the Hours, Minutes, and Seconds boxes disabled while running?',
+        answer: 'Duration inputs lock during an active countdown to avoid accidental mid-run resets; click Pause or Reset to adjust them freely.',
       },
       {
-        question: 'Can I keep a quick 5-minute or 1-hour countdown running while working?',
-        answer: 'Yes, though for structured work/break cycles the Pomodoro Timer offers automatic session switching and alerts.',
+        question: 'How does the finish sound work if my browser blocks autoplay audio?',
+        answer: 'Clicking Start Timer counts as user interaction, allowing the lightweight built-in Web Audio chime to sound when Sound On is active.',
       },
       {
-        question: 'Does the timer keep ticking if I refresh the browser?',
-        answer: 'Closing or refreshing the tab resets client-side timer state back to defaults unless re-selected.',
+        question: 'When should I use Countdown Timer versus Pomodoro Timer?',
+        answer: 'Use Countdown Timer for single custom intervals from seconds up to 99 hours, and use Pomodoro Timer when alternating Work, Short Break, and Long Break cycles.',
       },
     ],
   },

@@ -271,16 +271,18 @@ export function UrlEncoderDecoderTool() {
           <div className="px-4 py-2 bg-[#F8FBFF] border-b border-[#DCE5F0] text-xs font-semibold text-[#12345A]">
             Detected Query String Parameters
           </div>
-          <table className="w-full text-xs sm:text-sm text-left">
-            <tbody className="divide-y divide-[#F0F4F9]">
-              {parsedParams.map(([key, val], idx) => (
-                <tr key={`${key}-${idx}`}>
-                  <td className="px-4 py-2 font-mono font-medium text-[#12345A] w-1/3">{key}</td>
-                  <td className="px-4 py-2 font-mono text-[#39506B] break-all">{val}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs sm:text-sm text-left">
+              <tbody className="divide-y divide-[#F0F4F9]">
+                {parsedParams.map(([key, val], idx) => (
+                  <tr key={`${key}-${idx}`}>
+                    <td className="px-4 py-2 font-mono font-medium text-[#12345A] w-1/3">{key}</td>
+                    <td className="px-4 py-2 font-mono text-[#39506B] break-all">{val}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
@@ -323,7 +325,7 @@ const NAMED_ENCODE_MAP: Record<string, string> = {
 };
 
 export function HtmlEntityConverterTool() {
-  const [input, setInput] = useState('<div class="card">ToolorHub & Tools © 2026</div>');
+  const [input, setInput] = useState('<div class="card">TooloraHub & Tools © 2026</div>');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [encodeSpaces, setEncodeSpaces] = useState(false);
 

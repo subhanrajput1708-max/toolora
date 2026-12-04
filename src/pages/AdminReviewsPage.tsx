@@ -15,8 +15,8 @@ type StatusFilter = 'all' | ReviewStatus;
 
 export function AdminReviewsPage() {
   usePageMeta({
-    title: 'Review Moderation | ToolorHub',
-    description: 'Restricted moderation interface for ToolorHub visitor reviews.',
+    title: 'Review Moderation | TooloraHub',
+    description: 'Restricted moderation interface for TooloraHub visitor reviews.',
     path: '/admin/reviews/',
     robots: 'noindex, nofollow',
   });
@@ -166,7 +166,7 @@ export function AdminReviewsPage() {
               Static Hosting Mode Detected
             </p>
             <p>
-              Server-side review moderation is unavailable on static-only hosting because no Node API server is running at <code className="font-mono text-xs">/api/reviews</code>. Run the ToolorHub Express server (<code className="font-mono text-xs">npm start</code>) with <code className="font-mono text-xs">REVIEWS_ADMIN_PASSCODE</code> configured to moderate shared server reviews here.
+              Server-side review moderation is unavailable on static-only hosting because no Node API server is running at <code className="font-mono text-xs">/api/reviews</code>. Run the TooloraHub Express server (<code className="font-mono text-xs">npm start</code>) with <code className="font-mono text-xs">REVIEWS_ADMIN_PASSCODE</code> configured to moderate shared server reviews here.
             </p>
           </div>
         ) : !adminToken ? (

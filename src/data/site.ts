@@ -1,10 +1,10 @@
 export const SITE_CONFIG = {
-  name: 'ToolorHub',
-  domain: 'https://www.toolorhub.online',
+  name: 'TooloraHub',
+  domain: 'https://toolorahub.site',
   tagline: 'Simple Tools. Smarter Everyday Work.',
-  homeTitle: 'ToolorHub - Free Online Tools for Calculations, Text & Productivity',
+  homeTitle: 'TooloraHub - Free Online Tools for Calculations, Text & Productivity',
   description:
-    'Use 50 free online tools at ToolorHub for calculations, finance, conversions, text editing, productivity, and web tasks right in your browser.',
+    'Use 50 free online tools at TooloraHub for calculations, finance, conversions, text editing, productivity, and web tasks right in your browser.',
   logoPath: '/logo.png',
   developer: {
     name: 'Muhammad Subhan',
@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
     email: 'subhanrajput3222@gmail.com',
     phoneDisplay: '03157867445',
     phoneHref: 'tel:+923157867445',
-    bio: 'ToolorHub is developed and maintained by Muhammad Subhan, a web developer with six years of experience in website development, digital tools, user-focused interfaces, and web technologies. His goal is to make useful online tools accessible through a simple, reliable, and user-friendly experience.',
+    bio: 'TooloraHub is developed and maintained by Muhammad Subhan, a web developer with six years of experience in website development, digital tools, user-focused interfaces, and web technologies. His goal is to make useful online tools accessible through a simple, reliable, and user-friendly experience.',
   },
 } as const;
 
@@ -25,9 +25,9 @@ export interface FaqItem {
 export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     id: 'free-to-use',
-    question: 'Are ToolorHub tools free to use?',
+    question: 'Are TooloraHub tools free to use?',
     answer:
-      'Yes. All 50 utilities on ToolorHub—covering text formatting, everyday and finance calculators, date and time math, unit conversions, productivity timers, and web tools—are completely free with no subscriptions or sign-up required.',
+      'Yes. All 50 utilities on TooloraHub—covering text formatting, everyday and finance calculators, date and time math, unit conversions, productivity timers, and web tools—are completely free with no subscriptions or sign-up required.',
   },
   {
     id: 'download-install',
@@ -37,13 +37,13 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   },
   {
     id: 'privacy-processing',
-    question: 'How does ToolorHub handle my tool inputs?',
+    question: 'How does TooloraHub handle my tool inputs?',
     answer:
-      'All 50 utilities and Toolora Assistant run locally in your browser memory—none of your pasted text, generated passwords, JSON payloads, calculator numbers, or assistant questions are sent to an external AI API or stored in a ToolorHub database.',
+      'All 50 utilities and Toolora Assistant run locally in your browser memory—none of your pasted text, generated passwords, JSON payloads, calculator numbers, or assistant questions are sent to an external AI API or stored in a TooloraHub database.',
   },
   {
     id: 'mobile-support',
-    question: 'Can I use ToolorHub on mobile devices?',
+    question: 'Can I use TooloraHub on mobile devices?',
     answer:
       'Yes. Every page, utility, and Toolora Assistant is built with responsive layouts, readable typography, and touch-friendly controls for phones, tablets, laptops, and desktops.',
   },

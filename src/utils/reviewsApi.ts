@@ -100,12 +100,37 @@ export interface ReviewsFetchResult {
   adminConfigured: boolean;
 }
 
+export function isStaticHostingEnvironment(): boolean {
+  if (import.meta.env.VITE_STATIC_HOST === 'true') return true;
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    if (host.endsWith('github.io') || window.location.protocol === 'file:') {
+      return true;
+    }
+  }
+  return false;
+}
+
 export async function fetchReviewsFromSource(options?: {
   toolSlug?: string;
   adminToken?: string | null;
 }): Promise<ReviewsFetchResult> {
   const toolSlug = options?.toolSlug;
   const token = options?.adminToken ?? null;
+
+  if (isStaticHostingEnvironment()) {
+    const allLocal = readLocalReviews();
+    const scopedLocal = toolSlug
+      ? allLocal.filter((r) => r.toolSlug === toolSlug)
+      : allLocal;
+    const approvedLocal = scopedLocal.filter((r) => (r.status ?? 'approved') === 'approved');
+    return {
+      reviews: approvedLocal,
+      stats: computeLocalStats(scopedLocal),
+      storageMode: 'local',
+      adminConfigured: false,
+    };
+  }
 
   try {
     const params = new URLSearchParams();

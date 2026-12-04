@@ -12,7 +12,7 @@ const MAIN_PAGES = [
   {
     name: 'Home',
     to: '/',
-    description: 'ToolorHub overview, Search Tools, Featured & Popular Tools, Explore All Tools, and FAQs.',
+    description: 'TooloraHub overview, Search Tools, Featured & Popular Tools, Explore All Tools, and FAQs.',
   },
   {
     name: `All ${ALL_TOOLS.length} Tools Directory`,
@@ -27,7 +27,7 @@ const MAIN_PAGES = [
   {
     name: 'About Us',
     to: '/about/',
-    description: 'Learn about ToolorHub’s mission, local browser architecture, and developer Muhammad Subhan.',
+    description: 'Learn about TooloraHub’s mission, local browser architecture, and developer Muhammad Subhan.',
   },
   {
     name: 'Contact Us',
@@ -61,9 +61,9 @@ export function SitemapPage() {
       '@graph': [
         {
           '@type': 'CollectionPage',
-          name: 'HTML Sitemap — All Pages & 50 Free Online Tools | ToolorHub',
+          name: 'HTML Sitemap — All Pages & 50 Free Online Tools | TooloraHub',
           url: `${SITE_CONFIG.domain}/sitemap/`,
-          description: `Complete HTML sitemap of ToolorHub listing all ${ALL_TOOLS.length} free browser tools across ${TOOL_CATEGORIES.length} categories, informational pages, and legal policies.`,
+          description: `Complete HTML sitemap of TooloraHub listing all ${ALL_TOOLS.length} free browser tools across ${TOOL_CATEGORIES.length} categories, informational pages, and legal policies.`,
         },
         {
           '@type': 'BreadcrumbList',
@@ -88,8 +88,8 @@ export function SitemapPage() {
   );
 
   usePageMeta({
-    title: 'Sitemap — All Pages & 50 Free Tools | ToolorHub',
-    description: `Browse the complete ToolorHub sitemap with direct links to all ${ALL_TOOLS.length} free browser tools across ${TOOL_CATEGORIES.length} categories, core site pages, and legal policies.`,
+    title: 'Sitemap — All Pages & 50 Free Tools | TooloraHub',
+    description: `Browse the complete TooloraHub sitemap with direct links to all ${ALL_TOOLS.length} free browser tools across ${TOOL_CATEGORIES.length} categories, core site pages, and legal policies.`,
     path: '/sitemap/',
     schema: pageSchema,
   });
@@ -107,10 +107,10 @@ export function SitemapPage() {
               Complete Site Index
             </p>
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#12345A]">
-              ToolorHub Sitemap
+              TooloraHub Sitemap
             </h1>
             <p className="text-sm sm:text-base text-[#4B617D] leading-relaxed">
-              Navigate every page and all {ALL_TOOLS.length} browser-based tools on ToolorHub ({SITE_CONFIG.domain}) organized clearly by section and tool category.
+              Navigate every page and all {ALL_TOOLS.length} browser-based tools on TooloraHub ({SITE_CONFIG.domain}) organized clearly by section and tool category.
             </p>
           </div>
 

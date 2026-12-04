@@ -273,7 +273,7 @@ export function ReviewsSection({
     : 'Reviews & Ratings';
   const headingSubtitle = toolName
     ? `Rate the ${toolName} and share honest feedback after trying it.`
-    : 'Share your genuine experience with ToolorHub’s free online tools and explore authentic feedback from other visitors.';
+    : 'Share your genuine experience with TooloraHub’s free online tools and explore authentic feedback from other visitors.';
 
   const headingId = toolSlug ? `reviews-heading-${toolSlug}` : 'reviews-ratings-heading';
 
@@ -481,7 +481,7 @@ export function ReviewsSection({
                 placeholder={
                   toolName
                     ? `Share how the ${toolName} worked for you...`
-                    : 'Share which tools you used and how ToolorHub helped...'
+                    : 'Share which tools you used and how TooloraHub helped...'
                 }
                 className="w-full p-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#6B809A] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
               />
@@ -672,7 +672,7 @@ export function ReviewsSection({
                 Illustrative Example Reviews ({ILLUSTRATIVE_SAMPLE_REVIEWS.length} Sample Cards)
               </h2>
               <p className="text-xs sm:text-sm text-[#4B617D] leading-relaxed">
-                Notice: The {ILLUSTRATIVE_SAMPLE_REVIEWS.length} cards below are clearly labeled illustrative examples demonstrating how tool feedback appears on ToolorHub while genuine visitor reviews are collected. They are not verified customer testimonials and are not included in the genuine rating average above.
+                Notice: The {ILLUSTRATIVE_SAMPLE_REVIEWS.length} cards below are clearly labeled illustrative examples demonstrating how tool feedback appears on TooloraHub while genuine visitor reviews are collected. They are not verified customer testimonials and are not included in the genuine rating average above.
               </p>
             </div>
           </div>

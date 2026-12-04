@@ -6,9 +6,9 @@ import { ContactForm } from '../components/ContactForm';
 
 export function ContactPage() {
   usePageMeta({
-    title: 'Contact Us — Suggestions, Bug Reports & Support | ToolorHub',
+    title: 'Contact Us — Suggestions, Bug Reports & Support | TooloraHub',
     description:
-      'Get in touch with ToolorHub developer Muhammad Subhan to suggest a new tool, report a bug, or share feedback via email or phone.',
+      'Get in touch with TooloraHub developer Muhammad Subhan to suggest a new tool, report a bug, or share feedback via email or phone.',
     path: '/contact/',
   });
 
@@ -21,7 +21,7 @@ export function ContactPage() {
           Contact Us
         </h1>
         <p className="mt-3 text-base text-[#4B617D] leading-relaxed">
-          Whether you want to suggest a new everyday utility, report an edge case in an existing tool, or ask a general question about ToolorHub, you are welcome to reach out directly. Every message goes straight to developer {SITE_CONFIG.developer.name}.
+          Whether you want to suggest a new everyday utility, report an edge case in an existing tool, or ask a general question about TooloraHub, you are welcome to reach out directly. Every message goes straight to developer {SITE_CONFIG.developer.name}.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export function ContactPage() {
               Developer Contact Details
             </h2>
             <p className="mt-1.5 text-sm text-[#4B617D] leading-relaxed">
-              ToolorHub is developed and maintained by {SITE_CONFIG.developer.name} ({SITE_CONFIG.developer.experience}).
+              TooloraHub is developed and maintained by {SITE_CONFIG.developer.name} ({SITE_CONFIG.developer.experience}).
             </p>
           </div>
 
@@ -101,7 +101,7 @@ export function ContactPage() {
               How This Form Works
             </h3>
             <p className="mt-1.5 text-xs text-[#5B708B] leading-relaxed">
-              ToolorHub runs as a static website without a backend email server. When you complete and submit the form, it validates your fields locally and opens a pre-filled email draft in your device&apos;s default email app addressed to {SITE_CONFIG.developer.email}. If your device does not have a mail app configured, you can copy the formatted message with one click after submitting.
+              TooloraHub runs as a static website without a backend email server. When you complete and submit the form, it validates your fields locally and opens a pre-filled email draft in your device&apos;s default email app addressed to {SITE_CONFIG.developer.email}. If your device does not have a mail app configured, you can copy the formatted message with one click after submitting.
             </p>
           </div>
         </aside>

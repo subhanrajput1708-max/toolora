@@ -55,16 +55,16 @@ export function AllToolsPage() {
     () => ({
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: `All ${ALL_TOOLS.length} Free Online Tools — ToolorHub`,
+      name: `All ${ALL_TOOLS.length} Free Online Tools — TooloraHub`,
       url: `${SITE_CONFIG.domain}/tools/`,
-      description: `Browse all ${ALL_TOOLS.length} free online tools on ToolorHub across ${TOOL_CATEGORIES.length} categories including Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web tools.`,
+      description: `Browse all ${ALL_TOOLS.length} free online tools on TooloraHub across ${TOOL_CATEGORIES.length} categories including Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web tools.`,
     }),
     []
   );
 
   usePageMeta({
-    title: `All Free Online Tools — ${ALL_TOOLS.length} Everyday Utilities | ToolorHub`,
-    description: `Browse all ${ALL_TOOLS.length} free online tools on ToolorHub across ${TOOL_CATEGORIES.length} categories: Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web Tools.`,
+    title: `All Free Online Tools — ${ALL_TOOLS.length} Everyday Utilities | TooloraHub`,
+    description: `Browse all ${ALL_TOOLS.length} free online tools on TooloraHub across ${TOOL_CATEGORIES.length} categories: Text, Calculators, Finance, Date & Time, Conversions, Productivity, and Web Tools.`,
     path: '/tools/',
     schema: pageSchema,
   });
@@ -139,7 +139,7 @@ export function AllToolsPage() {
             All {ALL_TOOLS.length} Free Online Tools
           </h1>
           <p className="mt-2 text-base text-[#4B617D]">
-            Every ToolorHub utility runs directly in your browser across {TOOL_CATEGORIES.length} organized categories with clear controls and instant results.
+            Every TooloraHub utility runs directly in your browser across {TOOL_CATEGORIES.length} organized categories with clear controls and instant results.
           </p>
         </div>
 

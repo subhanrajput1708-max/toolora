@@ -139,8 +139,8 @@ export const TEXT_TOOLS_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'PDF Spacing Cleanup',
-        input: 'Hello   world\tfrom\n\n\n  ToolorHub  ',
-        output: 'Hello world from\nToolorHub',
+        input: 'Hello   world\tfrom\n\n\n  TooloraHub  ',
+        output: 'Hello world from\nTooloraHub',
       },
       {
         label: 'Remove Line Breaks',
@@ -257,7 +257,7 @@ export const TEXT_TOOLS_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'SEO Meta Description',
-        input: 'Use 50 free online tools at ToolorHub for fast math, finance, text, date, and web formatting in your browser.',
+        input: 'Use 50 free online tools at TooloraHub for fast math, finance, text, date, and web formatting in your browser.',
         output: '108 characters · 91 no-space characters · 108 UTF-8 bytes · 52 left for 160-char SEO limit',
       },
       {
@@ -551,8 +551,8 @@ export const TEXT_TOOLS_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'Reverse Characters',
-        input: 'ToolorHub 🚀',
-        output: '🚀 buHrolooT',
+        input: 'TooloraHub 🚀',
+        output: '🚀 buHarolooT',
       },
       {
         label: 'Reverse Word Order',
