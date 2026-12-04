@@ -124,7 +124,7 @@ export function SlugGeneratorTool() {
       <div className="p-4 rounded-xl border border-[#DCE5F0] bg-[#F8FBFF] space-y-2">
         <div className="text-xs font-medium text-[#5B708B]">Generated Slug</div>
         <div className="font-mono text-base sm:text-lg font-semibold text-[#12345A] break-all">
-          {slug || <span className="text-[#8DA2BA]">your-url-slug</span>}
+          {slug || <span className="text-[#506580]">your-url-slug</span>}
         </div>
         <div className="text-xs text-[#5B708B] font-mono break-all">
           Preview: {SITE_CONFIG.domain}/{slug || 'your-url-slug'}/
@@ -182,9 +182,10 @@ export function UrlEncoderDecoderTool() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FBFF] border border-[#E2EAF4]">
-        <div className="inline-flex p-1 rounded-lg bg-[#E6EEF7]">
+        <div className="inline-flex p-1 rounded-lg bg-[#E6EEF7]" role="group" aria-label="URL conversion mode">
           <button
             type="button"
+            aria-pressed={mode === 'encode'}
             onClick={() => setMode('encode')}
             className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
               mode === 'encode' ? 'bg-white text-[#12345A] shadow-xs' : 'text-[#4B617D]'
@@ -194,6 +195,7 @@ export function UrlEncoderDecoderTool() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === 'decode'}
             onClick={() => setMode('decode')}
             className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
               mode === 'decode' ? 'bg-white text-[#12345A] shadow-xs' : 'text-[#4B617D]'
@@ -210,7 +212,7 @@ export function UrlEncoderDecoderTool() {
               setMode('encode');
               setInput(sampleUrl);
             }}
-            className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+            className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
           >
             Load sample URL
           </button>
@@ -296,7 +298,7 @@ export function UrlEncoderDecoderTool() {
           }}
           className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
         >
-          <ArrowLeftRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+          <ArrowLeftRight className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
           <span>Swap &amp; Flip Mode</span>
         </button>
         <CopyButton value={output} label="Copy Output" />
@@ -345,9 +347,10 @@ export function HtmlEntityConverterTool() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FBFF] border border-[#E2EAF4]">
-        <div className="inline-flex p-1 rounded-lg bg-[#E6EEF7]">
+        <div className="inline-flex p-1 rounded-lg bg-[#E6EEF7]" role="group" aria-label="HTML entity conversion mode">
           <button
             type="button"
+            aria-pressed={mode === 'encode'}
             onClick={() => setMode('encode')}
             className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
               mode === 'encode' ? 'bg-white text-[#12345A] shadow-xs' : 'text-[#4B617D]'
@@ -357,6 +360,7 @@ export function HtmlEntityConverterTool() {
           </button>
           <button
             type="button"
+            aria-pressed={mode === 'decode'}
             onClick={() => setMode('decode')}
             className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
               mode === 'decode' ? 'bg-white text-[#12345A] shadow-xs' : 'text-[#4B617D]'
@@ -418,7 +422,7 @@ export function HtmlEntityConverterTool() {
           }}
           className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
         >
-          <ArrowLeftRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+          <ArrowLeftRight className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
           <span>Swap &amp; Flip Mode</span>
         </button>
         <CopyButton value={output} label="Copy Output" />
@@ -631,7 +635,7 @@ export function QrCodeGeneratorTool() {
       </div>
 
       <div className="lg:col-span-5 flex flex-col items-center p-6 rounded-xl border border-[#DCE5F0] bg-[#F8FBFF] space-y-4">
-        <div className="w-56 h-56 rounded-xl bg-white border border-[#DCE5F0] flex items-center justify-center p-3 overflow-hidden">
+        <div className="qr-quiet-zone w-56 h-56 rounded-xl bg-white border border-[#DCE5F0] flex items-center justify-center p-3 overflow-hidden">
           {pngUrl ? (
             <img
               src={pngUrl}
@@ -641,7 +645,7 @@ export function QrCodeGeneratorTool() {
               className="w-full h-full object-contain"
             />
           ) : (
-            <span className="text-xs text-[#6B809A] text-center">
+            <span className="text-xs text-[#506580] dark:text-[#506580] text-center">
               Enter a URL or text to generate a QR code
             </span>
           )}
@@ -663,7 +667,7 @@ export function QrCodeGeneratorTool() {
             onClick={downloadSvg}
             className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+            <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Download SVG</span>
           </button>
         </div>

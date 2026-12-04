@@ -154,7 +154,7 @@ export function LoremIpsumGeneratorTool() {
           onClick={() => downloadTextFile('lorem-ipsum.txt', generated)}
           className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9]"
         >
-          <Download className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+          <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
           <span>Download .txt</span>
         </button>
         <CopyButton value={generated} label="Copy Placeholder Text" />
@@ -222,6 +222,7 @@ export function ReadingTimeCalculatorTool() {
             <button
               key={preset.val}
               type="button"
+              aria-pressed={wpm === preset.val}
               onClick={() => setWpmStr(String(preset.val))}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 wpm === preset.val
@@ -266,7 +267,7 @@ export function ReadingTimeCalculatorTool() {
           <button
             type="button"
             onClick={() => setText(SAMPLE_ARTICLE)}
-            className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+            className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
           >
             Load sample text
           </button>
@@ -375,7 +376,7 @@ export function TextReverserTool() {
           onClick={() => setInput(output)}
           className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
         >
-          <ArrowLeftRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+          <ArrowLeftRight className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
           <span>Use Output as Input</span>
         </button>
         <CopyButton value={output} label="Copy Reversed Text" />
@@ -502,9 +503,10 @@ export function GradientGeneratorTool() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex p-1 rounded-lg bg-[#E6EEF7]">
+            <div className="inline-flex p-1 rounded-lg bg-[#E6EEF7]" role="group" aria-label="Gradient type">
               <button
                 type="button"
+                aria-pressed={type === 'linear'}
                 onClick={() => setType('linear')}
                 className={`px-3.5 py-1.5 rounded-md text-sm font-medium ${
                   type === 'linear' ? 'bg-white text-[#12345A] shadow-xs' : 'text-[#4B617D]'
@@ -514,6 +516,7 @@ export function GradientGeneratorTool() {
               </button>
               <button
                 type="button"
+                aria-pressed={type === 'radial'}
                 onClick={() => setType('radial')}
                 className={`px-3.5 py-1.5 rounded-md text-sm font-medium ${
                   type === 'radial' ? 'bg-white text-[#12345A] shadow-xs' : 'text-[#4B617D]'
@@ -587,7 +590,7 @@ export function GradientGeneratorTool() {
                   onClick={() => removeStop(stop.id)}
                   disabled={stops.length <= 2}
                   aria-label={`Remove color stop ${idx + 1}`}
-                  className="p-1.5 text-[#7E92AA] hover:text-[#B32D2A] disabled:opacity-35"
+                  className="p-1.5 text-[#506580] hover:text-[#B32D2A] disabled:opacity-35"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -642,7 +645,7 @@ export function GradientGeneratorTool() {
               onClick={downloadPng}
               className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9]"
             >
-              <Download className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+              <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
               <span>Download PNG</span>
             </button>
             <CopyButton value={fullCssRule} label="Copy CSS" />

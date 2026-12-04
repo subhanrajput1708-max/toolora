@@ -9,7 +9,7 @@ import {
   type ReviewItem,
   type ReviewStatus,
 } from '../utils/reviewsApi';
-import { StarRow } from '../components/ReviewsSection';
+import { StarRow } from '../components/StarRow';
 
 type StatusFilter = 'all' | ReviewStatus;
 
@@ -136,7 +136,7 @@ export function AdminReviewsPage() {
       <div className="bg-white rounded-2xl border border-[#DCE5F0] p-6 sm:p-10 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0C8588]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#09696C]">
               <Shield className="w-4 h-4" aria-hidden="true" />
               <span>Admin Moderation Route (noindex)</span>
             </div>
@@ -211,7 +211,7 @@ export function AdminReviewsPage() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] px-4 py-3">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#12345A]">
-                <Lock className="w-4 h-4 text-[#0C8588]" aria-hidden="true" />
+                <Lock className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
                 <span>{message || 'Moderation unlocked in current memory session.'}</span>
               </div>
               <button
@@ -245,6 +245,7 @@ export function AdminReviewsPage() {
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={filter === tab.id}
                   onClick={() => setFilter(tab.id)}
                   className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                     filter === tab.id
@@ -275,7 +276,7 @@ export function AdminReviewsPage() {
                           <span className="font-display font-semibold text-[#12345A]">
                             {item.name}
                           </span>
-                          <span aria-hidden="true" className="text-[#94A8C0]">
+                          <span aria-hidden="true" className="text-[#506580]">
                             ·
                           </span>
                           <time dateTime={item.createdAt} className="text-xs text-[#5B708B] tabular-nums">
@@ -283,18 +284,18 @@ export function AdminReviewsPage() {
                           </time>
                           {item.toolSlug && item.toolName && (
                             <>
-                              <span aria-hidden="true" className="text-[#94A8C0]">
+                              <span aria-hidden="true" className="text-[#506580]">
                                 ·
                               </span>
                               <Link
                                 to={`/tools/${item.toolSlug}/`}
-                                className="text-xs font-medium text-[#0C8588] underline underline-offset-2"
+                                className="text-xs font-medium text-[#09696C] underline underline-offset-2"
                               >
                                 {item.toolName}
                               </Link>
                             </>
                           )}
-                          <span aria-hidden="true" className="text-[#94A8C0]">
+                          <span aria-hidden="true" className="text-[#506580]">
                             ·
                           </span>
                           <span

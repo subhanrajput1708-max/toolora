@@ -103,7 +103,7 @@ export function SitemapPage() {
       <div className="bg-white rounded-2xl border border-[#DCE5F0] p-6 sm:p-10 mb-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-2.5">
-            <p className="text-xs sm:text-sm font-semibold text-[#0C8588] uppercase tracking-wider">
+            <p className="text-xs sm:text-sm font-semibold text-[#09696C] uppercase tracking-wider">
               Complete Site Index
             </p>
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#12345A]">
@@ -119,7 +119,7 @@ export function SitemapPage() {
               href={withBase('/sitemap.xml')}
               className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-[#C8D7E8] bg-[#FAFBFD] text-xs sm:text-sm font-semibold text-[#12345A] hover:border-[#16C6C9] hover:bg-white transition-colors"
             >
-              <FileCode2 className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+              <FileCode2 className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
               <span>XML Sitemap ({totalIndexableUrls} URLs)</span>
             </a>
             <Link
@@ -183,14 +183,14 @@ export function SitemapPage() {
                   className="group flex items-center justify-between gap-3"
                 >
                   <div>
-                    <div className="font-display font-semibold text-sm sm:text-base text-[#12345A] group-hover:text-[#0C8588] transition-colors">
+                    <div className="font-display font-semibold text-sm sm:text-base text-[#12345A] group-hover:text-[#09696C] transition-colors">
                       {page.name}
                     </div>
                     <p className="mt-0.5 text-xs sm:text-sm text-[#4B617D]">
                       {page.description}
                     </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#0FA7AA] shrink-0" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#09696C] shrink-0" aria-hidden="true" />
                 </Link>
               </li>
             ))}
@@ -217,14 +217,14 @@ export function SitemapPage() {
                   className="group flex items-center justify-between gap-3"
                 >
                   <div>
-                    <div className="font-display font-semibold text-sm sm:text-base text-[#12345A] group-hover:text-[#0C8588] transition-colors">
+                    <div className="font-display font-semibold text-sm sm:text-base text-[#12345A] group-hover:text-[#09696C] transition-colors">
                       {page.name}
                     </div>
                     <p className="mt-0.5 text-xs sm:text-sm text-[#4B617D]">
                       {page.description}
                     </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#0FA7AA] shrink-0" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#09696C] shrink-0" aria-hidden="true" />
                 </Link>
               </li>
             ))}
@@ -233,7 +233,7 @@ export function SitemapPage() {
             <span>Maintained by {SITE_CONFIG.developer.name}</span>
             <a
               href={withBase('/robots.txt')}
-              className="font-medium text-[#12345A] hover:text-[#0C8588] underline underline-offset-2"
+              className="font-medium text-[#12345A] hover:text-[#09696C] underline underline-offset-2"
             >
               robots.txt
             </a>
@@ -244,7 +244,7 @@ export function SitemapPage() {
       {/* All 50 Tools Grouped by 7 Categories */}
       <section aria-labelledby="sitemap-tools-heading" className="space-y-6">
         <div className="flex items-center gap-2.5">
-          <FolderOpen className="w-5 h-5 text-[#0FA7AA]" aria-hidden="true" />
+          <FolderOpen className="w-5 h-5 text-[#09696C]" aria-hidden="true" />
           <h2 id="sitemap-tools-heading" className="font-display font-bold text-2xl text-[#12345A]">
             All {ALL_TOOLS.length} Tools by Category
           </h2>
@@ -275,7 +275,7 @@ export function SitemapPage() {
                   </div>
                   <Link
                     to={`/tools/?category=${category.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0C8588] hover:text-[#12345A] whitespace-nowrap self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#09696C] hover:text-[#12345A] whitespace-nowrap self-start sm:self-auto"
                   >
                     <span>Filter {category.shortName}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -293,7 +293,7 @@ export function SitemapPage() {
                         <ToolIcon slug={tool.slug} className="w-4 h-4" />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-display font-semibold text-sm text-[#12345A] group-hover:text-[#0C8588] transition-colors">
+                        <div className="font-display font-semibold text-sm text-[#12345A] group-hover:text-[#09696C] transition-colors">
                           {tool.name}
                         </div>
                         <p className="mt-0.5 text-xs text-[#4B617D] line-clamp-2 leading-relaxed">

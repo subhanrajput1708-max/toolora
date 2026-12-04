@@ -494,7 +494,7 @@ export function CountdownTimerTool() {
             aria-label={soundOn ? 'Mute finish chime' : 'Enable finish chime'}
             className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-xl border border-[#D4E0EE] bg-white text-sm text-[#12345A] hover:border-[#16C6C9]"
           >
-            {soundOn ? <Volume2 className="w-4 h-4 text-[#0FA7AA]" /> : <VolumeX className="w-4 h-4 text-[#5B708B]" />}
+            {soundOn ? <Volume2 className="w-4 h-4 text-[#09696C]" /> : <VolumeX className="w-4 h-4 text-[#5B708B]" />}
             <span>{soundOn ? 'Sound On' : 'Muted'}</span>
           </button>
         </div>
@@ -1185,7 +1185,7 @@ export function ColorConverterTool() {
         <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-display font-semibold text-sm text-[#12345A]">RGB Channels</h3>
-            <code className="font-mono text-xs text-[#0C8588]">{rgbCss}</code>
+            <code className="font-mono text-xs text-[#09696C]">{rgbCss}</code>
           </div>
           <div className="grid grid-cols-3 gap-3">
             {(['r', 'g', 'b'] as const).map((ch) => (
@@ -1210,7 +1210,7 @@ export function ColorConverterTool() {
         <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-display font-semibold text-sm text-[#12345A]">HSL Channels</h3>
-            <code className="font-mono text-xs text-[#0C8588]">{hslCss}</code>
+            <code className="font-mono text-xs text-[#09696C]">{hslCss}</code>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div>

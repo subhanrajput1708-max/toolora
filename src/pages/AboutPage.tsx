@@ -21,7 +21,7 @@ export function AboutPage() {
       <div className="bg-white rounded-2xl border border-[#DCE5F0] p-6 sm:p-10 space-y-10">
         {/* What TooloraHub Is & Mission */}
         <section className="space-y-4">
-          <p className="text-sm font-semibold text-[#0C8588]">{SITE_CONFIG.tagline}</p>
+          <p className="text-sm font-semibold text-[#09696C]">{SITE_CONFIG.tagline}</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#12345A]">
             About TooloraHub
           </h1>
@@ -132,7 +132,7 @@ export function AboutPage() {
             </div>
             <div className="space-y-2.5">
               <div>
-                <p className="text-xs font-semibold text-[#0C8588]">Independent Web Developer</p>
+                <p className="text-xs font-semibold text-[#09696C]">Independent Web Developer</p>
                 <h3 className="font-display font-bold text-xl text-[#12345A]">
                   {SITE_CONFIG.developer.name}
                 </h3>
@@ -167,16 +167,16 @@ export function AboutPage() {
             <div className="flex flex-wrap items-center gap-5">
               <a
                 href={`mailto:${SITE_CONFIG.developer.email}`}
-                className="inline-flex items-center gap-2 text-[#12345A] hover:text-[#0C8588] font-medium"
+                className="inline-flex items-center gap-2 text-[#12345A] hover:text-[#09696C] font-medium"
               >
-                <Mail className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
                 <span>{SITE_CONFIG.developer.email}</span>
               </a>
               <a
                 href={SITE_CONFIG.developer.phoneHref}
-                className="inline-flex items-center gap-2 text-[#12345A] hover:text-[#0C8588] font-medium tabular-nums"
+                className="inline-flex items-center gap-2 text-[#12345A] hover:text-[#09696C] font-medium tabular-nums"
               >
-                <Phone className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
                 <span>{SITE_CONFIG.developer.phoneDisplay}</span>
               </a>
             </div>

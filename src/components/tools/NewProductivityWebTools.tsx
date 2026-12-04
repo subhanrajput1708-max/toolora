@@ -125,6 +125,7 @@ export function PomodoroTimerTool() {
           <button
             key={tab.id}
             type="button"
+            aria-pressed={phase === tab.id}
             onClick={() => switchPhase(tab.id)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               phase === tab.id
@@ -138,7 +139,7 @@ export function PomodoroTimerTool() {
       </div>
 
       <div className="rounded-2xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 sm:p-8 text-center space-y-5">
-        <div className="text-xs font-semibold uppercase tracking-wider text-[#0C8588]">
+        <div className="text-xs font-semibold uppercase tracking-wider text-[#09696C]">
           {phase === 'focus' ? 'Focus Session' : phase === 'short' ? 'Short Break' : 'Long Break'}
         </div>
         <div className="font-mono font-bold text-5xl sm:text-6xl text-[#12345A] tabular-nums">
@@ -173,7 +174,7 @@ export function PomodoroTimerTool() {
             onClick={() => switchPhase(phase === 'focus' ? 'short' : 'focus')}
             className="inline-flex items-center gap-1.5 h-11 px-4 rounded-xl border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9]"
           >
-            <SkipForward className="w-4 h-4 text-[#0FA7AA]" />
+            <SkipForward className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Next Phase</span>
           </button>
           <button
@@ -181,7 +182,7 @@ export function PomodoroTimerTool() {
             onClick={() => setSoundOn((s) => !s)}
             className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-xl border border-[#D4E0EE] bg-white text-sm text-[#12345A]"
           >
-            {soundOn ? <Volume2 className="w-4 h-4 text-[#0FA7AA]" /> : <VolumeX className="w-4 h-4 text-[#5B708B]" />}
+            {soundOn ? <Volume2 className="w-4 h-4 text-[#09696C]" aria-hidden="true" /> : <VolumeX className="w-4 h-4 text-[#5B708B]" aria-hidden="true" />}
             <span>{soundOn ? 'Sound On' : 'Muted'}</span>
           </button>
         </div>
@@ -326,7 +327,7 @@ export function StopwatchTool() {
             disabled={!running && elapsedMs === 0}
             className="inline-flex items-center gap-1.5 h-11 px-5 rounded-xl border border-[#C8D7E8] bg-white text-sm font-semibold text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Flag className="w-4 h-4 text-[#0FA7AA]" />
+            <Flag className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Lap</span>
           </button>
 
@@ -521,13 +522,13 @@ export function ChecklistMakerTool() {
                 className="flex items-center gap-3 text-left flex-1 min-w-0"
               >
                 {item.done ? (
-                  <CheckSquare className="w-5 h-5 text-[#0FA7AA] shrink-0" />
+                  <CheckSquare className="w-5 h-5 text-[#09696C] shrink-0" aria-hidden="true" />
                 ) : (
-                  <Square className="w-5 h-5 text-[#8BA0BA] shrink-0" />
+                  <Square className="w-5 h-5 text-[#506580] shrink-0" aria-hidden="true" />
                 )}
                 <span
                   className={`text-sm break-words ${
-                    item.done ? 'line-through text-[#7B8FA8]' : 'text-[#12345A] font-medium'
+                    item.done ? 'line-through text-[#506580]' : 'text-[#12345A] font-medium'
                   }`}
                 >
                   {item.text}
@@ -537,9 +538,9 @@ export function ChecklistMakerTool() {
                 type="button"
                 aria-label={`Delete ${item.text}`}
                 onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
-                className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#7B8FA8] hover:text-[#B42318] hover:bg-[#FEF3F2]"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#506580] hover:text-[#B42318] hover:bg-[#FEF3F2]"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-4 h-4" aria-hidden="true" />
               </button>
             </li>
           ))}
@@ -559,7 +560,7 @@ export function ChecklistMakerTool() {
             disabled={items.length === 0}
             className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#0FA7AA]" />
+            <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Download .txt</span>
           </button>
         </div>
@@ -677,11 +678,12 @@ export function SimpleTaskPlannerTool() {
       </form>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-2">
+        <div className="flex gap-2" role="group" aria-label="Filter tasks">
           {(['all', 'active', 'done'] as const).map((f) => (
             <button
               key={f}
               type="button"
+              aria-pressed={filter === f}
               onClick={() => setFilter(f)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize ${
                 filter === f
@@ -701,7 +703,7 @@ export function SimpleTaskPlannerTool() {
           <button
             type="button"
             onClick={sortByPriority}
-            className="font-semibold text-[#12345A] hover:text-[#0C8588] underline underline-offset-2"
+            className="font-semibold text-[#12345A] hover:text-[#09696C] underline underline-offset-2"
           >
             Sort by Priority
           </button>
@@ -722,11 +724,11 @@ export function SimpleTaskPlannerTool() {
                 className="flex items-center gap-3 text-left flex-1 min-w-[200px]"
               >
                 {task.done ? (
-                  <CheckSquare className="w-5 h-5 text-[#0FA7AA] shrink-0" />
+                  <CheckSquare className="w-5 h-5 text-[#09696C] shrink-0" aria-hidden="true" />
                 ) : (
-                  <Square className="w-5 h-5 text-[#8BA0BA] shrink-0" />
+                  <Square className="w-5 h-5 text-[#506580] shrink-0" aria-hidden="true" />
                 )}
-                <span className={`text-sm ${task.done ? 'line-through text-[#7B8FA8]' : 'text-[#12345A] font-medium'}`}>
+                <span className={`text-sm ${task.done ? 'line-through text-[#506580]' : 'text-[#12345A] font-medium'}`}>
                   {task.title}
                 </span>
               </button>
@@ -752,9 +754,9 @@ export function SimpleTaskPlannerTool() {
                   type="button"
                   aria-label={`Remove ${task.title}`}
                   onClick={() => setTasks((prev) => prev.filter((x) => x.id !== task.id))}
-                  className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#7B8FA8] hover:text-[#B42318] hover:bg-[#FEF3F2]"
+                  className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#506580] hover:text-[#B42318] hover:bg-[#FEF3F2]"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </li>
@@ -775,7 +777,7 @@ export function SimpleTaskPlannerTool() {
             disabled={tasks.length === 0}
             className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#0FA7AA]" />
+            <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Download .txt</span>
           </button>
         </div>
@@ -901,7 +903,7 @@ export function NotesFormatterTool() {
             disabled={!output}
             className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#0FA7AA]" />
+            <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Download .md</span>
           </button>
         </div>
@@ -1188,7 +1190,7 @@ export function PasswordGeneratorTool() {
               aria-label="Generate new password"
               className="inline-flex items-center justify-center gap-1.5 h-12 px-4 rounded-lg border border-[#C8D7E8] bg-white text-sm font-semibold text-[#12345A] hover:border-[#16C6C9]"
             >
-              <RefreshCw className="w-4 h-4 text-[#0FA7AA]" />
+              <RefreshCw className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
               <span>Regenerate</span>
             </button>
           </div>
@@ -1418,7 +1420,7 @@ export function JsonFormatterValidatorTool() {
             disabled={!parsedResult.output}
             className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#0FA7AA]" />
+            <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Download .json</span>
           </button>
         </div>

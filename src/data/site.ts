@@ -1,10 +1,10 @@
 export const SITE_CONFIG = {
   name: 'TooloraHub',
-  domain: 'https://toolorahub.site',
+  domain: 'https://www.toolorhub.online',
   tagline: 'Simple Tools. Smarter Everyday Work.',
-  homeTitle: 'TooloraHub - Free Online Tools for Calculations, Text & Productivity',
+  homeTitle: 'TooloraHub - Free Online Calculators & Utility Tools',
   description:
-    'Use 50 free online tools at TooloraHub for calculations, finance, conversions, text editing, productivity, and web tasks right in your browser.',
+    'Use 50 free online tools at TooloraHub for calculations, finance, conversions, text editing, productivity, and web tasks in your browser.',
   logoPath: '/logo.png',
   developer: {
     name: 'Muhammad Subhan',

@@ -420,8 +420,8 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
       },
       {
         label: 'Decode TooloraHub Query Link',
-        input: 'https://toolorahub.site/tools/?q=word%20counter',
-        output: 'https://toolorahub.site/tools/?q=word counter (q = "word counter")',
+        input: 'https://www.toolorhub.online/tools/?q=word%20counter',
+        output: 'https://www.toolorhub.online/tools/?q=word counter (q = "word counter")',
       },
     ],
     features: [
@@ -472,8 +472,8 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'Escape HTML Tag for Blog Display',
-        input: '<a href="https://toolorahub.site/">TooloraHub & Tools</a>',
-        output: '&lt;a href=&quot;https://toolorahub.site/&quot;&gt;TooloraHub &amp; Tools&lt;/a&gt;',
+        input: '<a href="https://www.toolorhub.online/">TooloraHub & Tools</a>',
+        output: '&lt;a href=&quot;https://www.toolorhub.online/&quot;&gt;TooloraHub &amp; Tools&lt;/a&gt;',
       },
       {
         label: 'Decode Numeric Entities',
@@ -529,7 +529,7 @@ export const PRODUCTIVITY_WEB_DETAILS: Record<string, ToolDetailContent> = {
     examples: [
       {
         label: 'Website URL Print Flyer',
-        input: 'https://toolorahub.site/ · Error Correction M · SVG',
+        input: 'https://www.toolorhub.online/ · Error Correction M · SVG',
         output: 'Vector SVG QR code scaling cleanly at any print poster size',
       },
       {

@@ -77,7 +77,7 @@ export function HomePage() {
       <section className="bg-white border-b border-[#DCE5F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-xs sm:text-sm font-semibold text-[#0C8588] tracking-wide mb-2.5">
+            <p className="text-xs sm:text-sm font-semibold text-[#09696C] tracking-wide mb-2.5">
               {SITE_CONFIG.tagline}
             </p>
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#12345A] tracking-tight leading-[1.12] [text-wrap:balance]">
@@ -94,14 +94,14 @@ export function HomePage() {
               aria-label="Search TooloraHub tools"
               className="mt-7 max-w-xl mx-auto flex items-center bg-[#F8FBFF] border border-[#C8D7E8] focus-within:bg-white focus-within:border-[#16C6C9] focus-within:ring-2 focus-within:ring-[#16C6C9]/20 rounded-xl p-1.5"
             >
-              <Search className="w-4 h-4 text-[#0C8588] ml-3 shrink-0" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#09696C] ml-3 shrink-0" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Search ${ALL_TOOLS.length} tools — percentage, EMI, word counter, JSON...`}
                 aria-label="Search all tools"
-                className="w-full h-10 px-3 bg-transparent text-sm text-[#10243E] placeholder:text-[#6B809A] focus:outline-none"
+                className="w-full h-10 px-3 bg-transparent text-sm text-[#10243E] placeholder:text-[#506580] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -133,22 +133,22 @@ export function HomePage() {
                 onClick={() => openChat()}
                 className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-[#C8D7E8] bg-[#F8FBFF] text-[#12345A] text-sm font-semibold hover:border-[#16C6C9] hover:bg-white transition-colors whitespace-nowrap"
               >
-                <Compass className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+                <Compass className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
                 <span>Open Tool Help</span>
               </button>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#4B617D]">
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+                <Check className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
                 {ALL_TOOLS.length} Free Tools
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+                <Check className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
                 {TOOL_CATEGORIES.length} Categories
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+                <Check className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
                 Runs Locally in Browser
               </span>
             </div>
@@ -185,7 +185,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs sm:text-sm font-semibold text-[#12345A] hover:text-[#0C8588] underline underline-offset-2 self-start sm:self-auto"
+              className="text-xs sm:text-sm font-semibold text-[#12345A] hover:text-[#09696C] underline underline-offset-2 self-start sm:self-auto"
             >
               Reset filter
             </button>
@@ -196,6 +196,7 @@ export function HomePage() {
         <div className="flex flex-wrap gap-2 mb-7" role="group" aria-label="Filter tools by category">
           <button
             type="button"
+            aria-pressed={selectedCategory === 'all'}
             onClick={() => setSelectedCategory('all')}
             className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
               selectedCategory === 'all'
@@ -209,6 +210,7 @@ export function HomePage() {
             <button
               key={cat.id}
               type="button"
+              aria-pressed={selectedCategory === cat.id}
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                 selectedCategory === cat.id
@@ -239,17 +241,17 @@ export function HomePage() {
                       </span>
                       <span className="text-xs font-medium text-[#5B708B]">{cat.shortName}</span>
                     </div>
-                    <h3 className="mt-4 font-display font-semibold text-base text-[#12345A] group-hover:text-[#0C8588] transition-colors">
+                    <h3 className="mt-4 font-display font-semibold text-base text-[#12345A] group-hover:text-[#09696C] transition-colors">
                       {tool.name}
                     </h3>
                     <p className="mt-1.5 text-sm text-[#4B617D] leading-relaxed">
                       {tool.shortDescription}
                     </p>
                   </div>
-                  <div className="mt-5 pt-3 border-t border-[#F0F4F9] inline-flex items-center gap-1.5 text-xs font-semibold text-[#12345A] group-hover:text-[#0C8588]">
+                  <div className="mt-5 pt-3 border-t border-[#F0F4F9] inline-flex items-center gap-1.5 text-xs font-semibold text-[#12345A] group-hover:text-[#09696C]">
                     <span>Use Tool</span>
                     <ArrowRight
-                      className="w-3.5 h-3.5 text-[#0FA7AA] transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="w-3.5 h-3.5 text-[#09696C] transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </div>
@@ -316,7 +318,7 @@ export function HomePage() {
 
               <div className="space-y-2.5">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0C8588]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#09696C]">
                     Developer of TooloraHub
                   </p>
                   <h2
@@ -336,15 +338,15 @@ export function HomePage() {
 
                 <ul className="space-y-1.5 text-sm text-[#39506B]">
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#0FA7AA] shrink-0 mt-0.5" aria-hidden="true" />
+                    <Check className="w-4 h-4 text-[#09696C] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>6 years of experience in web development and digital tools.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#0FA7AA] shrink-0 mt-0.5" aria-hidden="true" />
+                    <Check className="w-4 h-4 text-[#09696C] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>Focused on building useful, simple, accessible, and user-friendly online tools.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#0FA7AA] shrink-0 mt-0.5" aria-hidden="true" />
+                    <Check className="w-4 h-4 text-[#09696C] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>Dedicated to improving TooloraHub&apos;s performance, usability, and functionality.</span>
                   </li>
                 </ul>

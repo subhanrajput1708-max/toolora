@@ -41,17 +41,18 @@ export function ContactPage() {
       </div>
 
       {/* What to Reach Out About (Interactive Pre-selectors) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10" role="group" aria-label="Inquiry types">
         <button
           type="button"
+          aria-pressed={selectedInquiryType === 'tool-suggestion'}
           onClick={() => handleCardSelect('tool-suggestion')}
           className={`text-left bg-white rounded-xl border p-5 transition-colors ${
             selectedInquiryType === 'tool-suggestion'
-              ? 'border-[#16C6C9] ring-1 ring-[#16C6C9]/30'
+              ? 'border-[#09696C] ring-1 ring-[#09696C]/30'
               : 'border-[#DCE5F0] hover:border-[#16C6C9]'
           }`}
         >
-          <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#0C8588] inline-flex items-center justify-center">
+          <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#09696C] inline-flex items-center justify-center">
             <Lightbulb className="w-4 h-4" aria-hidden="true" />
           </span>
           <h2 className="mt-3 font-display font-semibold text-base text-[#12345A]">
@@ -64,14 +65,15 @@ export function ContactPage() {
 
         <button
           type="button"
+          aria-pressed={selectedInquiryType === 'bug-report'}
           onClick={() => handleCardSelect('bug-report')}
           className={`text-left bg-white rounded-xl border p-5 transition-colors ${
             selectedInquiryType === 'bug-report'
-              ? 'border-[#16C6C9] ring-1 ring-[#16C6C9]/30'
+              ? 'border-[#09696C] ring-1 ring-[#09696C]/30'
               : 'border-[#DCE5F0] hover:border-[#16C6C9]'
           }`}
         >
-          <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#0C8588] inline-flex items-center justify-center">
+          <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#09696C] inline-flex items-center justify-center">
             <Bug className="w-4 h-4" aria-hidden="true" />
           </span>
           <h2 className="mt-3 font-display font-semibold text-base text-[#12345A]">
@@ -84,14 +86,15 @@ export function ContactPage() {
 
         <button
           type="button"
+          aria-pressed={selectedInquiryType === 'feedback-support'}
           onClick={() => handleCardSelect('feedback-support')}
           className={`text-left bg-white rounded-xl border p-5 transition-colors ${
             selectedInquiryType === 'feedback-support'
-              ? 'border-[#16C6C9] ring-1 ring-[#16C6C9]/30'
+              ? 'border-[#09696C] ring-1 ring-[#09696C]/30'
               : 'border-[#DCE5F0] hover:border-[#16C6C9]'
           }`}
         >
-          <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#0C8588] inline-flex items-center justify-center">
+          <span className="w-9 h-9 rounded-lg bg-[#EEF6FB] text-[#09696C] inline-flex items-center justify-center">
             <MessageSquare className="w-4 h-4" aria-hidden="true" />
           </span>
           <h2 className="mt-3 font-display font-semibold text-base text-[#12345A]">
@@ -116,21 +119,21 @@ export function ContactPage() {
 
           <div className="space-y-3.5 pt-3 border-t border-[#E6EEF7] text-sm">
             <div className="flex items-center gap-3 text-[#12345A] font-medium">
-              <User className="w-4 h-4 text-[#0FA7AA] shrink-0" aria-hidden="true" />
+              <User className="w-4 h-4 text-[#09696C] shrink-0" aria-hidden="true" />
               <span>{SITE_CONFIG.developer.name}</span>
             </div>
             <a
               href={`mailto:${SITE_CONFIG.developer.email}`}
               className="flex items-start gap-3 text-[#39506B] hover:text-[#12345A] break-all"
             >
-              <Mail className="w-4 h-4 text-[#0FA7AA] shrink-0 mt-0.5" aria-hidden="true" />
+              <Mail className="w-4 h-4 text-[#09696C] shrink-0 mt-0.5" aria-hidden="true" />
               <span>{SITE_CONFIG.developer.email}</span>
             </a>
             <a
               href={SITE_CONFIG.developer.phoneHref}
               className="flex items-center gap-3 text-[#39506B] hover:text-[#12345A] tabular-nums"
             >
-              <Phone className="w-4 h-4 text-[#0FA7AA] shrink-0" aria-hidden="true" />
+              <Phone className="w-4 h-4 text-[#09696C] shrink-0" aria-hidden="true" />
               <span>{SITE_CONFIG.developer.phoneDisplay}</span>
             </a>
           </div>

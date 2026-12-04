@@ -211,7 +211,7 @@ export function ContactForm({
       {/* Inquiry Type Selector */}
       <div>
         <span className="block text-sm font-medium text-[#12345A] mb-2">
-          Inquiry Type <span className="text-[#C83E3B]">*</span>
+          Inquiry Type <span className="text-[#B42318]">*</span>
         </span>
         <div
           role="radiogroup"
@@ -243,7 +243,7 @@ export function ContactForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="contact-full-name" className="block text-sm font-medium text-[#12345A] mb-1.5">
-            Full Name <span className="text-[#C83E3B]">*</span>
+            Full Name <span className="text-[#B42318]">*</span>
           </label>
           <input
             id="contact-full-name"
@@ -257,8 +257,8 @@ export function ContactForm({
             placeholder="Your full name"
             required
             aria-invalid={Boolean(errors.fullName)}
-            className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
-              errors.fullName ? 'border-[#C83E3B]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
+            className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+              errors.fullName ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
             }`}
           />
           {errors.fullName && (
@@ -268,7 +268,7 @@ export function ContactForm({
 
         <div>
           <label htmlFor="contact-email" className="block text-sm font-medium text-[#12345A] mb-1.5">
-            Email Address <span className="text-[#C83E3B]">*</span>
+            Email Address <span className="text-[#B42318]">*</span>
           </label>
           <input
             id="contact-email"
@@ -282,8 +282,8 @@ export function ContactForm({
             placeholder="you@example.com"
             required
             aria-invalid={Boolean(errors.email)}
-            className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
-              errors.email ? 'border-[#C83E3B]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
+            className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+              errors.email ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
             }`}
           />
           {errors.email && (
@@ -295,7 +295,7 @@ export function ContactForm({
       <div>
         <div className="flex items-center justify-between mb-1.5">
           <label htmlFor="contact-subject" className="block text-sm font-medium text-[#12345A]">
-            Subject <span className="text-[#C83E3B]">*</span>
+            Subject <span className="text-[#B42318]">*</span>
           </label>
           <span className="text-xs text-[#5B708B] tabular-nums">{subject.trim().length}/120</span>
         </div>
@@ -311,8 +311,8 @@ export function ContactForm({
           placeholder={activeInquiry.subjectHint}
           required
           aria-invalid={Boolean(errors.subject)}
-          className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
-            errors.subject ? 'border-[#C83E3B]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
+          className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+            errors.subject ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
           }`}
         />
         {errors.subject && (
@@ -323,7 +323,7 @@ export function ContactForm({
       <div>
         <div className="flex items-center justify-between mb-1.5">
           <label htmlFor="contact-message" className="block text-sm font-medium text-[#12345A]">
-            Message <span className="text-[#C83E3B]">*</span>
+            Message <span className="text-[#B42318]">*</span>
           </label>
           <span className="text-xs text-[#5B708B] tabular-nums">{message.trim().length}/2000</span>
         </div>
@@ -339,8 +339,8 @@ export function ContactForm({
           placeholder={activeInquiry.messageHint}
           required
           aria-invalid={Boolean(errors.message)}
-          className={`w-full p-3.5 rounded-lg border text-sm text-[#10243E] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
-            errors.message ? 'border-[#C83E3B]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
+          className={`w-full p-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+            errors.message ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
           }`}
         />
         {errors.message && (

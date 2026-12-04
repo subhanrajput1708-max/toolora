@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -10,7 +12,7 @@
   --color-navy-700: #1A4678;
   --color-teal-500: #16C6C9;
   --color-teal-600: #0FA7AA;
-  --color-teal-700: #0C8588;
+  --color-teal-700: #09696C;
   --color-canvas: #F5F8FC;
 }
 
@@ -20,6 +22,13 @@
     background-color: #F5F8FC;
     color: #10243E;
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #0B1726;
+    color: #F1F5F9;
+    color-scheme: dark;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -28,8 +37,183 @@
 
   button:not(:disabled),
   a[href],
-  select:not(:disabled) {
+  select:not(:disabled),
+  summary {
     cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #09696C;
+    outline-offset: 2px;
+  }
+
+  html.dark a:focus-visible,
+  html.dark button:focus-visible,
+  html.dark input:focus-visible,
+  html.dark select:focus-visible,
+  html.dark textarea:focus-visible,
+  html.dark summary:focus-visible,
+  html.dark [tabindex]:focus-visible {
+    outline: 2px solid #2DD4BF;
+    outline-offset: 2px;
+  }
+
+  html.dark select option {
+    background-color: #112238;
+    color: #F1F5F9;
+  }
+}
+
+/* Comprehensive WCAG 2.2 AA Dark Theme mappings for all 50 tool modules without altering intentional inline swatches or QR quiet zones */
+@layer utilities {
+  html.dark .bg-white:not(.qr-quiet-zone):not([class*="dark:bg-"]) {
+    background-color: #112238;
+  }
+
+  html.dark .bg-\[\#FAFBFD\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#F8FBFF\]:not([class*="dark:bg-"]) {
+    background-color: #162C46;
+  }
+
+  html.dark .bg-\[\#F5F8FC\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#EEF6FB\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#F0F4F9\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#E6EEF7\]:not([class*="dark:bg-"]) {
+    background-color: #1A3352;
+  }
+
+  html.dark .bg-\[\#12345A\]:not([class*="dark:bg-"]) {
+    background-color: #1B497D;
+  }
+
+  html.dark .hover\:bg-\[\#1A4678\]:hover:not([class*="dark:hover:bg-"]) {
+    background-color: #245B9A;
+  }
+
+  html.dark .hover\:bg-white:hover:not([class*="dark:hover:bg-"]) {
+    background-color: #1A3352;
+  }
+
+  html.dark .hover\:bg-\[\#F5F8FC\]:hover:not([class*="dark:hover:bg-"]),
+  html.dark .hover\:bg-\[\#F8FBFF\]:hover:not([class*="dark:hover:bg-"]),
+  html.dark .hover\:bg-\[\#EEF6FB\]:hover:not([class*="dark:hover:bg-"]) {
+    background-color: #1F3B5E;
+  }
+
+  html.dark .focus\:bg-white:focus:not([class*="dark:focus:bg-"]) {
+    background-color: #0E1D31;
+  }
+
+  html.dark .border-\[\#DCE5F0\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#D4E0EE\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#C8D7E8\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#E2EAF4\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#E6EEF7\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#EEF3F9\]:not([class*="dark:border-"]) {
+    border-color: #28456A;
+  }
+
+  html.dark .divide-\[\#EEF3F9\] > :not(:last-child),
+  html.dark .divide-\[\#F0F4F9\] > :not(:last-child),
+  html.dark .divide-\[\#E2EAF4\] > :not(:last-child) {
+    border-color: #243F62;
+  }
+
+  html.dark .text-\[\#12345A\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#10243E\]:not([class*="dark:text-"]) {
+    color: #F1F5F9;
+  }
+
+  html.dark .text-\[\#39506B\]:not([class*="dark:text-"]) {
+    color: #CBD5E1;
+  }
+
+  html.dark .text-\[\#4B617D\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#465C78\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#5B708B\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#506580\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#6B809A\]:not([class*="dark:text-"]) {
+    color: #9EB3CC;
+  }
+
+  html.dark .text-\[\#09696C\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#0C8588\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#0FA7AA\]:not([class*="dark:text-"]) {
+    color: #5EEAD4;
+  }
+
+  html.dark .hover\:text-\[\#12345A\]:hover:not([class*="dark:hover:text-"]) {
+    color: #FFFFFF;
+  }
+
+  html.dark .hover\:text-\[\#09696C\]:hover:not([class*="dark:hover:text-"]),
+  html.dark .hover\:text-\[\#0C8588\]:hover:not([class*="dark:hover:text-"]) {
+    color: #5EEAD4;
+  }
+
+  html.dark .group:hover .group-hover\:text-\[\#09696C\]:not([class*="dark:group-hover:text-"]),
+  html.dark .group:hover .group-hover\:text-\[\#0C8588\]:not([class*="dark:group-hover:text-"]) {
+    color: #5EEAD4;
+  }
+
+  html.dark .placeholder\:text-\[\#6B809A\]::placeholder,
+  html.dark .placeholder\:text-\[\#506580\]::placeholder {
+    color: #9EB3CC;
+  }
+
+  html.dark .accent-\[\#12345A\] {
+    accent-color: #2DD4BF;
+  }
+
+  /* Status alerts & semantic indicators in Dark Mode */
+  html.dark .bg-\[\#ECFDF5\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#ECFDF3\]:not([class*="dark:bg-"]) {
+    background-color: #063529;
+  }
+  html.dark .border-\[\#A7F3D0\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#ABEFC6\]:not([class*="dark:border-"]) {
+    border-color: #0F6B51;
+  }
+  html.dark .text-\[\#065F46\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#067647\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#047857\]:not([class*="dark:text-"]) {
+    color: #6EE7B7;
+  }
+
+  html.dark .bg-\[\#FEF2F2\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#FEF3F2\]:not([class*="dark:bg-"]) {
+    background-color: #3D1216;
+  }
+  html.dark .border-\[\#FECACA\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#FECDCA\]:not([class*="dark:border-"]) {
+    border-color: #88262C;
+  }
+  html.dark .text-\[\#991B1B\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#B42318\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#B32D2A\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#C83E3B\]:not([class*="dark:text-"]) {
+    color: #FCA5A5;
+  }
+
+  html.dark .bg-\[\#FFFBEB\]:not([class*="dark:bg-"]),
+  html.dark .bg-\[\#FFFAEB\]:not([class*="dark:bg-"]) {
+    background-color: #36260A;
+  }
+  html.dark .border-\[\#FDE68A\]:not([class*="dark:border-"]),
+  html.dark .border-\[\#FEDF89\]:not([class*="dark:border-"]) {
+    border-color: #7C5312;
+  }
+  html.dark .text-\[\#92400E\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#B45309\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#B54708\]:not([class*="dark:text-"]),
+  html.dark .text-\[\#9A5B13\]:not([class*="dark:text-"]) {
+    color: #FCD34D;
   }
 }
 

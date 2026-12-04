@@ -7,7 +7,7 @@ import {
   type ReviewItem,
   type ReviewStats,
 } from '../utils/reviewsApi';
-import { StarRow } from './ReviewsSection';
+import { StarRow } from './StarRow';
 
 export function HomeReviewsPreview() {
   const [recentReviews, setRecentReviews] = useState<ReviewItem[]>([]);
@@ -36,7 +36,7 @@ export function HomeReviewsPreview() {
     <section
       id="homepage-reviews"
       aria-labelledby="homepage-reviews-heading"
-      className="bg-white border-t border-[#DCE5F0]"
+      className="bg-white dark:bg-[#112238] border-t border-[#DCE5F0] dark:border-[#28456A]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         {/* Compact Header + Honest Rating Summary + Action Buttons */}
@@ -44,7 +44,7 @@ export function HomeReviewsPreview() {
           <div className="space-y-2">
             <h2
               id="homepage-reviews-heading"
-              className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]"
+              className="font-display font-bold text-2xl sm:text-3xl text-[#12345A] dark:text-[#F1F5F9]"
             >
               Visitor Reviews &amp; Ratings
             </h2>
@@ -52,16 +52,16 @@ export function HomeReviewsPreview() {
             <div className="flex flex-wrap items-center gap-3 text-sm">
               <StarRow rating={stats.averageRating} size="md" />
               {stats.totalCount > 0 ? (
-                <span className="font-display font-bold text-[#12345A] tabular-nums">
+                <span className="font-display font-bold text-[#12345A] dark:text-[#F1F5F9] tabular-nums">
                   {stats.averageRating.toFixed(1)} / 5.0
                 </span>
               ) : (
-                <span className="font-medium text-[#4B617D]">No approved ratings yet</span>
+                <span className="font-medium text-[#4B617D] dark:text-[#C7D6E8]">No approved ratings yet</span>
               )}
-              <span aria-hidden="true" className="text-[#CBD7E6]">
+              <span aria-hidden="true" className="text-[#94A8C0] dark:text-[#4F6B8E]">
                 |
               </span>
-              <span className="text-[#4B617D] tabular-nums">
+              <span className="text-[#4B617D] dark:text-[#C7D6E8] tabular-nums">
                 {stats.totalCount} {stats.totalCount === 1 ? 'genuine review' : 'genuine reviews'}
               </span>
             </div>
@@ -70,24 +70,24 @@ export function HomeReviewsPreview() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/reviews/?write=1#write-review"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-[#12345A] text-white text-sm font-semibold hover:bg-[#1A4678] transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-[#12345A] dark:bg-[#1B497D] text-white text-sm font-semibold hover:bg-[#1A4678] dark:hover:bg-[#245B9A] transition-colors whitespace-nowrap"
             >
               <MessageSquarePlus className="w-4 h-4 text-[#16C6C9]" aria-hidden="true" />
               <span>Write a Review</span>
             </Link>
             <Link
               to="/reviews/"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-[#C8D7E8] bg-[#F8FBFF] text-[#12345A] text-sm font-semibold hover:border-[#16C6C9] hover:bg-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-[#C8D7E8] dark:border-[#28456A] bg-[#F8FBFF] dark:bg-[#162C46] text-[#12345A] dark:text-[#F1F5F9] text-sm font-semibold hover:border-[#09696C] dark:hover:border-[#2DD4BF] hover:bg-white dark:hover:bg-[#1F3B5E] transition-colors whitespace-nowrap"
             >
               <span>Reviews Page</span>
-              <ArrowRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-[#09696C] dark:text-[#5EEAD4]" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
         {/* Genuine Approved Reviews or Honest Empty State */}
         {loading ? (
-          <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 text-center text-sm text-[#5B708B]">
+          <div className="rounded-xl border border-[#DCE5F0] dark:border-[#28456A] bg-[#FAFBFD] dark:bg-[#162C46] p-6 text-center text-sm text-[#4D627D] dark:text-[#9EB3CC]">
             Loading reviews...
           </div>
         ) : recentReviews.length > 0 ? (
@@ -95,34 +95,34 @@ export function HomeReviewsPreview() {
             {recentReviews.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 space-y-3"
+                className="flex flex-col justify-between rounded-xl border border-[#DCE5F0] dark:border-[#28456A] bg-[#FAFBFD] dark:bg-[#162C46] p-5 space-y-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <StarRow rating={item.rating} size="sm" />
-                    <span className="text-xs font-semibold text-[#12345A] tabular-nums">
+                    <span className="text-xs font-semibold text-[#12345A] dark:text-[#F1F5F9] tabular-nums">
                       {item.rating}/5
                     </span>
                   </div>
                   {item.title && (
-                    <h3 className="font-display font-semibold text-sm text-[#12345A]">
+                    <h3 className="font-display font-semibold text-sm text-[#12345A] dark:text-[#F1F5F9]">
                       {item.title}
                     </h3>
                   )}
-                  <p className="text-sm text-[#39506B] leading-relaxed line-clamp-3 break-words">
+                  <p className="text-sm text-[#39506B] dark:text-[#CBD5E1] leading-relaxed line-clamp-3 break-words">
                     {item.comment}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E6EEF7] flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-display font-semibold text-[#12345A] truncate">
+                <div className="pt-3 border-t border-[#E6EEF7] dark:border-[#28456A] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-display font-semibold text-[#12345A] dark:text-[#F1F5F9] truncate">
                     {item.name}
                   </span>
-                  <div className="flex items-center gap-2 text-[#5B708B]">
+                  <div className="flex items-center gap-2 text-[#4D627D] dark:text-[#9EB3CC]">
                     {item.toolSlug && item.toolName && (
                       <Link
                         to={`/tools/${item.toolSlug}/`}
-                        className="font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+                        className="font-medium text-[#09696C] dark:text-[#5EEAD4] hover:text-[#12345A] dark:hover:text-white underline underline-offset-2"
                       >
                         {item.toolName}
                       </Link>
@@ -136,21 +136,21 @@ export function HomeReviewsPreview() {
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-xl border border-[#DCE5F0] dark:border-[#28456A] bg-[#FAFBFD] dark:bg-[#162C46] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1 max-w-2xl">
-              <h3 className="font-display font-semibold text-base text-[#12345A]">
+              <h3 className="font-display font-semibold text-base text-[#12345A] dark:text-[#F1F5F9]">
                 No approved visitor reviews yet
               </h3>
-              <p className="text-sm text-[#4B617D] leading-relaxed">
+              <p className="text-sm text-[#4B617D] dark:text-[#C7D6E8] leading-relaxed">
                 TooloraHub displays only genuine visitor feedback—never sample or placeholder ratings. Try any tool and share an honest review on the Reviews page.
               </p>
             </div>
             <Link
               to="/reviews/?write=1#write-review"
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-[#C8D7E8] bg-white text-[#12345A] text-sm font-semibold hover:border-[#16C6C9] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-[#C8D7E8] dark:border-[#28456A] bg-white dark:bg-[#112238] text-[#12345A] dark:text-[#F1F5F9] text-sm font-semibold hover:border-[#09696C] dark:hover:border-[#2DD4BF] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Share Your Feedback</span>
-              <ArrowRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-[#09696C] dark:text-[#5EEAD4]" aria-hidden="true" />
             </Link>
           </div>
         )}

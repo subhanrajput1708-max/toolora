@@ -159,7 +159,7 @@ export function AllToolsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Search ${ALL_TOOLS.length} tools...`}
-                className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#D4E0EE] bg-white text-sm text-[#10243E] placeholder:text-[#6B809A] focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/25"
+                className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#D4E0EE] bg-white text-sm text-[#10243E] placeholder:text-[#506580] focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/25"
               />
             </div>
           </div>
@@ -201,10 +201,11 @@ export function AllToolsPage() {
             <button
               key={col.id}
               type="button"
+              aria-pressed={collection === col.id}
               onClick={() => handleCollectionChange(col.id)}
               className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                 collection === col.id
-                  ? 'bg-[#0C8588] text-white'
+                  ? 'bg-[#09696C] dark:bg-[#0F766E] text-white'
                   : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
               }`}
             >
@@ -221,7 +222,7 @@ export function AllToolsPage() {
             <button
               type="button"
               onClick={handleResetAll}
-              className="font-semibold text-[#12345A] hover:text-[#0C8588] underline underline-offset-2"
+              className="font-semibold text-[#12345A] hover:text-[#09696C] underline underline-offset-2"
             >
               Reset filters
             </button>
@@ -233,6 +234,7 @@ export function AllToolsPage() {
       <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Tool categories">
         <button
           type="button"
+          aria-pressed={category === 'all'}
           onClick={() => handleCategoryChange('all')}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
             category === 'all'
@@ -246,6 +248,7 @@ export function AllToolsPage() {
           <button
             key={cat.id}
             type="button"
+            aria-pressed={category === cat.id}
             onClick={() => handleCategoryChange(cat.id)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
               category === cat.id
@@ -275,16 +278,16 @@ export function AllToolsPage() {
                     </span>
                     <span className="text-xs text-[#5B708B]">{cat.shortName}</span>
                   </div>
-                  <h2 className="mt-4 font-display font-semibold text-lg text-[#12345A] group-hover:text-[#0C8588]">
+                  <h2 className="mt-4 font-display font-semibold text-lg text-[#12345A] group-hover:text-[#09696C]">
                     {tool.name}
                   </h2>
                   <p className="mt-1.5 text-sm text-[#4B617D] leading-relaxed">
                     {tool.shortDescription}
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#F0F4F9] inline-flex items-center gap-1.5 text-xs font-semibold text-[#12345A] group-hover:text-[#0C8588]">
+                <div className="mt-5 pt-3 border-t border-[#F0F4F9] inline-flex items-center gap-1.5 text-xs font-semibold text-[#12345A] group-hover:text-[#09696C]">
                   <span>Use Tool</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#0FA7AA]" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#09696C]" aria-hidden="true" />
                 </div>
               </Link>
             );

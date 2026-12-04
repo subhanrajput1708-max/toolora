@@ -52,10 +52,10 @@ export function CopyButton({
       type="button"
       onClick={handleCopy}
       disabled={disabled || !value}
-      className={`inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg text-sm font-medium transition-colors duration-150 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16C6C9] ${
+      className={`inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg text-sm font-medium transition-colors duration-150 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed ${
         copied
-          ? 'bg-[#0C8588] text-white'
-          : 'bg-[#12345A] text-white hover:bg-[#1A4678]'
+          ? 'bg-[#09696C] dark:bg-[#0F766E] text-white'
+          : 'bg-[#12345A] dark:bg-[#1B497D] text-white hover:bg-[#1A4678] dark:hover:bg-[#245B9A]'
       } ${className}`}
     >
       {copied ? (
@@ -87,7 +87,7 @@ export function ClearButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#39506B] hover:border-[#12345A] hover:text-[#12345A] transition-colors duration-150 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16C6C9]"
+      className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] dark:border-[#28456A] bg-white dark:bg-[#112238] text-sm font-medium text-[#39506B] dark:text-[#CBD5E1] hover:border-[#12345A] dark:hover:border-[#2DD4BF] hover:text-[#12345A] dark:hover:text-white transition-colors duration-150 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
     >
       <RotateCcw className="w-4 h-4" aria-hidden="true" />
       <span>{label}</span>
@@ -105,12 +105,14 @@ export function StatTile({
   sublabel?: string;
 }) {
   return (
-    <div className="bg-[#F8FBFF] border border-[#E2EAF4] rounded-lg p-3.5">
-      <div className="text-xs font-medium text-[#5B708B]">{label}</div>
-      <div className="mt-1 text-2xl font-display font-bold text-[#12345A] tabular-nums">
+    <div className="bg-[#F8FBFF] dark:bg-[#162C46] border border-[#E2EAF4] dark:border-[#28456A] rounded-lg p-3.5">
+      <div className="text-xs font-medium text-[#4D627D] dark:text-[#9EB3CC]">{label}</div>
+      <div className="mt-1 text-2xl font-display font-bold text-[#12345A] dark:text-[#F1F5F9] tabular-nums">
         {value}
       </div>
-      {sublabel && <div className="mt-0.5 text-xs text-[#6B809A] tabular-nums">{sublabel}</div>}
+      {sublabel && (
+        <div className="mt-0.5 text-xs text-[#506580] dark:text-[#9EB3CC] tabular-nums">{sublabel}</div>
+      )}
     </div>
   );
 }

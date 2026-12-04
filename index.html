@@ -3,36 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TooloraHub - Free Online Tools for Calculations, Text & Productivity</title>
-    <meta name="description" content="Use free online tools at TooloraHub for calculations, text editing, conversions, and everyday tasks. Simple, useful tools designed to help you get things done." />
+    <title>TooloraHub - Free Online Calculators &amp; Utility Tools</title>
+    <meta name="description" content="Use 50 free online tools at TooloraHub for calculations, finance, conversions, text editing, productivity, and web tasks in your browser." />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://toolorahub.site/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://www.toolorhub.online/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
 
+    <!-- Prevent theme flash on initial load -->
+    <script>
+      (function () {
+        try {
+          var key = 'toolorahub_theme_v1';
+          var saved = localStorage.getItem(key);
+          var isDark =
+            saved === 'dark' ||
+            (saved !== 'light' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TooloraHub" />
-    <meta property="og:url" content="https://toolorahub.site/" />
-    <meta property="og:title" content="TooloraHub - Free Online Tools for Calculations, Text & Productivity" />
-    <meta property="og:description" content="Use free online tools at TooloraHub for calculations, text editing, conversions, and everyday tasks. Simple, useful tools designed to help you get things done." />
-    <meta property="og:image" content="https://toolorahub.site/logo.png" />
+    <meta property="og:url" content="https://www.toolorhub.online/" />
+    <meta property="og:title" content="TooloraHub - Free Online Calculators &amp; Utility Tools" />
+    <meta property="og:description" content="Use 50 free online tools at TooloraHub for calculations, finance, conversions, text editing, productivity, and web tasks in your browser." />
+    <meta property="og:image" content="https://www.toolorhub.online/logo.png" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://toolorahub.site/" />
-    <meta name="twitter:title" content="TooloraHub - Free Online Tools for Calculations, Text & Productivity" />
-    <meta name="twitter:description" content="Use free online tools at TooloraHub for calculations, text editing, conversions, and everyday tasks. Simple, useful tools designed to help you get things done." />
-    <meta name="twitter:image" content="https://toolorahub.site/logo.png" />
+    <meta name="twitter:url" content="https://www.toolorhub.online/" />
+    <meta name="twitter:title" content="TooloraHub - Free Online Calculators &amp; Utility Tools" />
+    <meta name="twitter:description" content="Use 50 free online tools at TooloraHub for calculations, finance, conversions, text editing, productivity, and web tasks in your browser." />
+    <meta name="twitter:image" content="https://www.toolorhub.online/logo.png" />
 
-    <!-- Google Fonts: Plus Jakarta Sans + DM Sans + JetBrains Mono -->
+    <!-- Google Fonts: non-render-blocking async load with noscript fallback -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -42,19 +69,19 @@
           {
             "@type": "WebSite",
             "name": "TooloraHub",
-            "url": "https://toolorahub.site/",
-            "description": "Use free online tools at TooloraHub for calculations, text editing, conversions, and everyday tasks. Simple, useful tools designed to help you get things done.",
+            "url": "https://www.toolorhub.online/",
+            "description": "Use 50 free online tools at TooloraHub for calculations, finance, conversions, text editing, productivity, and web tasks in your browser.",
             "potentialAction": {
               "@type": "SearchAction",
-              "target": "https://toolorahub.site/tools/?q={search_term_string}",
+              "target": "https://www.toolorhub.online/tools/?q={search_term_string}",
               "query-input": "required name=search_term_string"
             }
           },
           {
             "@type": "Organization",
             "name": "TooloraHub",
-            "url": "https://toolorahub.site/",
-            "logo": "https://toolorahub.site/logo.png",
+            "url": "https://www.toolorhub.online/",
+            "logo": "https://www.toolorhub.online/logo.png",
             "founder": {
               "@type": "Person",
               "name": "Muhammad Subhan"
@@ -69,7 +96,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F5F8FC] text-[#10243E] antialiased selection:bg-[#16C6C9]/20 selection:text-[#12345A]">
+  <body class="bg-[#F5F8FC] text-[#10243E] dark:bg-[#0B1726] dark:text-[#E2E8F0] antialiased selection:bg-[#16C6C9]/20 selection:text-[#12345A] dark:selection:text-white">
     <div id="root"></div>
     <noscript>
       <div style="max-width:600px;margin:48px auto;padding:24px;background:#fff;border:1px solid #DCE5F0;border-radius:12px;font-family:system-ui,sans-serif;color:#12345A;text-align:center;">

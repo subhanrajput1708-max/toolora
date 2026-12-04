@@ -27,7 +27,7 @@ function LegalSiteToolsOverview({ currentPath }: { currentPath: string }) {
           <h2 className="font-display font-semibold text-base text-[#12345A]">
             TooloraHub Platform &amp; Tools Scope ({ALL_TOOLS.length} Utilities)
           </h2>
-          <span className="text-xs font-medium text-[#0C8588]">
+          <span className="text-xs font-medium text-[#09696C]">
             {SITE_CONFIG.domain} · {SITE_CONFIG.developer.name}
           </span>
         </div>
@@ -53,7 +53,7 @@ function LegalSiteToolsOverview({ currentPath }: { currentPath: string }) {
               <Link
                 key={item.to}
                 to={item.to}
-                className="text-[#39506B] hover:text-[#0C8588] underline underline-offset-2"
+                className="text-[#39506B] hover:text-[#09696C] underline underline-offset-2"
               >
                 {item.label}
               </Link>
@@ -496,7 +496,7 @@ export function NotFoundPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
       <div className="bg-white rounded-2xl border border-[#DCE5F0] p-8 sm:p-12 space-y-6">
-        <p className="font-mono text-sm font-semibold text-[#0C8588]">Error 404</p>
+        <p className="font-mono text-sm font-semibold text-[#09696C]">Error 404</p>
         <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#12345A]">
           Page Not Found
         </h1>

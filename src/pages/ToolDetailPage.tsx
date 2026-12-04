@@ -126,7 +126,7 @@ export function ToolDetailPage() {
             <ToolIcon slug={tool.slug} className="w-5 h-5" />
           </span>
           <div>
-            <p className="text-xs font-medium text-[#0C8588]">{category.name}</p>
+            <p className="text-xs font-medium text-[#09696C]">{category.name}</p>
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#12345A]">
               {tool.name}
             </h1>
@@ -178,7 +178,7 @@ export function ToolDetailPage() {
 
                 {details.formula && (
                   <div className="rounded-lg border border-[#E2EAF4] bg-[#FAFBFD] p-4 space-y-1">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#0C8588]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#09696C]">
                       Formula &amp; Calculation Reference
                     </div>
                     <p className="font-mono text-xs sm:text-sm text-[#12345A] break-words leading-relaxed">
@@ -234,7 +234,7 @@ export function ToolDetailPage() {
                       key={idx}
                       className="rounded-xl border border-[#E2EAF4] bg-[#FAFBFD] p-4 space-y-2.5"
                     >
-                      <div className="text-xs font-semibold text-[#0C8588]">{ex.label}</div>
+                      <div className="text-xs font-semibold text-[#09696C]">{ex.label}</div>
                       <div>
                         <div className="text-[11px] font-medium text-[#5B708B]">Input</div>
                         <div className="mt-0.5 font-mono text-xs text-[#12345A] break-words">
@@ -243,7 +243,7 @@ export function ToolDetailPage() {
                       </div>
                       <div className="pt-2 border-t border-[#E6EEF7]">
                         <div className="text-[11px] font-medium text-[#5B708B]">Result</div>
-                        <div className="mt-0.5 font-mono text-xs text-[#0C8588] font-medium break-words">
+                        <div className="mt-0.5 font-mono text-xs text-[#09696C] font-medium break-words">
                           {ex.output}
                         </div>
                       </div>
@@ -262,7 +262,7 @@ export function ToolDetailPage() {
                     {details.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-sm text-[#39506B]">
                         <Check
-                          className="w-4 h-4 text-[#0FA7AA] shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#09696C] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span className="leading-relaxed">{feat}</span>
@@ -315,7 +315,7 @@ export function ToolDetailPage() {
                             {faq.question}
                           </span>
                           <ChevronDown
-                            className={`w-4 h-4 text-[#0FA7AA] shrink-0 transition-transform duration-150 ${
+                            className={`w-4 h-4 text-[#09696C] shrink-0 transition-transform duration-150 ${
                               isOpen ? 'rotate-180' : ''
                             }`}
                             aria-hidden="true"
@@ -344,7 +344,7 @@ export function ToolDetailPage() {
               </h2>
               <Link
                 to={`/tools/?category=${category.id}`}
-                className="text-xs font-semibold text-[#0C8588] hover:text-[#12345A]"
+                className="text-xs font-semibold text-[#09696C] hover:text-[#12345A]"
               >
                 View all
               </Link>
@@ -367,7 +367,7 @@ export function ToolDetailPage() {
                       <div className="text-xs text-[#5B708B] truncate">{rel.shortDescription}</div>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#0FA7AA] shrink-0" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#09696C] shrink-0" aria-hidden="true" />
                 </Link>
               ))}
             </div>

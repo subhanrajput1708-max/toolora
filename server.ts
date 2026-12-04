@@ -562,12 +562,24 @@ async function startServer() {
     app.use(
       express.static(distDir, {
         index: 'index.html',
-        maxAge: '1h',
+        etag: true,
+        lastModified: true,
+        setHeaders: (res: Response, filePath: string) => {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (normalized.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+          } else if (normalized.includes('/assets/')) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else {
+            res.setHeader('Cache-Control', 'public, max-age=86400, must-revalidate');
+          }
+        },
       })
     );
 
     app.get('*', (_req: Request, res: Response) => {
       if (fs.existsSync(indexPath)) {
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         res.sendFile(indexPath);
       } else {
         res.status(404).send('Build output not found. Run npm run build first.');

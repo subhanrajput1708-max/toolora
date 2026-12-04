@@ -65,7 +65,7 @@ export function WordCounterTool() {
           <button
             type="button"
             onClick={() => setText(SAMPLE_WRITING)}
-            className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+            className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
           >
             Load sample text
           </button>
@@ -172,7 +172,7 @@ export function CaseConverterTool() {
         <button
           type="button"
           onClick={() => setText("Simple tools don't have to feel complicated")}
-          className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+          className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
         >
           Load sample phrase
         </button>
@@ -314,7 +314,7 @@ export function TextCleanerTool() {
                   '  <p>Hello   world! </p>\n\n\n  “Quoted   text”   with   extra spaces.  \n  Second   line.  '
                 )
               }
-              className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+              className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
             >
               Load messy sample
             </button>
@@ -455,7 +455,7 @@ export function DuplicateLineRemoverTool() {
               onClick={() =>
                 setInput('Apple\nBanana\napple\nOrange\nBanana\nGrape\nOrange\nMango')
               }
-              className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+              className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
             >
               Load sample list
             </button>
@@ -475,7 +475,7 @@ export function DuplicateLineRemoverTool() {
             <label htmlFor="dedup-output" className="text-sm font-medium text-[#12345A]">
               Unique Lines ({result.uniqueLines} lines)
             </label>
-            <span className="text-xs text-[#0C8588] font-medium tabular-nums">
+            <span className="text-xs text-[#09696C] font-medium tabular-nums">
               {result.removedCount} removed
             </span>
           </div>
@@ -497,7 +497,7 @@ export function DuplicateLineRemoverTool() {
           onClick={() => downloadTextFile('unique-lines.txt', result.output)}
           className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45 disabled:cursor-not-allowed"
         >
-          <Download className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+          <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
           <span>Download .txt</span>
         </button>
         <CopyButton value={result.output} label="Copy Unique Lines" />
@@ -551,7 +551,7 @@ export function CharacterCounterTool() {
             onClick={() =>
               setText('Free online utilities for writing, URLs, and everyday math — TooloraHub.')
             }
-            className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+            className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
           >
             Load sample text
           </button>
@@ -581,7 +581,7 @@ export function CharacterCounterTool() {
               <div className="w-full h-2 rounded-full bg-[#E2EAF4] overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-150 ${
-                    over ? 'bg-[#C83E3B]' : 'bg-[#16C6C9]'
+                    over ? 'bg-[#B42318]' : 'bg-[#16C6C9]'
                   }`}
                   style={{ width: `${pct}%` }}
                 />
@@ -791,7 +791,7 @@ export function TextDiffCheckerTool() {
               setOriginal(SAMPLE_DIFF_ORIG);
               setModified(SAMPLE_DIFF_MOD);
             }}
-            className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2 px-2"
+            className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2 px-2"
           >
             Load sample
           </button>
@@ -803,7 +803,7 @@ export function TextDiffCheckerTool() {
             }}
             className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#D4E0EE] bg-white text-xs font-medium text-[#12345A] hover:border-[#16C6C9]"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-[#0FA7AA]" aria-hidden="true" />
+            <ArrowLeftRight className="w-3.5 h-3.5 text-[#09696C]" aria-hidden="true" />
             <span>Swap Texts</span>
           </button>
         </div>
@@ -869,10 +869,10 @@ export function TextDiffCheckerTool() {
                     : 'text-[#233953]'
                 }`}
               >
-                <span className="w-8 shrink-0 text-right text-[#7E92AA] select-none tabular-nums">
+                <span className="w-8 shrink-0 text-right text-[#506580] select-none tabular-nums">
                   {line.leftNum ?? ''}
                 </span>
-                <span className="w-8 shrink-0 text-right text-[#7E92AA] select-none tabular-nums">
+                <span className="w-8 shrink-0 text-right text-[#506580] select-none tabular-nums">
                   {line.rightNum ?? ''}
                 </span>
                 <span className="w-4 shrink-0 font-bold select-none">
@@ -951,7 +951,7 @@ export function LineCounterTool() {
               onClick={() =>
                 setText('First line item\nSecond line item\n\nFourth line after blank row\nFifth final line')
               }
-              className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+              className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
             >
               Load sample lines
             </button>
@@ -986,11 +986,11 @@ export function LineCounterTool() {
           <div className="max-h-64 overflow-y-auto divide-y divide-[#EAEFF7] font-mono text-xs sm:text-sm">
             {stats.lines.slice(0, MAX_LINE_PREVIEW).map((line, i) => (
               <div key={i} className="flex items-start gap-3 px-3 py-1.5">
-                <span className="w-8 shrink-0 text-right text-[#7E92AA] select-none tabular-nums">
+                <span className="w-8 shrink-0 text-right text-[#506580] select-none tabular-nums">
                   {i + 1}
                 </span>
                 <span className="whitespace-pre-wrap break-words text-[#10243E]">
-                  {line || <span className="text-[#93A7BF] italic">(blank line)</span>}
+                  {line || <span className="text-[#506580] italic">(blank line)</span>}
                 </span>
               </div>
             ))}
@@ -1075,7 +1075,7 @@ export function WordFrequencyCounterTool() {
           <button
             type="button"
             onClick={() => setText(SAMPLE_FREQUENCY)}
-            className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+            className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
           >
             Load sample
           </button>
@@ -1120,7 +1120,7 @@ export function WordFrequencyCounterTool() {
               onClick={exportCsv}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#D4E0EE] bg-white text-xs font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
             >
-              <Download className="w-3.5 h-3.5 text-[#0FA7AA]" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-[#09696C]" aria-hidden="true" />
               <span>Export CSV</span>
             </button>
           </div>

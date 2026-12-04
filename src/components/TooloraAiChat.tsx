@@ -210,7 +210,7 @@ export function TooloraAiChat() {
           <div className="p-3 bg-[#F8FBFF] border-b border-[#DCE5F0] space-y-2.5 shrink-0">
             <div className="relative flex items-center">
               <Search
-                className="w-4 h-4 text-[#0C8588] absolute left-3 pointer-events-none"
+                className="w-4 h-4 text-[#09696C] absolute left-3 pointer-events-none"
                 aria-hidden="true"
               />
               <label htmlFor="toolora-help-search" className="sr-only">
@@ -227,22 +227,23 @@ export function TooloraAiChat() {
                   setSelectedSlug(null);
                 }}
                 placeholder={`Search ${ALL_TOOLS.length} tools (e.g. EMI, clean text, QR)...`}
-                className="w-full h-10 pl-9 pr-14 rounded-xl border border-[#C8D7E8] bg-white text-sm text-[#10243E] placeholder:text-[#6B809A] focus:outline-none focus:border-[#16C6C9]"
+                className="w-full h-10 pl-9 pr-14 rounded-xl border border-[#C8D7E8] bg-white text-sm text-[#10243E] placeholder:text-[#506580] focus:outline-none focus:border-[#16C6C9]"
               />
               {(query || selectedCategory !== 'all' || selectedSlug) && (
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="absolute right-2.5 text-xs font-semibold text-[#0C8588] hover:text-[#12345A]"
+                  className="absolute right-2.5 text-xs font-semibold text-[#09696C] hover:text-[#12345A]"
                 >
                   Reset
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="Filter tools by category">
               <button
                 type="button"
+                aria-pressed={selectedCategory === 'all' && !selectedSlug}
                 onClick={() => {
                   setSelectedCategory('all');
                   setSelectedSlug(null);
@@ -259,6 +260,7 @@ export function TooloraAiChat() {
                 <button
                   key={cat.id}
                   type="button"
+                  aria-pressed={selectedCategory === cat.id && !selectedSlug}
                   onClick={() => {
                     setSelectedCategory(cat.id);
                     setSelectedSlug(null);
@@ -285,7 +287,7 @@ export function TooloraAiChat() {
                 <button
                   type="button"
                   onClick={() => setSelectedSlug(null)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C8588] hover:text-[#12345A]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#09696C] hover:text-[#12345A]"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Back to tool list</span>
@@ -297,7 +299,7 @@ export function TooloraAiChat() {
                       <ToolIcon slug={selectedEntry.slug} className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold text-[#0C8588]">
+                      <p className="text-[11px] font-semibold text-[#09696C]">
                         {selectedEntry.category}
                       </p>
                       <h3 className="font-display font-bold text-base text-[#12345A]">
@@ -320,7 +322,7 @@ export function TooloraAiChat() {
                             className="flex items-start gap-2 text-xs text-[#4B617D] leading-relaxed"
                           >
                             <Check
-                              className="w-3.5 h-3.5 text-[#0FA7AA] shrink-0 mt-0.5"
+                              className="w-3.5 h-3.5 text-[#09696C] shrink-0 mt-0.5"
                               aria-hidden="true"
                             />
                             <span>{feat}</span>
@@ -338,7 +340,7 @@ export function TooloraAiChat() {
                           key={idx}
                           className="flex items-start gap-2 text-xs text-[#4B617D] leading-relaxed"
                         >
-                          <span className="font-mono font-semibold text-[#0C8588] shrink-0">
+                          <span className="font-mono font-semibold text-[#09696C] shrink-0">
                             {idx + 1}.
                           </span>
                           <span>{step}</span>
@@ -349,7 +351,7 @@ export function TooloraAiChat() {
 
                   {selectedEntry.example && (
                     <div className="rounded-lg border border-[#DCE5F0] bg-white p-3 space-y-1">
-                      <div className="text-[11px] font-semibold text-[#0C8588]">
+                      <div className="text-[11px] font-semibold text-[#09696C]">
                         Example: {selectedEntry.example.label}
                       </div>
                       <p className="font-mono text-[11px] text-[#12345A] break-words">
@@ -402,7 +404,7 @@ export function TooloraAiChat() {
                             </div>
                           </div>
                           <ArrowUpRight
-                            className="w-3.5 h-3.5 text-[#0FA7AA] shrink-0"
+                            className="w-3.5 h-3.5 text-[#09696C] shrink-0"
                             aria-hidden="true"
                           />
                         </button>
@@ -487,17 +489,17 @@ export function TooloraAiChat() {
                             <button
                               type="button"
                               onClick={() => setSelectedSlug(entry.slug)}
-                              className="text-[11px] font-semibold text-[#0C8588] hover:text-[#12345A]"
+                              className="text-[11px] font-semibold text-[#09696C] hover:text-[#12345A]"
                             >
                               View Guide &amp; Example
                             </button>
                             <Link
                               to={entry.url}
                               onClick={() => closeChat()}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#12345A] hover:text-[#0C8588]"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#12345A] hover:text-[#09696C]"
                             >
                               <span>Open Tool</span>
-                              <ArrowUpRight className="w-3 h-3 text-[#0FA7AA]" aria-hidden="true" />
+                              <ArrowUpRight className="w-3 h-3 text-[#09696C]" aria-hidden="true" />
                             </Link>
                           </div>
                         </div>
@@ -529,14 +531,14 @@ export function TooloraAiChat() {
               <Link
                 to="/tools/"
                 onClick={() => closeChat()}
-                className="font-semibold text-[#12345A] hover:text-[#0C8588]"
+                className="font-semibold text-[#12345A] hover:text-[#09696C]"
               >
                 All Tools
               </Link>
               <Link
                 to="/sitemap/"
                 onClick={() => closeChat()}
-                className="font-semibold text-[#12345A] hover:text-[#0C8588]"
+                className="font-semibold text-[#12345A] hover:text-[#09696C]"
               >
                 Sitemap
               </Link>

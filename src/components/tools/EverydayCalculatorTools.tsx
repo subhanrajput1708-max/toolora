@@ -827,7 +827,7 @@ export function UnitConverterTool() {
           aria-label="Swap units"
           className="h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-white text-[#12345A] hover:border-[#16C6C9] inline-flex items-center justify-center self-center md:self-end"
         >
-          <ArrowLeftRight className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+          <ArrowLeftRight className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
         </button>
 
         <div className="space-y-2">

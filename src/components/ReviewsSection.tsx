@@ -12,6 +12,7 @@ import {
   type ReviewItem,
   type ReviewStats,
 } from '../utils/reviewsApi';
+import { StarRow } from './StarRow';
 
 type SortOption = 'newest' | 'highest' | 'lowest';
 
@@ -24,25 +25,6 @@ interface ReviewsSectionProps {
 }
 
 const REVIEWS_PER_PAGE = 6;
-
-export function StarRow({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'md' }) {
-  const cls = size === 'md' ? 'w-5 h-5' : 'w-4 h-4';
-  const rounded = Math.round(rating);
-  return (
-    <div className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <Star
-          key={star}
-          className={`${cls} ${
-            star <= rounded
-              ? 'fill-[#F59E0B] text-[#F59E0B]'
-              : 'fill-transparent text-[#CBD7E6]'
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
 
 export function ReviewsSection({
   toolSlug,
@@ -392,7 +374,7 @@ export function ReviewsSection({
                 htmlFor={`review-name-${toolSlug ?? 'page'}`}
                 className="block text-sm font-medium text-[#12345A] mb-1.5"
               >
-                Your Name <span className="text-[#C83E3B]">*</span>
+                Your Name <span className="text-[#B42318]">*</span>
               </label>
               <input
                 ref={nameInputRef}
@@ -403,7 +385,7 @@ export function ReviewsSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name or nickname"
-                className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#6B809A] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
+                className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#506580] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
               />
             </div>
 
@@ -413,7 +395,7 @@ export function ReviewsSection({
                   htmlFor={`review-title-${toolSlug ?? 'page'}`}
                   className="block text-sm font-medium text-[#12345A]"
                 >
-                  Review Title <span className="text-[#C83E3B]">*</span>
+                  Review Title <span className="text-[#B42318]">*</span>
                 </label>
                 <span className="text-xs text-[#5B708B] tabular-nums">
                   {title.trim().length}/100
@@ -427,13 +409,13 @@ export function ReviewsSection({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Short summary of your experience"
-                className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#6B809A] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
+                className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#506580] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
               />
             </div>
 
             <div>
               <span className="block text-sm font-medium text-[#12345A] mb-1.5">
-                Star Rating <span className="text-[#C83E3B]">*</span>
+                Star Rating <span className="text-[#B42318]">*</span>
               </span>
               <div
                 role="radiogroup"
@@ -463,7 +445,7 @@ export function ReviewsSection({
                         className={`w-5 h-5 ${
                           active
                             ? 'fill-[#F59E0B] text-[#F59E0B]'
-                            : 'fill-transparent text-[#94A8C0]'
+                            : 'fill-transparent text-[#506580]'
                         }`}
                         aria-hidden="true"
                       />
@@ -482,7 +464,7 @@ export function ReviewsSection({
                   htmlFor={`review-comment-${toolSlug ?? 'page'}`}
                   className="block text-sm font-medium text-[#12345A]"
                 >
-                  Review Message <span className="text-[#C83E3B]">*</span>
+                  Review Message <span className="text-[#B42318]">*</span>
                 </label>
                 <span className="text-xs text-[#5B708B] tabular-nums">
                   {comment.trim().length}/1000
@@ -500,7 +482,7 @@ export function ReviewsSection({
                     ? `Share how the ${toolName} worked for you...`
                     : 'Share which tools you used and how TooloraHub helped...'
                 }
-                className="w-full p-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#6B809A] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
+                className="w-full p-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#506580] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
               />
             </div>
 
@@ -594,7 +576,7 @@ export function ReviewsSection({
                         <span className="font-display font-semibold text-[#12345A]">
                           {item.name}
                         </span>
-                        <span aria-hidden="true" className="text-[#94A8C0]">
+                        <span aria-hidden="true" className="text-[#506580]">
                           ·
                         </span>
                         <time
@@ -605,12 +587,12 @@ export function ReviewsSection({
                         </time>
                         {!toolSlug && item.toolSlug && item.toolName && (
                           <>
-                            <span aria-hidden="true" className="text-[#94A8C0]">
+                            <span aria-hidden="true" className="text-[#506580]">
                               ·
                             </span>
                             <Link
                               to={`/tools/${item.toolSlug}/`}
-                              className="text-xs font-medium text-[#0C8588] hover:text-[#12345A] underline underline-offset-2"
+                              className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2"
                             >
                               {item.toolName}
                             </Link>

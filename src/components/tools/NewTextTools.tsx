@@ -181,7 +181,7 @@ export function LineBreakFormatterTool() {
             disabled={!formatted}
             className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+            <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Download .txt</span>
           </button>
         </div>
@@ -407,7 +407,7 @@ export function ListSorterRandomizerTool() {
             disabled={!result.text}
             className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] hover:border-[#16C6C9] disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#0FA7AA]" aria-hidden="true" />
+            <Download className="w-4 h-4 text-[#09696C]" aria-hidden="true" />
             <span>Download .txt</span>
           </button>
         </div>
