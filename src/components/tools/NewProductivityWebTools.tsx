@@ -346,9 +346,9 @@ export function StopwatchTool() {
       {laps.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-semibold text-base text-[#12345A]">
+            <h2 className="font-display font-semibold text-base text-[#12345A]">
               Lap Splits ({laps.length})
-            </h3>
+            </h2>
             <CopyButton value={lapsSummary} label="Copy Laps" className="h-9 px-3 text-xs" />
           </div>
           <div className="rounded-xl border border-[#DCE5F0] overflow-x-auto max-h-64 overflow-y-auto">
@@ -939,6 +939,11 @@ export function RandomNumberGeneratorTool() {
   const [unique, setUnique] = useState(true);
   const [sortAsc, setSortAsc] = useState(false);
   const [rollTick, setRollTick] = useState(0);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const generated = useMemo(() => {
     void rollTick;
@@ -956,6 +961,15 @@ export function RandomNumberGeneratorTool() {
         error: `Cannot generate ${count} unique integers across only ${span} available values (${min} to ${max}).`,
         numbers: [] as number[],
       };
+    }
+
+    if (!mounted) {
+      const preview = Array.from({ length: count }, (_, idx) => {
+        const offset = span > count ? Math.floor(((idx * 37 + 13) % span)) : idx % span;
+        return min + offset;
+      });
+      if (sortAsc) preview.sort((a, b) => a - b);
+      return { error: '', numbers: preview };
     }
 
     const picked: number[] = [];
@@ -1125,6 +1139,11 @@ export function PasswordGeneratorTool() {
   const [useSymbols, setUseSymbols] = useState(true);
   const [excludeAmbiguous, setExcludeAmbiguous] = useState(false);
   const [regenTick, setRegenTick] = useState(0);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const generated = useMemo(() => {
     void regenTick;
@@ -1143,19 +1162,24 @@ export function PasswordGeneratorTool() {
       return { password: '', entropyBits: 0, strength: 'Select at least one character set' };
     }
 
+    const pickIndex = (maxExclusive: number, step: number) =>
+      mounted ? cryptoIntInRange(0, maxExclusive - 1) : (step * 17 + 5) % maxExclusive;
+
     const chars: string[] = [];
-    for (const pool of activePools) {
+    for (let pIdx = 0; pIdx < activePools.length; pIdx++) {
+      const pool = activePools[pIdx];
       if (chars.length < length) {
-        chars.push(pool[cryptoIntInRange(0, pool.length - 1)]);
+        chars.push(pool[pickIndex(pool.length, pIdx + 1)]);
       }
     }
+    let step = activePools.length + 1;
     while (chars.length < length) {
-      chars.push(fullAlphabet[cryptoIntInRange(0, fullAlphabet.length - 1)]);
+      chars.push(fullAlphabet[pickIndex(fullAlphabet.length, step++)]);
     }
 
     // Fisher-Yates shuffle
     for (let i = chars.length - 1; i > 0; i--) {
-      const j = cryptoIntInRange(0, i);
+      const j = mounted ? cryptoIntInRange(0, i) : (i * 7 + 3) % (i + 1);
       const tmp = chars[i];
       chars[i] = chars[j];
       chars[j] = tmp;
@@ -1167,7 +1191,7 @@ export function PasswordGeneratorTool() {
       entropyBits >= 90 ? 'Very Strong' : entropyBits >= 65 ? 'Strong' : entropyBits >= 45 ? 'Moderate' : 'Basic';
 
     return { password, entropyBits, strength };
-  }, [length, useUpper, useLower, useDigits, useSymbols, excludeAmbiguous, regenTick]);
+  }, [length, useUpper, useLower, useDigits, useSymbols, excludeAmbiguous, regenTick, mounted]);
 
   const togglePool = (currentVal: boolean, setter: (v: boolean) => void) => {
     const activeCount = [useUpper, useLower, useDigits, useSymbols].filter(Boolean).length;

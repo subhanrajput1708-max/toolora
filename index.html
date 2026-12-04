@@ -99,9 +99,8 @@
   <body class="bg-[#F5F8FC] text-[#10243E] dark:bg-[#0B1726] dark:text-[#E2E8F0] antialiased selection:bg-[#16C6C9]/20 selection:text-[#12345A] dark:selection:text-white">
     <div id="root"></div>
     <noscript>
-      <div style="max-width:600px;margin:48px auto;padding:24px;background:#fff;border:1px solid #DCE5F0;border-radius:12px;font-family:system-ui,sans-serif;color:#12345A;text-align:center;">
-        <h1 style="margin:0 0 8px;font-size:20px;">TooloraHub Requires JavaScript</h1>
-        <p style="margin:0;color:#4B617D;font-size:14px;">Please enable JavaScript in your browser to use TooloraHub&apos;s 50 free online tools.</p>
+      <div style="max-width:1280px;margin:0 auto;padding:10px 16px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#4B617D;text-align:center;">
+        Interactive calculator and converter controls require JavaScript. All tool descriptions, usage guides, examples, FAQs, and links above remain readable directly in HTML.
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
@@ -113,6 +112,7 @@
           if (!root || root.childElementCount > 0) return;
           var hasRawTsxEntry = !!document.querySelector('script[src$="' + '.tsx"]');
           var box = document.createElement('div');
+          box.setAttribute('data-boot-fallback', '1');
           box.style.cssText =
             'max-width:600px;margin:48px auto;padding:24px;background:#fff;border:1px solid #DCE5F0;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;color:#12345A;text-align:center;';
           var title = document.createElement('h1');

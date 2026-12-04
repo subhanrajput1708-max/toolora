@@ -41,26 +41,31 @@ function applyThemeToDom(resolved: ResolvedTheme): void {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [mode, setModeState] = useState<ThemeMode>(() => getSavedThemeMode());
-  const [systemDark, setSystemDark] = useState<boolean>(() => getSystemPrefersDark());
+  const [mode, setModeState] = useState<ThemeMode>('system');
+  const [systemDark, setSystemDark] = useState<boolean>(false);
+  const [hydrated, setHydrated] = useState<boolean>(false);
 
   const resolvedTheme: ResolvedTheme =
     mode === 'dark' ? 'dark' : mode === 'light' ? 'light' : systemDark ? 'dark' : 'light';
 
   useEffect(() => {
-    applyThemeToDom(resolvedTheme);
-  }, [resolvedTheme]);
+    setModeState(getSavedThemeMode());
+    setSystemDark(getSystemPrefersDark());
+    setHydrated(true);
 
-  useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = (e: MediaQueryListEvent) => {
       setSystemDark(e.matches);
     };
-    setSystemDark(mq.matches);
     mq.addEventListener('change', handleChange);
     return () => mq.removeEventListener('change', handleChange);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    applyThemeToDom(resolvedTheme);
+  }, [hydrated, resolvedTheme]);
 
   const setMode = useCallback((next: ThemeMode) => {
     setModeState(next);

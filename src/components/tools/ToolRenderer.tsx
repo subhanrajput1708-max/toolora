@@ -1,91 +1,200 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 
-function lazyTool<T extends Record<string, ComponentType>>(
-  loader: () => Promise<T>,
-  exportName: keyof T
-) {
-  return lazy(async () => {
-    const mod = await loader();
-    return { default: mod[exportName] };
-  });
+type ToolModule = Record<string, ComponentType>;
+type ToolModuleLoader = () => Promise<ToolModule>;
+
+const loadTextWritingTools: ToolModuleLoader = () =>
+  import('./TextWritingTools') as Promise<ToolModule>;
+const loadWebInternetTools: ToolModuleLoader = () =>
+  import('./WebInternetTools') as Promise<ToolModule>;
+const loadEverydayCalculators: ToolModuleLoader = () =>
+  import('./EverydayCalculatorTools') as Promise<ToolModule>;
+const loadFileProductivityTools: ToolModuleLoader = () =>
+  import('./FileProductivityTools') as Promise<ToolModule>;
+const loadNewTextTools: ToolModuleLoader = () =>
+  import('./NewTextTools') as Promise<ToolModule>;
+const loadNewFinanceTools: ToolModuleLoader = () =>
+  import('./NewCalculatorFinanceTools') as Promise<ToolModule>;
+const loadNewConversionTools: ToolModuleLoader = () =>
+  import('./NewDateTimeConversionTools') as Promise<ToolModule>;
+const loadNewProductivityTools: ToolModuleLoader = () =>
+  import('./NewProductivityWebTools') as Promise<ToolModule>;
+
+const ALL_TOOL_LOADERS: ReadonlyArray<ToolModuleLoader> = [
+  loadTextWritingTools,
+  loadWebInternetTools,
+  loadEverydayCalculators,
+  loadFileProductivityTools,
+  loadNewTextTools,
+  loadNewFinanceTools,
+  loadNewConversionTools,
+  loadNewProductivityTools,
+];
+
+const SLUG_TO_LOADER: Record<string, ToolModuleLoader> = {
+  'word-counter': loadTextWritingTools,
+  'case-converter': loadTextWritingTools,
+  'text-cleaner': loadTextWritingTools,
+  'duplicate-line-remover': loadTextWritingTools,
+  'character-counter': loadTextWritingTools,
+  'text-diff-checker': loadTextWritingTools,
+  'line-counter': loadTextWritingTools,
+  'word-frequency-counter': loadTextWritingTools,
+  'slug-generator': loadWebInternetTools,
+  'url-encoder-decoder': loadWebInternetTools,
+  'html-entity-converter': loadWebInternetTools,
+  'qr-code-generator': loadWebInternetTools,
+  'percentage-calculator': loadEverydayCalculators,
+  'discount-calculator': loadEverydayCalculators,
+  'age-calculator': loadEverydayCalculators,
+  'date-difference-calculator': loadEverydayCalculators,
+  'unit-converter': loadEverydayCalculators,
+  'time-calculator': loadEverydayCalculators,
+  'lorem-ipsum-generator': loadFileProductivityTools,
+  'reading-time-calculator': loadFileProductivityTools,
+  'text-reverser': loadFileProductivityTools,
+  'gradient-generator': loadFileProductivityTools,
+  'line-break-formatter': loadNewTextTools,
+  'list-sorter-randomizer': loadNewTextTools,
+  'average-calculator': loadNewFinanceTools,
+  'ratio-calculator': loadNewFinanceTools,
+  'fraction-percentage-converter': loadNewFinanceTools,
+  'bmi-calculator': loadNewFinanceTools,
+  'fuel-trip-cost-calculator': loadNewFinanceTools,
+  'tip-calculator': loadNewFinanceTools,
+  'loan-emi-calculator': loadNewFinanceTools,
+  'compound-interest-calculator': loadNewFinanceTools,
+  'profit-margin-calculator': loadNewFinanceTools,
+  'add-days-to-date': loadNewConversionTools,
+  'week-number-calculator': loadNewConversionTools,
+  'countdown-timer': loadNewConversionTools,
+  'length-converter': loadNewConversionTools,
+  'weight-converter': loadNewConversionTools,
+  'temperature-converter': loadNewConversionTools,
+  'data-storage-converter': loadNewConversionTools,
+  'color-converter': loadNewConversionTools,
+  'number-base-converter': loadNewConversionTools,
+  'pomodoro-timer': loadNewProductivityTools,
+  'stopwatch': loadNewProductivityTools,
+  'checklist-maker': loadNewProductivityTools,
+  'simple-task-planner': loadNewProductivityTools,
+  'notes-formatter': loadNewProductivityTools,
+  'random-number-generator': loadNewProductivityTools,
+  'password-generator': loadNewProductivityTools,
+  'json-formatter-validator': loadNewProductivityTools,
+};
+
+const resolvedToolModules = new Map<ToolModuleLoader, ToolModule>();
+
+async function ensureToolModuleLoaded(loader: ToolModuleLoader): Promise<ToolModule> {
+  const cached = resolvedToolModules.get(loader);
+  if (cached) return cached;
+  const mod = await loader();
+  resolvedToolModules.set(loader, mod);
+  return mod;
 }
 
-const loadTextWritingTools = () => import('./TextWritingTools');
-const loadWebInternetTools = () => import('./WebInternetTools');
-const loadEverydayCalculators = () => import('./EverydayCalculatorTools');
-const loadFileProductivityTools = () => import('./FileProductivityTools');
-const loadNewTextTools = () => import('./NewTextTools');
-const loadNewFinanceTools = () => import('./NewCalculatorFinanceTools');
-const loadNewConversionTools = () => import('./NewDateTimeConversionTools');
-const loadNewProductivityTools = () => import('./NewProductivityWebTools');
+export async function preloadToolBySlug(slug: string): Promise<void> {
+  const loader = SLUG_TO_LOADER[slug];
+  if (!loader) return;
+  await ensureToolModuleLoaded(loader);
+}
 
-const WordCounterTool = lazyTool(loadTextWritingTools, 'WordCounterTool');
-const CaseConverterTool = lazyTool(loadTextWritingTools, 'CaseConverterTool');
-const TextCleanerTool = lazyTool(loadTextWritingTools, 'TextCleanerTool');
-const DuplicateLineRemoverTool = lazyTool(loadTextWritingTools, 'DuplicateLineRemoverTool');
-const CharacterCounterTool = lazyTool(loadTextWritingTools, 'CharacterCounterTool');
-const TextDiffCheckerTool = lazyTool(loadTextWritingTools, 'TextDiffCheckerTool');
-const LineCounterTool = lazyTool(loadTextWritingTools, 'LineCounterTool');
-const WordFrequencyCounterTool = lazyTool(loadTextWritingTools, 'WordFrequencyCounterTool');
-
-const SlugGeneratorTool = lazyTool(loadWebInternetTools, 'SlugGeneratorTool');
-const UrlEncoderDecoderTool = lazyTool(loadWebInternetTools, 'UrlEncoderDecoderTool');
-const HtmlEntityConverterTool = lazyTool(loadWebInternetTools, 'HtmlEntityConverterTool');
-const QrCodeGeneratorTool = lazyTool(loadWebInternetTools, 'QrCodeGeneratorTool');
-
-const PercentageCalculatorTool = lazyTool(loadEverydayCalculators, 'PercentageCalculatorTool');
-const DiscountCalculatorTool = lazyTool(loadEverydayCalculators, 'DiscountCalculatorTool');
-const AgeCalculatorTool = lazyTool(loadEverydayCalculators, 'AgeCalculatorTool');
-const DateDifferenceCalculatorTool = lazyTool(loadEverydayCalculators, 'DateDifferenceCalculatorTool');
-const UnitConverterTool = lazyTool(loadEverydayCalculators, 'UnitConverterTool');
-const TimeCalculatorTool = lazyTool(loadEverydayCalculators, 'TimeCalculatorTool');
-
-const LoremIpsumGeneratorTool = lazyTool(loadFileProductivityTools, 'LoremIpsumGeneratorTool');
-const ReadingTimeCalculatorTool = lazyTool(loadFileProductivityTools, 'ReadingTimeCalculatorTool');
-const TextReverserTool = lazyTool(loadFileProductivityTools, 'TextReverserTool');
-const GradientGeneratorTool = lazyTool(loadFileProductivityTools, 'GradientGeneratorTool');
-
-const LineBreakFormatterTool = lazyTool(loadNewTextTools, 'LineBreakFormatterTool');
-const ListSorterRandomizerTool = lazyTool(loadNewTextTools, 'ListSorterRandomizerTool');
-
-const AverageCalculatorTool = lazyTool(loadNewFinanceTools, 'AverageCalculatorTool');
-const RatioCalculatorTool = lazyTool(loadNewFinanceTools, 'RatioCalculatorTool');
-const FractionPercentageConverterTool = lazyTool(loadNewFinanceTools, 'FractionPercentageConverterTool');
-const BmiCalculatorTool = lazyTool(loadNewFinanceTools, 'BmiCalculatorTool');
-const FuelTripCostCalculatorTool = lazyTool(loadNewFinanceTools, 'FuelTripCostCalculatorTool');
-const TipCalculatorTool = lazyTool(loadNewFinanceTools, 'TipCalculatorTool');
-const LoanEmiCalculatorTool = lazyTool(loadNewFinanceTools, 'LoanEmiCalculatorTool');
-const CompoundInterestCalculatorTool = lazyTool(loadNewFinanceTools, 'CompoundInterestCalculatorTool');
-const ProfitMarginCalculatorTool = lazyTool(loadNewFinanceTools, 'ProfitMarginCalculatorTool');
-
-const AddDaysToDateTool = lazyTool(loadNewConversionTools, 'AddDaysToDateTool');
-const WeekNumberCalculatorTool = lazyTool(loadNewConversionTools, 'WeekNumberCalculatorTool');
-const CountdownTimerTool = lazyTool(loadNewConversionTools, 'CountdownTimerTool');
-const LengthConverterTool = lazyTool(loadNewConversionTools, 'LengthConverterTool');
-const WeightConverterTool = lazyTool(loadNewConversionTools, 'WeightConverterTool');
-const TemperatureConverterTool = lazyTool(loadNewConversionTools, 'TemperatureConverterTool');
-const DataStorageConverterTool = lazyTool(loadNewConversionTools, 'DataStorageConverterTool');
-const ColorConverterTool = lazyTool(loadNewConversionTools, 'ColorConverterTool');
-const NumberBaseConverterTool = lazyTool(loadNewConversionTools, 'NumberBaseConverterTool');
-
-const PomodoroTimerTool = lazyTool(loadNewProductivityTools, 'PomodoroTimerTool');
-const StopwatchTool = lazyTool(loadNewProductivityTools, 'StopwatchTool');
-const ChecklistMakerTool = lazyTool(loadNewProductivityTools, 'ChecklistMakerTool');
-const SimpleTaskPlannerTool = lazyTool(loadNewProductivityTools, 'SimpleTaskPlannerTool');
-const NotesFormatterTool = lazyTool(loadNewProductivityTools, 'NotesFormatterTool');
-const RandomNumberGeneratorTool = lazyTool(loadNewProductivityTools, 'RandomNumberGeneratorTool');
-const PasswordGeneratorTool = lazyTool(loadNewProductivityTools, 'PasswordGeneratorTool');
-const JsonFormatterValidatorTool = lazyTool(loadNewProductivityTools, 'JsonFormatterValidatorTool');
+export async function preloadAllToolModules(): Promise<void> {
+  await Promise.all(ALL_TOOL_LOADERS.map((loader) => ensureToolModuleLoaded(loader)));
+}
 
 function ToolLoadingFallback() {
   return (
-    <div className="py-12 text-center text-sm text-[#5B708B]" role="status" aria-live="polite">
+    <div
+      className="py-12 text-center text-sm text-[#4D627D] dark:text-[#9EB3CC]"
+      role="status"
+      aria-live="polite"
+    >
       Loading tool interface...
     </div>
   );
 }
 
-function renderToolBySlug(slug: string) {
+function createSplitTool(loader: ToolModuleLoader, exportName: string): ComponentType {
+  const LazyComp = lazy(async () => {
+    const mod = await ensureToolModuleLoaded(loader);
+    return { default: mod[exportName] };
+  });
+
+  return function SplitTool() {
+    const resolved = resolvedToolModules.get(loader);
+    if (resolved) {
+      const SyncComp = resolved[exportName];
+      return <SyncComp />;
+    }
+    return (
+      <Suspense fallback={<ToolLoadingFallback />}>
+        <LazyComp />
+      </Suspense>
+    );
+  };
+}
+
+const WordCounterTool = createSplitTool(loadTextWritingTools, 'WordCounterTool');
+const CaseConverterTool = createSplitTool(loadTextWritingTools, 'CaseConverterTool');
+const TextCleanerTool = createSplitTool(loadTextWritingTools, 'TextCleanerTool');
+const DuplicateLineRemoverTool = createSplitTool(loadTextWritingTools, 'DuplicateLineRemoverTool');
+const CharacterCounterTool = createSplitTool(loadTextWritingTools, 'CharacterCounterTool');
+const TextDiffCheckerTool = createSplitTool(loadTextWritingTools, 'TextDiffCheckerTool');
+const LineCounterTool = createSplitTool(loadTextWritingTools, 'LineCounterTool');
+const WordFrequencyCounterTool = createSplitTool(loadTextWritingTools, 'WordFrequencyCounterTool');
+
+const SlugGeneratorTool = createSplitTool(loadWebInternetTools, 'SlugGeneratorTool');
+const UrlEncoderDecoderTool = createSplitTool(loadWebInternetTools, 'UrlEncoderDecoderTool');
+const HtmlEntityConverterTool = createSplitTool(loadWebInternetTools, 'HtmlEntityConverterTool');
+const QrCodeGeneratorTool = createSplitTool(loadWebInternetTools, 'QrCodeGeneratorTool');
+
+const PercentageCalculatorTool = createSplitTool(loadEverydayCalculators, 'PercentageCalculatorTool');
+const DiscountCalculatorTool = createSplitTool(loadEverydayCalculators, 'DiscountCalculatorTool');
+const AgeCalculatorTool = createSplitTool(loadEverydayCalculators, 'AgeCalculatorTool');
+const DateDifferenceCalculatorTool = createSplitTool(loadEverydayCalculators, 'DateDifferenceCalculatorTool');
+const UnitConverterTool = createSplitTool(loadEverydayCalculators, 'UnitConverterTool');
+const TimeCalculatorTool = createSplitTool(loadEverydayCalculators, 'TimeCalculatorTool');
+
+const LoremIpsumGeneratorTool = createSplitTool(loadFileProductivityTools, 'LoremIpsumGeneratorTool');
+const ReadingTimeCalculatorTool = createSplitTool(loadFileProductivityTools, 'ReadingTimeCalculatorTool');
+const TextReverserTool = createSplitTool(loadFileProductivityTools, 'TextReverserTool');
+const GradientGeneratorTool = createSplitTool(loadFileProductivityTools, 'GradientGeneratorTool');
+
+const LineBreakFormatterTool = createSplitTool(loadNewTextTools, 'LineBreakFormatterTool');
+const ListSorterRandomizerTool = createSplitTool(loadNewTextTools, 'ListSorterRandomizerTool');
+
+const AverageCalculatorTool = createSplitTool(loadNewFinanceTools, 'AverageCalculatorTool');
+const RatioCalculatorTool = createSplitTool(loadNewFinanceTools, 'RatioCalculatorTool');
+const FractionPercentageConverterTool = createSplitTool(loadNewFinanceTools, 'FractionPercentageConverterTool');
+const BmiCalculatorTool = createSplitTool(loadNewFinanceTools, 'BmiCalculatorTool');
+const FuelTripCostCalculatorTool = createSplitTool(loadNewFinanceTools, 'FuelTripCostCalculatorTool');
+const TipCalculatorTool = createSplitTool(loadNewFinanceTools, 'TipCalculatorTool');
+const LoanEmiCalculatorTool = createSplitTool(loadNewFinanceTools, 'LoanEmiCalculatorTool');
+const CompoundInterestCalculatorTool = createSplitTool(loadNewFinanceTools, 'CompoundInterestCalculatorTool');
+const ProfitMarginCalculatorTool = createSplitTool(loadNewFinanceTools, 'ProfitMarginCalculatorTool');
+
+const AddDaysToDateTool = createSplitTool(loadNewConversionTools, 'AddDaysToDateTool');
+const WeekNumberCalculatorTool = createSplitTool(loadNewConversionTools, 'WeekNumberCalculatorTool');
+const CountdownTimerTool = createSplitTool(loadNewConversionTools, 'CountdownTimerTool');
+const LengthConverterTool = createSplitTool(loadNewConversionTools, 'LengthConverterTool');
+const WeightConverterTool = createSplitTool(loadNewConversionTools, 'WeightConverterTool');
+const TemperatureConverterTool = createSplitTool(loadNewConversionTools, 'TemperatureConverterTool');
+const DataStorageConverterTool = createSplitTool(loadNewConversionTools, 'DataStorageConverterTool');
+const ColorConverterTool = createSplitTool(loadNewConversionTools, 'ColorConverterTool');
+const NumberBaseConverterTool = createSplitTool(loadNewConversionTools, 'NumberBaseConverterTool');
+
+const PomodoroTimerTool = createSplitTool(loadNewProductivityTools, 'PomodoroTimerTool');
+const StopwatchTool = createSplitTool(loadNewProductivityTools, 'StopwatchTool');
+const ChecklistMakerTool = createSplitTool(loadNewProductivityTools, 'ChecklistMakerTool');
+const SimpleTaskPlannerTool = createSplitTool(loadNewProductivityTools, 'SimpleTaskPlannerTool');
+const NotesFormatterTool = createSplitTool(loadNewProductivityTools, 'NotesFormatterTool');
+const RandomNumberGeneratorTool = createSplitTool(loadNewProductivityTools, 'RandomNumberGeneratorTool');
+const PasswordGeneratorTool = createSplitTool(loadNewProductivityTools, 'PasswordGeneratorTool');
+const JsonFormatterValidatorTool = createSplitTool(loadNewProductivityTools, 'JsonFormatterValidatorTool');
+
+export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
     case 'word-counter':
       return <WordCounterTool />;
@@ -190,10 +299,4 @@ function renderToolBySlug(slug: string) {
     default:
       return null;
   }
-}
-
-export function ToolRenderer({ slug }: { slug: string }) {
-  const element = renderToolBySlug(slug);
-  if (!element) return null;
-  return <Suspense fallback={<ToolLoadingFallback />}>{element}</Suspense>;
 }

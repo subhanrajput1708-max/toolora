@@ -339,6 +339,7 @@ export function HtmlEntityConverterTool() {
         return NAMED_ENCODE_MAP[ch] ?? ch;
       });
     }
+    if (typeof document === 'undefined') return input;
     const textarea = document.createElement('textarea');
     textarea.innerHTML = input;
     return textarea.value;

@@ -1,12 +1,24 @@
-import { useEffect } from 'react';
+import { createContext, createElement, useContext, useEffect, type ReactNode } from 'react';
 import { SITE_CONFIG } from '../data/site';
 
-interface PageMetaOptions {
+export interface PageMetaOptions {
   title: string;
   description: string;
   path: string;
   robots?: string;
   schema?: Record<string, unknown>;
+}
+
+const SeoCollectorContext = createContext<((meta: PageMetaOptions) => void) | null>(null);
+
+export function SeoCollectorProvider({
+  onCollect,
+  children,
+}: {
+  onCollect: (meta: PageMetaOptions) => void;
+  children: ReactNode;
+}) {
+  return createElement(SeoCollectorContext.Provider, { value: onCollect }, children);
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -26,6 +38,11 @@ export function usePageMeta({
   robots = 'index, follow',
   schema,
 }: PageMetaOptions) {
+  const collectMeta = useContext(SeoCollectorContext);
+  if (collectMeta) {
+    collectMeta({ title, description, path, robots, schema });
+  }
+
   useEffect(() => {
     const normalizedPath = path.startsWith('/') ? path : `/${path}`;
     const canonicalUrl = `${SITE_CONFIG.domain}${normalizedPath}`;

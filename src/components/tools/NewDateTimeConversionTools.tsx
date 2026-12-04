@@ -81,14 +81,20 @@ function formatSignificant(value: number, decimals = 6): string {
   });
 }
 
+const SSR_DEFAULT_DATE = '2026-12-04';
+
 // =========================================================
 // 1. Add/Subtract Days Calculator
 // =========================================================
 export function AddDaysToDateTool() {
-  const [startDate, setStartDate] = useState(getTodayIso);
+  const [startDate, setStartDate] = useState(SSR_DEFAULT_DATE);
   const [operation, setOperation] = useState<'add' | 'sub'>('add');
   const [amountStr, setAmountStr] = useState('30');
   const [unit, setUnit] = useState<'days' | 'weeks' | 'months' | 'years' | 'business'>('days');
+
+  useEffect(() => {
+    setStartDate(getTodayIso());
+  }, []);
 
   const computed = useMemo(() => {
     const start = parseIsoUtc(startDate);
@@ -253,7 +259,11 @@ export function AddDaysToDateTool() {
 // 2. Week Number Calculator
 // =========================================================
 export function WeekNumberCalculatorTool() {
-  const [dateStr, setDateStr] = useState(getTodayIso);
+  const [dateStr, setDateStr] = useState(SSR_DEFAULT_DATE);
+
+  useEffect(() => {
+    setDateStr(getTodayIso());
+  }, []);
 
   const info = useMemo(() => {
     const utc = parseIsoUtc(dateStr);
@@ -1184,7 +1194,7 @@ export function ColorConverterTool() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-semibold text-sm text-[#12345A]">RGB Channels</h3>
+            <h2 className="font-display font-semibold text-sm text-[#12345A]">RGB Channels</h2>
             <code className="font-mono text-xs text-[#09696C]">{rgbCss}</code>
           </div>
           <div className="grid grid-cols-3 gap-3">
@@ -1209,7 +1219,7 @@ export function ColorConverterTool() {
 
         <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-semibold text-sm text-[#12345A]">HSL Channels</h3>
+            <h2 className="font-display font-semibold text-sm text-[#12345A]">HSL Channels</h2>
             <code className="font-mono text-xs text-[#09696C]">{hslCss}</code>
           </div>
           <div className="grid grid-cols-3 gap-3">

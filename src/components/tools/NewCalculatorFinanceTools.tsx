@@ -256,9 +256,9 @@ export function RatioCalculatorTool() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 space-y-4">
-          <h3 className="font-display font-semibold text-base text-[#12345A]">
+          <h2 className="font-display font-semibold text-base text-[#12345A]">
             1. Ratio A : B (Simplify)
-          </h3>
+          </h2>
           <div className="flex items-center gap-3">
             <div className="flex-1 space-y-1">
               <label htmlFor="ratio-a" className="text-xs font-medium text-[#5B708B]">
@@ -299,9 +299,9 @@ export function RatioCalculatorTool() {
 
         <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display font-semibold text-base text-[#12345A]">
+            <h2 className="font-display font-semibold text-base text-[#12345A]">
               2. Proportion A : B = C : D
-            </h3>
+            </h2>
             <div className="inline-flex rounded-lg border border-[#D4E0EE] bg-white p-0.5 text-xs">
               <button
                 type="button"

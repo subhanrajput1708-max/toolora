@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { ClearButton, CopyButton, StatTile } from './ToolSharedUI';
 
@@ -78,9 +78,9 @@ export function PercentageCalculatorTool() {
     <div className="space-y-5">
       {/* Mode 1 */}
       <div className="p-5 rounded-xl border border-[#DCE5F0] bg-[#F8FBFF] space-y-3">
-        <h3 className="font-display text-sm font-semibold text-[#12345A]">
+        <h2 className="font-display text-sm font-semibold text-[#12345A]">
           1. What is X% of Y?
-        </h3>
+        </h2>
         <div className="flex flex-wrap items-center gap-3 text-sm text-[#39506B]">
           <span>What is</span>
           <input
@@ -113,9 +113,9 @@ export function PercentageCalculatorTool() {
 
       {/* Mode 2 */}
       <div className="p-5 rounded-xl border border-[#DCE5F0] bg-[#F8FBFF] space-y-3">
-        <h3 className="font-display text-sm font-semibold text-[#12345A]">
+        <h2 className="font-display text-sm font-semibold text-[#12345A]">
           2. X is what percent of Y?
-        </h3>
+        </h2>
         <div className="flex flex-wrap items-center gap-3 text-sm text-[#39506B]">
           <input
             type="number"
@@ -147,9 +147,9 @@ export function PercentageCalculatorTool() {
 
       {/* Mode 3 */}
       <div className="p-5 rounded-xl border border-[#DCE5F0] bg-[#F8FBFF] space-y-3">
-        <h3 className="font-display text-sm font-semibold text-[#12345A]">
+        <h2 className="font-display text-sm font-semibold text-[#12345A]">
           3. Percentage Increase or Decrease
-        </h3>
+        </h2>
         <div className="flex flex-wrap items-center gap-3 text-sm text-[#39506B]">
           <span>From</span>
           <input
@@ -353,11 +353,16 @@ function getLocalTodayIso(): string {
   return `${y}-${m}-${d}`;
 }
 
+const SSR_DEFAULT_TODAY = '2026-12-04';
+
 // 15. Age Calculator
 export function AgeCalculatorTool() {
-  const todayStr = getLocalTodayIso();
   const [birthDate, setBirthDate] = useState('1998-06-15');
-  const [asOfDate, setAsOfDate] = useState(todayStr);
+  const [asOfDate, setAsOfDate] = useState(SSR_DEFAULT_TODAY);
+
+  useEffect(() => {
+    setAsOfDate(getLocalTodayIso());
+  }, []);
 
   const result = useMemo(() => {
     if (!birthDate || !asOfDate) return null;
@@ -475,7 +480,7 @@ export function AgeCalculatorTool() {
             <ClearButton
               onClick={() => {
                 setBirthDate('1998-06-15');
-                setAsOfDate(todayStr);
+                setAsOfDate(getLocalTodayIso());
               }}
               label="Reset"
             />

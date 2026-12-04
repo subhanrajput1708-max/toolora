@@ -577,8 +577,14 @@ async function startServer() {
       })
     );
 
+    const notFoundPath = path.join(distDir, '404.html');
     app.get('*', (_req: Request, res: Response) => {
-      if (fs.existsSync(indexPath)) {
+      if (fs.existsSync(notFoundPath)) {
+        res.status(404);
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+        res.sendFile(notFoundPath);
+      } else if (fs.existsSync(indexPath)) {
+        res.status(404);
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         res.sendFile(indexPath);
       } else {
