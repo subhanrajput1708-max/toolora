@@ -6,6 +6,7 @@ import {
   computeLocalStats,
   fetchReviewsFromSource,
   formatReviewDate,
+  normalizeOptionalWebsiteUrl,
   readLocalReviews,
   sanitizeClientInput,
   writeLocalReviews,
@@ -45,6 +46,7 @@ export function ReviewsSection({
 
   // Review submission form state
   const [name, setName] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
   const [title, setTitle] = useState('');
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
@@ -119,6 +121,7 @@ export function ReviewsSection({
     }
 
     const cleanName = sanitizeClientInput(name).replace(/\s+/g, ' ');
+    const websiteCheck = normalizeOptionalWebsiteUrl(websiteUrl);
     const cleanTitle = sanitizeClientInput(title).replace(/\s+/g, ' ');
     const cleanComment = sanitizeClientInput(comment);
 
@@ -128,6 +131,10 @@ export function ReviewsSection({
     }
     if (/https?:\/\/|www\.|@/i.test(cleanName)) {
       setFormError('Please enter a display name without URLs or email addresses.');
+      return;
+    }
+    if (!websiteCheck.valid) {
+      setFormError(websiteCheck.error || 'Please enter a valid optional website URL.');
       return;
     }
     if (cleanTitle.length < 3 || cleanTitle.length > 100) {
@@ -181,6 +188,7 @@ export function ReviewsSection({
             ? crypto.randomUUID()
             : `rev-${Date.now()}`,
         name: cleanName,
+        ...(websiteCheck.value ? { websiteUrl: websiteCheck.value } : {}),
         title: cleanTitle,
         rating,
         comment: cleanComment,
@@ -197,6 +205,7 @@ export function ReviewsSection({
       setReviews(scoped.filter((r) => (r.status ?? 'approved') === 'approved'));
       setStats(computeLocalStats(scoped));
       setName('');
+      setWebsiteUrl('');
       setTitle('');
       setRating(0);
       setComment('');
@@ -212,12 +221,13 @@ export function ReviewsSection({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: cleanName,
+          ...(websiteCheck.value ? { websiteUrl: websiteCheck.value } : {}),
           title: cleanTitle,
           rating,
           comment: cleanComment,
           ...(toolSlug ? { toolSlug } : {}),
           ...(toolName ? { toolName } : {}),
-          website: honeypot,
+          hpConfirm: honeypot,
           formOpenedAt: formOpenedAtRef.current,
         }),
       });
@@ -234,6 +244,7 @@ export function ReviewsSection({
       lastSubmittedAtRef.current = Date.now();
       await loadReviews();
       setName('');
+      setWebsiteUrl('');
       setTitle('');
       setRating(0);
       setComment('');
@@ -358,12 +369,13 @@ export function ReviewsSection({
 
             {/* Honeypot field for spam bots */}
             <div className="sr-only" aria-hidden="true">
-              <label htmlFor={`review-website-${toolSlug ?? 'page'}`}>Website</label>
+              <label htmlFor={`review-hp-${toolSlug ?? 'page'}`}>Leave this field empty</label>
               <input
-                id={`review-website-${toolSlug ?? 'page'}`}
+                id={`review-hp-${toolSlug ?? 'page'}`}
+                name="hp_confirm"
                 type="text"
                 tabIndex={-1}
-                autoComplete="off"
+                autoComplete="new-password"
                 value={honeypot}
                 onChange={(e) => setHoneypot(e.target.value)}
               />
@@ -385,6 +397,24 @@ export function ReviewsSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name or nickname"
+                className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#506580] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor={`review-website-url-${toolSlug ?? 'page'}`}
+                className="block text-sm font-medium text-[#12345A] mb-1.5"
+              >
+                Website <span className="text-xs font-normal text-[#5B708B]">(Optional)</span>
+              </label>
+              <input
+                id={`review-website-url-${toolSlug ?? 'page'}`}
+                type="url"
+                maxLength={160}
+                value={websiteUrl}
+                onChange={(e) => setWebsiteUrl(e.target.value)}
+                placeholder="https://example.com"
                 className="w-full h-11 px-3.5 rounded-lg border border-[#D4E0EE] bg-[#FAFBFD] text-sm text-[#10243E] placeholder:text-[#506580] focus:bg-white focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/30"
               />
             </div>
@@ -576,6 +606,21 @@ export function ReviewsSection({
                         <span className="font-display font-semibold text-[#12345A]">
                           {item.name}
                         </span>
+                        {item.websiteUrl && /^https?:\/\//i.test(item.websiteUrl) && (
+                          <>
+                            <span aria-hidden="true" className="text-[#506580]">
+                              ·
+                            </span>
+                            <a
+                              href={item.websiteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow ugc"
+                              className="text-xs font-medium text-[#09696C] hover:text-[#12345A] underline underline-offset-2 truncate max-w-[180px]"
+                            >
+                              {item.websiteUrl.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/\/$/, '')}
+                            </a>
+                          </>
+                        )}
                         <span aria-hidden="true" className="text-[#506580]">
                           ·
                         </span>

@@ -21,6 +21,7 @@ export type ReviewStatus = 'approved' | 'hidden' | 'pending';
 export interface StoredReview {
   id: string;
   name: string;
+  websiteUrl?: string;
   title?: string;
   rating: number;
   comment: string;
@@ -219,6 +220,7 @@ function toPublicReview(review: StoredReview, includeStatus = false) {
   return {
     id: review.id,
     name: review.name,
+    ...(review.websiteUrl ? { websiteUrl: review.websiteUrl } : {}),
     ...(review.title ? { title: review.title } : {}),
     rating: review.rating,
     comment: review.comment,
@@ -281,7 +283,10 @@ async function startServer() {
     }
 
     // Honeypot check to silently drop automated bots
-    if (typeof body.website === 'string' && body.website.trim().length > 0) {
+    if (
+      (typeof body.hpConfirm === 'string' && body.hpConfirm.trim().length > 0) ||
+      (typeof body.website === 'string' && body.website.trim().length > 0)
+    ) {
       res.status(400).json({ ok: false, error: 'Unable to process submission.' });
       return;
     }
@@ -307,13 +312,40 @@ async function startServer() {
     }
 
     const rawName = typeof body.name === 'string' ? body.name : '';
+    const rawWebsiteUrl = typeof body.websiteUrl === 'string' ? body.websiteUrl : '';
     const rawTitle = typeof body.title === 'string' ? body.title : '';
     const rawComment = typeof body.comment === 'string' ? body.comment : '';
     const rawRating = Number(body.rating);
 
     const name = sanitizePlainText(rawName).replace(/\n+/g, ' ');
+    const websiteRawClean = sanitizePlainText(rawWebsiteUrl).replace(/\s+/g, '');
     const title = sanitizePlainText(rawTitle).replace(/\n+/g, ' ');
     const comment = sanitizePlainText(rawComment).replace(/\n{3,}/g, '\n\n');
+
+    let validatedWebsiteUrl: string | undefined;
+    if (websiteRawClean) {
+      if (websiteRawClean.length > 160) {
+        res.status(400).json({ ok: false, error: 'Website URL must be 160 characters or fewer.' });
+        return;
+      }
+      const withScheme = /^https?:\/\//i.test(websiteRawClean)
+        ? websiteRawClean
+        : `https://${websiteRawClean}`;
+      try {
+        const parsed = new URL(withScheme);
+        if (
+          (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') ||
+          !parsed.hostname.includes('.')
+        ) {
+          res.status(400).json({ ok: false, error: 'Please enter a valid optional website URL.' });
+          return;
+        }
+        validatedWebsiteUrl = parsed.toString();
+      } catch {
+        res.status(400).json({ ok: false, error: 'Please enter a valid optional website URL.' });
+        return;
+      }
+    }
 
     if (name.length < 2 || name.length > 60) {
       res.status(400).json({ ok: false, error: 'Name must be between 2 and 60 characters.' });
@@ -387,6 +419,7 @@ async function startServer() {
     const created: StoredReview = {
       id: crypto.randomUUID(),
       name,
+      ...(validatedWebsiteUrl ? { websiteUrl: validatedWebsiteUrl } : {}),
       title,
       rating: rawRating,
       comment,

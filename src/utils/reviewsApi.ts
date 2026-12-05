@@ -3,6 +3,7 @@ export type ReviewStatus = 'approved' | 'hidden' | 'pending';
 export interface ReviewItem {
   id: string;
   name: string;
+  websiteUrl?: string;
   title?: string;
   rating: number;
   comment: string;
@@ -35,6 +36,28 @@ export function sanitizeClientInput(raw: string): string {
     .trim();
 }
 
+export function normalizeOptionalWebsiteUrl(raw: string): {
+  valid: boolean;
+  value?: string;
+  error?: string;
+} {
+  const cleaned = sanitizeClientInput(raw).replace(/\s+/g, '');
+  if (!cleaned) return { valid: true };
+  if (cleaned.length > 160) {
+    return { valid: false, error: 'Website URL must be 160 characters or fewer.' };
+  }
+  const withScheme = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+  try {
+    const parsed = new URL(withScheme);
+    if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || !parsed.hostname.includes('.')) {
+      return { valid: false, error: 'Enter a valid website URL starting with https:// or http://.' };
+    }
+    return { valid: true, value: parsed.toString() };
+  } catch {
+    return { valid: false, error: 'Enter a valid website URL (for example, https://example.com).' };
+  }
+}
+
 export function computeLocalStats(items: ReviewItem[]): ReviewStats {
   const approved = items.filter((r) => (r.status ?? 'approved') === 'approved');
   const distribution: Record<1 | 2 | 3 | 4 | 5, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
@@ -64,6 +87,7 @@ export function readLocalReviews(): ReviewItem[] {
           r !== null &&
           typeof r.id === 'string' &&
           typeof r.name === 'string' &&
+          (typeof r.websiteUrl === 'undefined' || typeof r.websiteUrl === 'string') &&
           (typeof r.title === 'undefined' || typeof r.title === 'string') &&
           typeof r.rating === 'number' &&
           typeof r.comment === 'string' &&

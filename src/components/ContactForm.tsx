@@ -197,12 +197,13 @@ export function ContactForm({
     >
       {/* Honeypot anti-spam trap */}
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="contact-website">Website</label>
+        <label htmlFor="contact-hp-confirm">Leave this field empty</label>
         <input
-          id="contact-website"
+          id="contact-hp-confirm"
+          name="hp_confirm"
           type="text"
           tabIndex={-1}
-          autoComplete="off"
+          autoComplete="new-password"
           value={honeypot}
           onChange={(e) => setHoneypot(e.target.value)}
         />

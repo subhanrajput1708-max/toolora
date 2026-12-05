@@ -326,6 +326,47 @@ const NAMED_ENCODE_MAP: Record<string, string> = {
   ' ': '&nbsp;',
 };
 
+const NAMED_DECODE_MAP: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  copy: '©',
+  reg: '®',
+  trade: '™',
+  euro: '€',
+  pound: '£',
+  yen: '¥',
+  mdash: '—',
+  ndash: '–',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  hellip: '…',
+};
+
+function decodeHtmlEntities(raw: string): string {
+  return raw.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, token: string) => {
+    const lower = token.toLowerCase();
+    if (lower.startsWith('#x')) {
+      const code = Number.parseInt(lower.slice(2), 16);
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff
+        ? String.fromCodePoint(code)
+        : match;
+    }
+    if (lower.startsWith('#')) {
+      const code = Number.parseInt(lower.slice(1), 10);
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff
+        ? String.fromCodePoint(code)
+        : match;
+    }
+    return NAMED_DECODE_MAP[lower] ?? match;
+  });
+}
+
 export function HtmlEntityConverterTool() {
   const [input, setInput] = useState('<div class="card">TooloraHub & Tools © 2026</div>');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
@@ -339,10 +380,7 @@ export function HtmlEntityConverterTool() {
         return NAMED_ENCODE_MAP[ch] ?? ch;
       });
     }
-    if (typeof document === 'undefined') return input;
-    const textarea = document.createElement('textarea');
-    textarea.innerHTML = input;
-    return textarea.value;
+    return decodeHtmlEntities(input);
   }, [input, mode, encodeSpaces]);
 
   return (
