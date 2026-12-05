@@ -260,6 +260,12 @@ async function main() {
     fs.copyFileSync(cnameSrc, cnameDest);
   }
 
+  const adsSrc = path.join(rootDir, 'ads.txt');
+  const adsDest = path.join(distDir, 'ads.txt');
+  if (fs.existsSync(adsSrc)) {
+    fs.copyFileSync(adsSrc, adsDest);
+  }
+
   const nojekyllDest = path.join(distDir, '.nojekyll');
   if (!fs.existsSync(nojekyllDest)) {
     fs.writeFileSync(nojekyllDest, '', 'utf-8');
