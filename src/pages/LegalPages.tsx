@@ -6,64 +6,6 @@ import { ALL_TOOLS, TOOL_CATEGORIES } from '../data/tools';
 import { usePageMeta } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 
-function LegalSiteToolsOverview({ currentPath }: { currentPath: string }) {
-  const legalLinks = [
-    { label: 'Privacy Policy', to: '/privacy-policy/' },
-    { label: 'Terms & Conditions', to: '/terms-and-conditions/' },
-    { label: 'Disclaimer', to: '/disclaimer/' },
-    { label: 'Reviews & Ratings', to: '/reviews/' },
-    { label: 'HTML Sitemap', to: '/sitemap/' },
-    { label: 'About Us', to: '/about/' },
-    { label: 'Contact Us', to: '/contact/' },
-  ];
-
-  return (
-    <aside
-      aria-label="TooloraHub site and tools summary"
-      className="pt-6 border-t border-[#E6EEF7] space-y-4"
-    >
-      <div className="rounded-xl border border-[#DCE5F0] bg-[#FAFBFD] p-5 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 className="font-display font-semibold text-base text-[#12345A]">
-            TooloraHub Platform &amp; Tools Scope ({ALL_TOOLS.length} Utilities)
-          </h2>
-          <span className="text-xs font-medium text-[#09696C]">
-            {SITE_CONFIG.domain} · {SITE_CONFIG.developer.name}
-          </span>
-        </div>
-        <p className="text-xs sm:text-sm text-[#4B617D] leading-relaxed">
-          All legal policies on this page apply to {SITE_CONFIG.name} ({SITE_CONFIG.domain}), its locally executed <strong>Toolora Assistant</strong> guide, and all {ALL_TOOLS.length} browser utilities across {TOOL_CATEGORIES.length} categories:
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {TOOL_CATEGORIES.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/tools/?category=${cat.id}`}
-              className="px-2.5 py-1 rounded-md border border-[#DCE5F0] bg-white text-xs font-medium text-[#12345A] hover:border-[#16C6C9] transition-colors"
-            >
-              {cat.shortName} ({cat.toolCount})
-            </Link>
-          ))}
-        </div>
-        <div className="pt-2 border-t border-[#E6EEF7] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
-          <span className="font-semibold text-[#12345A]">Related Pages:</span>
-          {legalLinks
-            .filter((item) => item.to !== currentPath)
-            .map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="text-[#39506B] hover:text-[#09696C] underline underline-offset-2"
-              >
-                {item.label}
-              </Link>
-            ))}
-        </div>
-      </div>
-    </aside>
-  );
-}
-
 export function PrivacyPolicyPage() {
   usePageMeta({
     title: 'Privacy Policy | TooloraHub',
@@ -216,8 +158,6 @@ export function PrivacyPolicyPage() {
             .
           </p>
         </section>
-
-        <LegalSiteToolsOverview currentPath="/privacy-policy/" />
       </article>
     </div>
   );
@@ -345,18 +285,27 @@ export function TermsPage() {
             11. Changes to Terms &amp; Contact Details
           </h2>
           <p>
-            We may update these Terms &amp; Conditions periodically as the platform evolves. Continued use of the site after changes are posted constitutes acceptance of the revised terms. Questions may be directed to{' '}
+            We may update these Terms &amp; Conditions periodically as the platform evolves. Continued use of the site after changes are posted constitutes acceptance of the revised terms. If you have any questions about these Terms &amp; Conditions, contact developer {SITE_CONFIG.developer.name} at{' '}
             <a
               href={`mailto:${SITE_CONFIG.developer.email}`}
               className="text-[#12345A] font-medium underline underline-offset-2"
             >
               {SITE_CONFIG.developer.email}
-            </a>{' '}
-            or {SITE_CONFIG.developer.phoneDisplay}.
+            </a>
+            , by phone at{' '}
+            <a
+              href={SITE_CONFIG.developer.phoneHref}
+              className="text-[#12345A] font-medium underline underline-offset-2 tabular-nums"
+            >
+              {SITE_CONFIG.developer.phoneDisplay}
+            </a>
+            , or via the{' '}
+            <Link to="/contact/" className="text-[#12345A] font-medium underline underline-offset-2">
+              Contact Us
+            </Link>{' '}
+            page.
           </p>
         </section>
-
-        <LegalSiteToolsOverview currentPath="/terms-and-conditions/" />
       </article>
     </div>
   );
@@ -366,7 +315,7 @@ export function DisclaimerPage() {
   usePageMeta({
     title: 'Disclaimer | TooloraHub',
     description:
-      'Read the TooloraHub Disclaimer regarding informational use, calculator and tool guide limitations, verification responsibility, and external references.',
+      'Read the TooloraHub Disclaimer covering informational use, financial and BMI calculator limitations, general tool accuracy, third-party links, and advertising disclosures.',
     path: '/disclaimer/',
   });
 
@@ -379,44 +328,47 @@ export function DisclaimerPage() {
           <p className="mt-2 text-sm text-[#5B708B]">
             Effective Date: November 2026 · {SITE_CONFIG.domain}
           </p>
-          <p className="mt-3 text-sm sm:text-base text-[#39506B] leading-relaxed">
-            This Disclaimer applies to {SITE_CONFIG.name} ({SITE_CONFIG.domain}), its {ALL_TOOLS.length} free browser utilities across {TOOL_CATEGORIES.length} tool categories, and the locally running Toolora Assistant guide maintained by {SITE_CONFIG.developer.name}.
-          </p>
         </div>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            1. General Informational Purpose
+            1. General Informational Purpose &amp; No Professional Advice
           </h2>
           <p>
-            All utilities, text processors, calculators, converters, tool documentation, and Toolora Assistant guide entries published on TooloraHub are provided strictly for general informational, educational, and everyday productivity purposes.
+            All utilities, text processors, calculators, converters, tool documentation, and Toolora Assistant entries published on {SITE_CONFIG.name} ({SITE_CONFIG.domain}) are provided strictly for general informational, educational, and everyday productivity purposes. Nothing on this website constitutes legal, financial, tax, accounting, medical, or certified engineering advice.
           </p>
         </section>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            2. Tool Results &amp; Accuracy Limitations
+            2. Calculator, Health, Text &amp; Developer Tool Accuracy Limitations
           </h2>
           <p>
-            While each tool is carefully tested, automated text tools and client-side formulas operate within practical boundaries. For example, word and sentence counters rely on punctuation and whitespace rules that may count hyphenated terms or abbreviations differently than a specific academic style manual or word processor.
-          </p>
-        </section>
-
-        <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
-          <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            3. Calculator, Generator &amp; Developer Tool Limitations
-          </h2>
-          <p>
-            Our calculators, converters, generators, and developer tools apply standard client-side logic and browser calendar dates within practical constraints:
+            All {ALL_TOOLS.length} utilities execute client-side using standard JavaScript formulas and algorithms within practical edge-case boundaries:
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
-            <li>Financial estimates (Loan EMI, Compound Interest, Profit Margin, Discount, and Tip) apply standard mathematical formulas and do not account for lender fees, taxes, compounding policy variations, or personalized financial advice.</li>
-            <li>The BMI Calculator provides general informational Body Mass Index ranges and is not medical advice or a diagnostic measure of body composition or health.</li>
-            <li>Date and age calculations depend on the local date configured on your device and treat weekdays as Monday through Friday without accounting for country-specific public holidays.</li>
-            <li>Unit, length, weight, temperature, and data storage conversions apply standard conversion constants and should not replace certified laboratory, legal, or engineering instruments.</li>
-            <li>Security, generator, and developer utilities (such as Password Generator, JSON Formatter &amp; Validator, URL Encoder/Decoder, HTML Entity Converter, Gradient Generator, and QR Code Generator) run locally in your browser; always store sensitive credentials safely and validate code or scannable QR prints before production release.</li>
-            <li>Toolora Assistant provides local tool recommendations from TooloraHub&apos;s catalog; always open and verify results inside the dedicated utility or an authoritative reference.</li>
+            <li>
+              <strong>Financial Calculators:</strong> Loan EMI, Compound Interest, Profit Margin, Discount, Fuel Trip Cost, and Tip calculations provide mathematical estimates only and do not reflect lender fees, taxes, compounding policy variations, or personalized financial advice.
+            </li>
+            <li>
+              <strong>BMI &amp; Health Calculations:</strong> The BMI Calculator uses standard weight-to-height Body Mass Index formulas for general reference only; it is not medical advice, body-composition analysis, or a clinical diagnosis. Consult a qualified healthcare professional for medical guidance.
+            </li>
+            <li>
+              <strong>Text, Date &amp; Unit Utilities:</strong> Word, character, and sentence counters rely on whitespace and punctuation rules that may treat abbreviations or hyphens differently from specific style guides. Date calculations rely on your device&apos;s local clock and treat weekdays as Monday through Friday without accounting for regional public holidays. Unit and data conversions use standard conversion constants rather than certified laboratory or legal tolerances.
+            </li>
+            <li>
+              <strong>Generators &amp; Developer Utilities:</strong> Password Generator, JSON Formatter &amp; Validator, URL Encoder/Decoder, HTML Entity Converter, Gradient Generator, QR Code Generator, and Toolora Assistant run in your browser tab; always store generated credentials securely and test code snippets or scannable QR prints before production release.
+            </li>
           </ul>
+        </section>
+
+        <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
+          <h2 className="font-display font-semibold text-lg text-[#12345A]">
+            3. User Responsibility for Verifying Results
+          </h2>
+          <p>
+            Before relying on any figure or generated output from TooloraHub in financial agreements, invoices, official forms, printed QR materials, production code, or academic submissions, you are solely responsible for reviewing and independently verifying the results.
+          </p>
         </section>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
@@ -424,54 +376,54 @@ export function DisclaimerPage() {
             4. User Reviews &amp; Community Ratings
           </h2>
           <p>
-            Approved visitor reviews and star ratings displayed on TooloraHub reflect the personal opinions of individual visitors rather than verified endorsements or guarantees by {SITE_CONFIG.developer.name} or TooloraHub. TooloraHub never displays fake, sample, or illustrative ratings—only genuine visitor submissions are counted in review totals and rating averages.
+            Approved visitor reviews and star ratings reflect the personal opinions of individual visitors rather than verified claims or guarantees by {SITE_CONFIG.developer.name} or TooloraHub. TooloraHub displays only genuine visitor submissions and never publishes synthetic, sample, or illustrative ratings.
           </p>
         </section>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            5. User Responsibility for Verifying Results
+            5. Third-Party Links &amp; Advertising Disclosure
           </h2>
           <p>
-            Before using any output from TooloraHub in financial invoices, official forms, printed QR signage, production web code, or academic submissions, you are responsible for reviewing and verifying the final figures or generated text yourself.
+            TooloraHub is not responsible for the content, accuracy, or privacy practices of external websites referenced by visitors or linked outside {SITE_CONFIG.domain}. TooloraHub does not publish paid sponsored tool reviews; if third-party display advertising (such as Google AdSense) runs to help fund free utility hosting, any advertisements are served by third-party ad networks and do not represent tool endorsements.
           </p>
         </section>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            6. No Professional Advice &amp; No Guarantees
+            6. Website Availability &amp; No Warranties
           </h2>
           <p>
-            TooloraHub is an independent collection of software utilities. Nothing on this website constitutes legal, financial, accounting, tax, medical, or certified engineering advice, and we make no warranties or guarantees regarding uninterrupted availability or suitability for high-stakes compliance tasks.
+            All tools and documentation are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind regarding uninterrupted uptime or suitability for high-stakes compliance tasks.
           </p>
         </section>
 
         <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
           <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            7. Third-Party Links &amp; Advertising Disclosure
+            7. Contact Information
           </h2>
           <p>
-            TooloraHub does not endorse or control third-party websites linked or referenced from external URLs you inspect with our tools. Currently, TooloraHub does not carry paid sponsored reviews or active third-party display ads; if advertising is added in the future to sustain free access, any sponsored or advertising placements will be clearly labeled.
-          </p>
-        </section>
-
-        <section className="space-y-2.5 text-sm sm:text-base text-[#39506B] leading-relaxed">
-          <h2 className="font-display font-semibold text-lg text-[#12345A]">
-            8. Contact Information
-          </h2>
-          <p>
-            If you spot a formula issue or have questions about this Disclaimer, please contact {SITE_CONFIG.developer.name} at{' '}
+            If you spot a formula discrepancy or have questions about this Disclaimer, contact developer {SITE_CONFIG.developer.name} at{' '}
             <a
               href={`mailto:${SITE_CONFIG.developer.email}`}
               className="text-[#12345A] font-medium underline underline-offset-2"
             >
               {SITE_CONFIG.developer.email}
-            </a>{' '}
-            or {SITE_CONFIG.developer.phoneDisplay}.
+            </a>
+            , call{' '}
+            <a
+              href={SITE_CONFIG.developer.phoneHref}
+              className="text-[#12345A] font-medium underline underline-offset-2 tabular-nums"
+            >
+              {SITE_CONFIG.developer.phoneDisplay}
+            </a>
+            , or send a note via our{' '}
+            <Link to="/contact/" className="text-[#12345A] font-medium underline underline-offset-2">
+              Contact Us
+            </Link>{' '}
+            page.
           </p>
         </section>
-
-        <LegalSiteToolsOverview currentPath="/disclaimer/" />
       </article>
     </div>
   );
