@@ -109,7 +109,6 @@ export function Header() {
               width={32}
               height={32}
               className="w-8 h-8 rounded-lg object-contain bg-white border border-[#E6EEF7] dark:border-[#2D4D76] p-0.5 shrink-0 qr-quiet-zone"
-              referrerPolicy="no-referrer"
             />
             <span className="font-display font-bold text-lg tracking-tight text-[#12345A] dark:text-[#F1F5F9] whitespace-nowrap">
               {SITE_CONFIG.name}
@@ -170,7 +169,7 @@ export function Header() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search tools"
-              className="inline-flex items-center gap-2 h-10 px-3 sm:px-3.5 rounded-lg border border-[#D4E0EE] dark:border-[#28456A] bg-[#F8FBFF] dark:bg-[#162C46] text-sm font-medium text-[#12345A] dark:text-[#F1F5F9] hover:border-[#09696C] dark:hover:border-[#2DD4BF] hover:bg-white dark:hover:bg-[#1F3B5E] transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 h-11 sm:h-10 px-3.5 rounded-lg border border-[#D4E0EE] dark:border-[#28456A] bg-[#F8FBFF] dark:bg-[#162C46] text-sm font-medium text-[#12345A] dark:text-[#F1F5F9] hover:border-[#09696C] dark:hover:border-[#2DD4BF] hover:bg-white dark:hover:bg-[#1F3B5E] transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               <Search className="w-4 h-4 text-[#09696C] dark:text-[#5EEAD4]" aria-hidden="true" />
               <span className="hidden lg:inline">Search Tools</span>
@@ -181,7 +180,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#D4E0EE] dark:border-[#28456A] bg-white dark:bg-[#162C46] text-[#12345A] dark:text-[#F1F5F9] hover:bg-[#F5F8FC] dark:hover:bg-[#1F3B5E] transition-colors"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#D4E0EE] dark:border-[#28456A] bg-white dark:bg-[#162C46] text-[#12345A] dark:text-[#F1F5F9] hover:bg-[#F5F8FC] dark:hover:bg-[#1F3B5E] transition-colors"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -232,7 +231,7 @@ export function Header() {
                       onClick={() => setMode(value)}
                       aria-label={label}
                       aria-pressed={active}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                      className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                         active
                           ? 'bg-[#12345A] dark:bg-[#2DD4BF] text-white dark:text-[#0B1726] border-[#12345A] dark:border-[#2DD4BF]'
                           : 'bg-[#F8FBFF] dark:bg-[#162C46] text-[#39506B] dark:text-[#CBD5E1] border-[#DCE5F0] dark:border-[#28456A]'
@@ -274,13 +273,13 @@ export function Header() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Search ${ALL_TOOLS.length} tools — word counter, EMI, JSON, password...`}
                 aria-label="Search tools"
-                className="w-full text-sm sm:text-base text-[#10243E] dark:text-[#F1F5F9] placeholder:text-[#506580] dark:placeholder:text-[#9EB3CC] bg-transparent focus:outline-none"
+                className="w-full text-base sm:text-sm text-[#10243E] dark:text-[#F1F5F9] placeholder:text-[#506580] dark:placeholder:text-[#9EB3CC] bg-transparent focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
-                className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-[#4B617D] dark:text-[#B9CCE2] hover:bg-[#F5F8FC] dark:hover:bg-[#1A3352] hover:text-[#12345A] dark:hover:text-white"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-lg text-[#4B617D] dark:text-[#B9CCE2] hover:bg-[#F5F8FC] dark:hover:bg-[#1A3352] hover:text-[#12345A] dark:hover:text-white"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>

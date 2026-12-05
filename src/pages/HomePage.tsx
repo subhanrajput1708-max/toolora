@@ -101,20 +101,20 @@ export function HomePage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Search ${ALL_TOOLS.length} tools — percentage, EMI, word counter, JSON...`}
                 aria-label="Search all tools"
-                className="w-full h-10 px-3 bg-transparent text-sm text-[#10243E] placeholder:text-[#506580] focus:outline-none"
+                className="w-full h-11 sm:h-10 px-3 bg-transparent text-base sm:text-sm text-[#10243E] placeholder:text-[#506580] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="px-2 text-xs font-medium text-[#5B708B] hover:text-[#12345A]"
+                  className="px-2.5 py-2 text-xs font-medium text-[#5B708B] hover:text-[#12345A]"
                 >
                   Clear
                 </button>
               )}
               <button
                 type="submit"
-                className="h-10 px-4 sm:px-5 rounded-lg bg-[#12345A] text-white text-xs sm:text-sm font-semibold hover:bg-[#1A4678] transition-colors whitespace-nowrap shrink-0"
+                className="h-11 sm:h-10 px-4 sm:px-5 rounded-lg bg-[#12345A] text-white text-xs sm:text-sm font-semibold hover:bg-[#1A4678] transition-colors whitespace-nowrap shrink-0"
               >
                 Find Tool
               </button>
@@ -198,7 +198,7 @@ export function HomePage() {
             type="button"
             aria-pressed={selectedCategory === 'all'}
             onClick={() => setSelectedCategory('all')}
-            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
               selectedCategory === 'all'
                 ? 'bg-[#12345A] text-white'
                 : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
@@ -212,7 +212,7 @@ export function HomePage() {
               type="button"
               aria-pressed={selectedCategory === cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                 selectedCategory === cat.id
                   ? 'bg-[#12345A] text-white'
                   : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'

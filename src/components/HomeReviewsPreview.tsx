@@ -4,19 +4,21 @@ import { ArrowRight, MessageSquarePlus } from 'lucide-react';
 import {
   fetchReviewsFromSource,
   formatReviewDate,
+  isStaticHostingEnvironment,
   type ReviewItem,
   type ReviewStats,
 } from '../utils/reviewsApi';
 import { StarRow } from './StarRow';
 
 export function HomeReviewsPreview() {
+  const staticHost = isStaticHostingEnvironment();
   const [recentReviews, setRecentReviews] = useState<ReviewItem[]>([]);
   const [stats, setStats] = useState<ReviewStats>({
     totalCount: 0,
     averageRating: 0,
     distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
   });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!staticHost);
 
   useEffect(() => {
     let active = true;

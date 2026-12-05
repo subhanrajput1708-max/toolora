@@ -249,6 +249,7 @@ export function ContactForm({
           <input
             id="contact-full-name"
             type="text"
+            autoComplete="name"
             maxLength={80}
             value={fullName}
             onChange={(e) => {
@@ -258,7 +259,7 @@ export function ContactForm({
             placeholder="Your full name"
             required
             aria-invalid={Boolean(errors.fullName)}
-            className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+            className={`w-full h-11 px-3.5 rounded-lg border text-base sm:text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
               errors.fullName ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
             }`}
           />
@@ -274,6 +275,8 @@ export function ContactForm({
           <input
             id="contact-email"
             type="email"
+            inputMode="email"
+            autoComplete="email"
             maxLength={120}
             value={email}
             onChange={(e) => {
@@ -283,7 +286,7 @@ export function ContactForm({
             placeholder="you@example.com"
             required
             aria-invalid={Boolean(errors.email)}
-            className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+            className={`w-full h-11 px-3.5 rounded-lg border text-base sm:text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
               errors.email ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
             }`}
           />
@@ -312,7 +315,7 @@ export function ContactForm({
           placeholder={activeInquiry.subjectHint}
           required
           aria-invalid={Boolean(errors.subject)}
-          className={`w-full h-11 px-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+          className={`w-full h-11 px-3.5 rounded-lg border text-base sm:text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
             errors.subject ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
           }`}
         />
@@ -340,7 +343,7 @@ export function ContactForm({
           placeholder={activeInquiry.messageHint}
           required
           aria-invalid={Boolean(errors.message)}
-          className={`w-full p-3.5 rounded-lg border text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
+          className={`w-full p-3.5 rounded-lg border text-base sm:text-sm text-[#10243E] placeholder:text-[#506580] bg-[#FAFBFD] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16C6C9]/40 ${
             errors.message ? 'border-[#B42318]' : 'border-[#D4E0EE] focus:border-[#16C6C9]'
           }`}
         />

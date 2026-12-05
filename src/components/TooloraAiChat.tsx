@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -23,15 +23,25 @@ import { useAiChat } from '../context/AiChatContext';
 import { searchToolHelpEntries } from '../utils/assistantEngine';
 import { ToolIcon } from './ToolIcon';
 
-export function TooloraAiChat() {
-  const { isOpen, openChat, toggleChat, closeChat, queuedPrompt, clearQueuedPrompt } = useAiChat();
+export function TooloraAiChat({
+  returnFocusRef,
+}: {
+  returnFocusRef?: RefObject<HTMLButtonElement | null>;
+}) {
+  const {
+    isOpen,
+    isMinimized,
+    setIsMinimized,
+    openChat,
+    closeChat,
+    queuedPrompt,
+    clearQueuedPrompt,
+  } = useAiChat();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | ToolCategoryId>('all');
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
-  const [isMinimized, setIsMinimized] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,12 +57,12 @@ export function TooloraAiChat() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
         closeChat();
-        triggerRef.current?.focus();
+        returnFocusRef?.current?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, closeChat]);
+  }, [isOpen, closeChat, returnFocusRef]);
 
   useEffect(() => {
     if (!isOpen || !queuedPrompt) return;
@@ -147,7 +157,7 @@ export function TooloraAiChat() {
               onClick={() => {
                 setIsMinimized(false);
                 closeChat();
-                triggerRef.current?.focus();
+                returnFocusRef?.current?.focus();
               }}
               aria-label={`Close ${TOOLORA_ASSISTANT_NAME}`}
               title="Close tool guide"
@@ -195,7 +205,7 @@ export function TooloraAiChat() {
                 type="button"
                 onClick={() => {
                   closeChat();
-                  triggerRef.current?.focus();
+                  returnFocusRef?.current?.focus();
                 }}
                 aria-label={`Close ${TOOLORA_ASSISTANT_NAME}`}
                 title="Close tool guide"
@@ -546,35 +556,6 @@ export function TooloraAiChat() {
           </div>
         </section>
       )}
-
-      {/* Floating Tool Help Trigger */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => {
-          if (isOpen && isMinimized) {
-            setIsMinimized(false);
-          } else {
-            toggleChat();
-          }
-        }}
-        aria-expanded={isOpen && !isMinimized}
-        aria-label={
-          isOpen && !isMinimized ? `Close ${TOOLORA_ASSISTANT_NAME}` : `Open ${TOOLORA_ASSISTANT_NAME}`
-        }
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 h-12 px-4 rounded-full bg-[#12345A] text-white border border-[#244E7E] shadow-lg hover:bg-[#1A4678] hover:border-[#16C6C9] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16C6C9]"
-      >
-        <span className="w-7 h-7 rounded-full bg-[#16C6C9]/20 text-[#16C6C9] inline-flex items-center justify-center shrink-0">
-          {isOpen && !isMinimized ? (
-            <X className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <BookOpen className="w-4 h-4" aria-hidden="true" />
-          )}
-        </span>
-        <span className="font-display font-semibold text-sm whitespace-nowrap">
-          {isOpen && !isMinimized ? 'Close Tool Guide' : 'Toolora Help'}
-        </span>
-      </button>
     </>
   );
 }

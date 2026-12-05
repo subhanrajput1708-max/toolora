@@ -23,6 +23,9 @@
     color: #10243E;
     scroll-behavior: smooth;
     color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   html.dark {
@@ -33,6 +36,15 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+  }
+
+  button,
+  a[href],
+  input,
+  select,
+  textarea,
+  summary {
+    touch-action: manipulation;
   }
 
   button:not(:disabled),
@@ -219,6 +231,11 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 @media (prefers-reduced-motion: reduce) {

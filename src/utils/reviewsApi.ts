@@ -127,8 +127,13 @@ export interface ReviewsFetchResult {
 export function isStaticHostingEnvironment(): boolean {
   if (import.meta.env.VITE_STATIC_HOST === 'true') return true;
   if (typeof window !== 'undefined') {
-    const host = window.location.hostname;
-    if (host.endsWith('github.io') || window.location.protocol === 'file:') {
+    const host = window.location.hostname.toLowerCase();
+    if (
+      host.endsWith('github.io') ||
+      host === 'www.toolorhub.online' ||
+      host === 'toolorhub.online' ||
+      window.location.protocol === 'file:'
+    ) {
       return true;
     }
   }

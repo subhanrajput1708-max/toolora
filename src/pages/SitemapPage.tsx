@@ -257,7 +257,7 @@ export function SitemapPage() {
               <section
                 key={category.id}
                 id={`sitemap-cat-${category.id}`}
-                className="bg-white rounded-2xl border border-[#DCE5F0] p-6"
+                className="cv-auto bg-white rounded-2xl border border-[#DCE5F0] p-6"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E6EEF7]">
                   <div className="flex items-center gap-3">

@@ -8,7 +8,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0E2846] dark:bg-[#07111E] text-[#DCE6F2] border-t border-[#1A3B62] dark:border-[#1E3554]">
+    <footer className="cv-auto bg-[#0E2846] dark:bg-[#07111E] text-[#DCE6F2] border-t border-[#1A3B62] dark:border-[#1E3554]">
       <h2 className="sr-only">Site Footer Navigation &amp; Contact Information</h2>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
@@ -20,8 +20,9 @@ export function Footer() {
                 alt="TooloraHub logo"
                 width={32}
                 height={32}
+                loading="lazy"
+                decoding="async"
                 className="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shrink-0 qr-quiet-zone"
-                referrerPolicy="no-referrer"
               />
               <span className="font-display font-bold text-lg text-white">
                 {SITE_CONFIG.name}

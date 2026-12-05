@@ -159,7 +159,7 @@ export function AllToolsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Search ${ALL_TOOLS.length} tools...`}
-                className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#D4E0EE] bg-white text-sm text-[#10243E] placeholder:text-[#506580] focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/25"
+                className="w-full h-11 pl-10 pr-3.5 rounded-lg border border-[#D4E0EE] bg-white text-base sm:text-sm text-[#10243E] placeholder:text-[#506580] focus:outline-none focus:border-[#16C6C9] focus:ring-2 focus:ring-[#16C6C9]/25"
               />
             </div>
           </div>
@@ -176,7 +176,7 @@ export function AllToolsPage() {
               id="all-tools-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="w-full sm:w-44 h-11 pl-9 pr-3 rounded-lg border border-[#D4E0EE] bg-white text-sm font-medium text-[#12345A] focus:outline-none focus:border-[#16C6C9]"
+              className="w-full sm:w-44 h-11 pl-9 pr-3 rounded-lg border border-[#D4E0EE] bg-white text-base sm:text-sm font-medium text-[#12345A] focus:outline-none focus:border-[#16C6C9]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="name-asc">Sort: Name (A–Z)</option>
@@ -203,7 +203,7 @@ export function AllToolsPage() {
               type="button"
               aria-pressed={collection === col.id}
               onClick={() => handleCollectionChange(col.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+              className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                 collection === col.id
                   ? 'bg-[#09696C] dark:bg-[#0F766E] text-white'
                   : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
@@ -236,7 +236,7 @@ export function AllToolsPage() {
           type="button"
           aria-pressed={category === 'all'}
           onClick={() => handleCategoryChange('all')}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+          className={`min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
             category === 'all'
               ? 'bg-[#12345A] text-white'
               : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
@@ -250,7 +250,7 @@ export function AllToolsPage() {
             type="button"
             aria-pressed={category === cat.id}
             onClick={() => handleCategoryChange(cat.id)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
               category === cat.id
                 ? 'bg-[#12345A] text-white'
                 : 'bg-white border border-[#DCE5F0] text-[#39506B] hover:border-[#16C6C9]'
